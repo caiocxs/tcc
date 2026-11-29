@@ -318,7 +318,7 @@
     \item Alimenta o modo de exemplos \texttt{pairs} do gerador: mostrados como exemplo ao LLM.
   \end{itemize}
   \vfill
-  \fonte{NSA Center for Assured Software (2017). TCC, Seção 2.2.5.1.}
+  \fonte{NSA Center for Assured Software (2017). TCC, Seção 2.2.4.1.}
 \end{frame}
 
 \begin{frame}{Pergunta de pesquisa}
@@ -409,7 +409,7 @@
     \end{itemize}
   \end{itemize}
   \vfill
-  \fonte{Elaborado pelo autor (2026). TCC, Seções 3.2.3 e 3.2.7.}
+  \fonte{Elaborado pelo autor (2026). TCC, Seções 3.2.2 e 3.2.6.}
 \end{frame}
 
 \begin{frame}{Arquitetura implementada: fluxo}
@@ -433,7 +433,7 @@
   \end{tikzpicture}
   \vfill
   \end{center}
-  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.2.3 (Figura 12).}
+  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.2.2 (Figura 9).}
 \end{frame}
 
 % ---------------------------------------------------------------
@@ -447,7 +447,7 @@
   \vspace{0.2cm}
   \textit{\footnotesize Leitura: ``Combo D, \texttt{template}'' = modelo de 30B, formato \texttt{template}.}
   \vfill
-  \fonte{Elaborado pelo autor (2026). TCC, Seções 3.2.4 e 3.2.6.}
+  \fonte{Elaborado pelo autor (2026). TCC, Seções 3.2.3 e 3.2.5.}
 \end{frame}
 
 \begin{frame}{Nossas combinações de modelo}
@@ -479,7 +479,7 @@
   \end{itemize}
   \vspace{-0.10cm}
   \vfill
-  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.2.6 (Tabela 3).}
+  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.2.5 (Tabela 4).}
 \end{frame}
 
 \begin{frame}{Modo de exemplos: \texttt{findings} (padrão)}
@@ -493,13 +493,13 @@
     \item Limitação observada: a descrição é apenas textual, não apontando as linhas exatas do código envolvidas no defeito.
   \end{itemize}
   \vfill
-  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.2.3.}
+  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.2.2.}
 \end{frame}
 
 \begin{frame}{Modo de exemplos: \texttt{pairs}}
   \begin{itemize}
     \item O gerador recebe, lado a lado, o par de código do próprio Juliet Test Suite.
-    \item É o parâmetro da \textbf{única configuração efetivamente aprovada pelo \textit{gate}} ao longo de todo o trabalho (Combo D, \texttt{template}, CWE-416).
+    \item É o parâmetro da \textbf{única configuração aprovada pelo \textit{gate}} em validação cruzada com o critério de código real (Combo D, \texttt{template}, CWE-416).
     \item Vantagem sobre \texttt{findings}:
     \begin{itemize}
       \item Mostra ao modelo não só onde está o defeito;
@@ -508,7 +508,7 @@
   \end{itemize}
   \vfill
   {\tiny\itshape CWE-416: Uso Após Liberação (\textit{Use After Free}).\par}
-  \fonte{Elaborado pelo autor (2026), com pares do Juliet (NSA CAS, 2017). TCC, Seção 3.2.3.}
+  \fonte{Elaborado pelo autor (2026), com pares do Juliet (NSA CAS, 2017). TCC, Seção 3.2.2.}
 \end{frame}
 
 \begin{frame}{Modo de exemplos: \texttt{graph}}
@@ -539,7 +539,7 @@
   \vspace{-0.14cm}
   \vfill
   {\tiny\itshape CWE-416: Uso Após Liberação (\textit{Use After Free}).\par}
-  \fonte{Elaborado pelo autor (2026). TCC, Seções 3.2.5 e 3.4.5 (Tabela 7).}
+  \fonte{Elaborado pelo autor (2026). TCC, Seções 3.2.4 e 3.4.5 (Tabela 9).}
 \end{frame}
 
 \begin{frame}{Mecanismos do corretor: \texttt{guard} e \texttt{project\_apis}}
@@ -552,7 +552,7 @@
   \textit{\footnotesize Leitura: ``\texttt{pairs+guard}'' = modo de exemplos \texttt{pairs} com o mecanismo \texttt{guard} ativo.}
   \vfill
   {\tiny\itshape CWE-416: Uso Após Liberação (\textit{Use After Free}).\par}
-  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.2.3.}
+  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.2.2.}
 \end{frame}
 
 \begin{frame}{Síntese dos resultados por CWE: leitura}
@@ -561,11 +561,12 @@
     \item O CWE-415 chegou perto.
     \item \textit{Recall} é a média das 5 dobras por semente.
     \item A dobra do CWE-416 que passou no \textit{gate} teve 57\%, não o topo da faixa.
+    \item As 4 regras aprovadas detectam os mesmos 72 de 138 casos que uma regra de desreferência escrita à mão.
     \item Aprovação exige também $\leq$ 0,1 alertas/KLOC no git/git.
   \end{itemize}
   \vfill
   {\tiny\itshape CWE-416: Uso Após Liberação; CWE-415: Liberação Dupla.\par}
-  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4 (Tabela 4).}
+  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4 (Tabela 7).}
 \end{frame}
 
 \begin{frame}{Síntese dos resultados por CWE}
@@ -575,7 +576,7 @@
   \toprule
   \textbf{CWE} & \textbf{Melhor configuração} & \textbf{\textit{Recall}} & \textbf{Aprovação} \\
   \midrule
-  416 & Combo D, \texttt{template}, \texttt{pairs+guard} & 89,2--100\% & 2 de 5 sementes \\
+  416 & Combo D, \texttt{template}, \texttt{pairs+guard}* & 89,2--100\% & 2 de 5 sementes \\
   415 & Combo D, \texttt{yaml}, \texttt{graph} & 43,3--76,3\% & 0 de 5 \\
   401 & Combo D, \texttt{yaml}, \texttt{graph} & 25,2--25,7\% & 0 de 2 \\
   476 & Combo D, \texttt{yaml}, \texttt{graph} & 22,9--24,8\% & 0 de 2 \\
@@ -584,8 +585,9 @@
   \end{tabular}
   \end{table}
   \vfill
+  {\scriptsize *Empatada com \texttt{pairs} sem \texttt{guard}: 2 dobras aprovadas em cada, com regras idênticas.\par}
   {\tiny\itshape CWE-416: Uso Após Liberação; CWE-415: Liberação Dupla; CWE-401: Vazamento; CWE-476: Ponteiro Nulo; CWE-457: Var. Não Inicializada.\par}
-  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4 (Tabela 4).}
+  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4 (Tabela 7).}
 \end{frame}
 
 \begin{frame}{CWE-416: evolução até a melhor configuração}
@@ -605,7 +607,7 @@
     \footnotesize
     \item \texttt{pairs} ainda tinha de 84 a 320 falsos positivos.
     \item \texttt{project\_apis} foi a fonte do ruído.
-    \item Mantendo apenas \texttt{guard}, deu o melhor resultado do trabalho.
+    \item Mantendo apenas \texttt{guard}: 2 de 5 sementes com aprovação, mas o mesmo total de dobras aprovadas que \texttt{pairs} (2 de 25); o \texttt{guard} não tem efeito demonstrado.
     \item A dobra efetivamente aprovada teve 57\% de \textit{recall} e 0,03--0,04 alertas/KLOC.
     \item As dobras de \textit{recall} mais alto foram as que geraram ruído e reprovaram.
     \item[] \scriptsize *Linha do meio: rodada de diagnóstico isolado, só 2 sementes; as demais usam 5.
@@ -613,10 +615,10 @@
   \vspace{0.2cm}
   \vfill
   {\tiny\itshape CWE-416: Uso Após Liberação (\textit{Use After Free}).\par}
-  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.3 (Tabela 5).}
+  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.3 (Tabela 8).}
 \end{frame}
 
-\begin{frame}{CWE-415: a lição metodológica das sementes}
+\begin{frame}{CWE-415: a lição metodológica das repetições}
   \begin{center}
   \small
   \begin{tabular}{cccccc}
@@ -630,13 +632,14 @@
   \begin{itemize}
     \item Variação instável.
     \item Nas duas primeiras sementes: 63,8\% e 64,8\%.
-    \item Em casos específicos, a variação entre sementes supera o efeito de um mecanismo isolado.
+    \item Em casos específicos, a variação entre repetições supera o efeito de um mecanismo isolado.
+    \item A causa não é a semente em si: é a dobra (poucas variantes cada) e o caminho da geração. Reexecutada com a mesma semente, a aprovação muda de dobra.
     \item Nunca aprovada pelo \textit{gate}: \textit{recall} $\geq$ 50\% \textbf{e} ruído real $\leq$ 0,1 alertas/KLOC, simultaneamente, nunca aconteceram juntos.
   \end{itemize}
   \vspace{0.1cm}
   \vfill
   {\tiny\itshape CWE-415: Liberação Dupla (\textit{Double Free}).\par}
-  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.4 (Tabela 6).}
+  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.4 (Figura 11).}
 \end{frame}
 
 \begin{frame}{CWE-416: a regra sintetizada supera a tradicional}
@@ -647,23 +650,23 @@
   \textbf{Abordagem} & \textbf{\textit{Recall}} & \textbf{Precisão} & \textbf{F1} \\
   \midrule
   Tradicional (\texttt{r/c}) & 17,4\% & 66,7\% & 0,276 \\
-  Sintetizada & 89,2--100\% & 56,1--92,4\% & 0,72--0,91 \\
+  Sintetizada, média por semente & 89,2--100\% & 56,1--92,4\% & 0,72--0,91 \\
+  \textbf{Regra aprovada pelo \textit{gate}} & \textbf{52,2\%} & \textbf{100\%} & \textbf{0,69} \\
   \bottomrule
   \end{tabular}
   \end{table}
   \begin{itemize}
     \footnotesize
-    \item Apenas o CWE-416 foi aprovado pelo \textit{gate}.
-    \item Tradicional: pacote \texttt{r/c} do registro público do SemGrep (\texttt{function-use-after-free}); deixa passar cerca de cinco em cada seis casos reais.
-    \item Tradicional é um valor único (testada sobre todo o \textit{dataset} rotulado).
-    \item Sintetizada é uma faixa (validação cruzada, 5 sementes).
-    \item \textit{Recall} e F1 superiores em \textbf{todas} as cinco sementes, sem exceção.
-    \item CWE-415 (nunca aprovado pelo \textit{gate}): também superou em \textit{recall} (43,3--76,3\% contra 28,7\%) e F1 (0,50--0,63 contra 0,364).
+    \item A regra aprovada, no mesmo conjunto da tradicional, supera em \textit{recall} \textbf{e} precisão.
+    \item As médias incluem regras reprovadas pelo \textit{gate}: \textit{recall} maior, precisão nem sempre.
+    \item Tradicional: pacote \texttt{r/c} do registro público do SemGrep (\texttt{function-use-after-free}).
+    \item CWE-415 (sem regra aprovada): médias superam em \textit{recall} (43,3--76,3\% contra 28,7\% do pacote \texttt{r/c} inteiro; 4,4\% da regra \texttt{double-free}), não em precisão em todas as sementes.
+    \item Vantagem medida no Juliet: em 16 \textit{commits} de correção do \textit{git/git}, as regras não superaram o acaso.
   \end{itemize}
   \vspace{0.1cm}
   \vfill
   {\tiny\itshape CWE-416: Uso Após Liberação (\textit{Use After Free}); CWE-415: Liberação Dupla (\textit{Double Free}).\par}
-  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.6 (Tabela 9); regra \texttt{r/c} do registro público do SemGrep.}
+  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.6 (Tabela 11); regra \texttt{r/c} do registro público do SemGrep.}
 \end{frame}
 
 \begin{frame}{Dois tipos de limite do SemGrep}
@@ -675,14 +678,11 @@
   \midrule
   Pergunta & É possível \textit{escrever} a condição da vulnerabilidade? & O motor consegue \textit{calcular} a condição já escrita? \\
   Natureza & Expressividade: formas de código e relações entre pontos nomeados & Capacidade de análise: uma função, sem sensibilidade a caminho, sem análise de ponteiros \cit{Semgrep, 2026b} \\
-  No TCC & CWE-401 (vivacidade) e CWE-476 (ausência de teste) & CWE-457 (declaração sem valor) e CWE-415 (laços, funções) \\
+  No TCC & CWE-401 (vivacidade) e CWE-476 (ausência de teste) & CWE-457 (declaração sem valor) e CWE-415 (fluxo entre funções) \\
   Saída & Outro formalismo (CodeQL, Joern, grafo) & Outro modo (busca) ou edição (\textit{Pro}) \\
   \bottomrule
   \end{tabular}
   \end{center}
-  \begin{itemize}
-    \item Teste: escrever a regra \textbf{à mão}. Se não dá para escrever, o limite é da linguagem; se escreve e o alerta não sai (ou sai demais), é do motor.
-  \end{itemize}
   \vfill
   \fonte{Semgrep (2026a; 2026b). TCC, Seção 2.2.1.7.}
 \end{frame}
@@ -690,15 +690,15 @@
 \begin{frame}{Não funcionou: limites do SemGrep, não da busca}
   \begin{itemize}
     \small
-    \item \textbf{CWE-457}: o motor \textit{Open Source} do SemGrep não inicia rastreamento de contaminação a partir de uma declaração sem valor, com teto de \textit{recall} conhecido ($\approx$31\%), abaixo do piso do \textit{gate}.
-    \item \textbf{CWE-401} (vazamento): a condição é um argumento de vivacidade sobre todos os caminhos da função, algo mais rico do que uma regra de \textit{taint} consegue expressar.
-    \item \textbf{CWE-415} (liberação dupla): a condição \textbf{é expressável} (\texttt{by-side-effect: only}); o motor de \textit{taint} limita o \textit{recall} a 41,9\% e emite 0,67 alertas/KLOC (limite: 0,1).
+    \item \textbf{CWE-457}: o motor \textit{Open Source} do SemGrep não inicia rastreamento de contaminação a partir de uma declaração sem valor, e uma regra de busca escrita à mão chega a $\approx$31\% de \textit{recall}, abaixo do piso do \textit{gate}.
+    \item \textbf{CWE-401} (vazamento): a condição é um argumento de vivacidade sobre todos os caminhos da função, ao que tudo indica mais do que uma regra de \textit{taint} consegue expressar (argumento, não prova).
+    \item \textbf{CWE-415} (liberação dupla): a condição \textbf{é expressável} (\texttt{by-side-effect: only}); o motor de \textit{taint}, restrito a uma função, deixa a regra precisa em 41,9\% de \textit{recall} (piso: 50\%); o ruído fica abaixo do limite com a regra bem escrita; e o gerador não conhecia essa opção.
     \item \textbf{CWE-476} (ponteiro nulo): a ausência de teste é uma condição sobre \textbf{caminhos}, não uma forma sintática única a excluir.
   \end{itemize}
   \vspace{0.02cm}
   \vfill
   {\tiny\itshape CWE-457: Variável Não Inicializada; CWE-401: Vazamento de Memória; CWE-415: Liberação Dupla; CWE-476: Ponteiro Nulo.\par}
-  \fonte{Elaborado pelo autor (2026). TCC, Seções 3.4.1, 3.4.5 (itens iv a vi; Tabela 8) e 3.4.8.}
+  \fonte{Elaborado pelo autor (2026). TCC, Seções 3.4.1, 3.4.5 (itens iv a vi; Tabela 10) e 3.4.8.}
 \end{frame}
 
 % ---------------------------------------------------------------
@@ -709,15 +709,15 @@
   \begin{itemize}
     \setlength{\itemsep}{0pt}
     \item \textbf{Hipótese parcialmente confirmada}: refutada na forma ampla (nem todas as 5 categorias).
-    \item \textbf{Não refutada} no CWE-416, único aprovado pelo \textit{gate}, onde superou a regra tradicional.
-    \item Objetivos 1 (limites semânticos) e 3 (viabilidade local) \textbf{plenamente alcançados}; Objetivo 2 (comparação quantitativa) \textbf{parcialmente} (só CWE-416 e CWE-415 têm regra tradicional).
-    \item Contribuição: distinguir um limite de \textbf{busca} de um da \textbf{linguagem-alvo} do SemGrep (generalizável).
-    \item Aprovação pelo \textit{gate} não garante alertas verdadeiros: a revisão manual continua necessária.
-    \item \textbf{Próximos passos:} estender a validação de negativos do mundo real para além do \textit{git/git}; aprofundar o diagnóstico (classificar os alertas do \textit{git/git}, custo em \textit{tokens}); motores sensíveis a caminho (CodeQL, Joern) para os CWEs sem solução.
+    \item \textbf{Não refutada} no CWE-416: a regra aprovada supera a tradicional em \textit{recall} e precisão, no Juliet; ela equivale a uma regra de desreferência escrita à mão, e o valor está em chegar a ela automaticamente.
+    \item Objetivos específicos \textbf{parcialmente alcançados}: limites da ferramenta, não \textit{corner-cases}; comparação só no 416 e 415; o 4B executa tudo, mas as aprovações vieram do 30B.
+    \item Ameaças: configuração escolhida após ver os resultados; só Juliet e um repositório de negativos.
+    \item Contribuição: distinguir um limite de \textbf{busca} de um da \textbf{linguagem-alvo} do SemGrep.
+    \item \textbf{Próximos passos:} outros repositórios de negativos; classificar os alertas do \textit{git/git}; motores sensíveis a caminho (CodeQL, Joern).
   \end{itemize}
   \vspace{0cm}
   \vfill
-  \fonte{Elaborado pelo autor (2026). TCC, Capítulo 4 (Seções 4.1 a 4.3).}
+  \fonte{Elaborado pelo autor (2026). TCC, Capítulo 4 (Seções 4.1 a 4.4).}
 \end{frame}
 
 \begin{frame}[plain]
