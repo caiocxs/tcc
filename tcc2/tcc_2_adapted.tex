@@ -107,8 +107,7 @@
 \autor{Caio Xavier da Silva}
 \local{São Paulo}
 \data{2026}
-\orientador{Eduardo Heredia}
-\coorientador{Thyago Conchado Quintas} % Descomente se houver coorientador
+\orientador{Afonso Cesar Lelis Brandão}
 
 \instituicao{%
   SENAC -- Serviço Nacional de Aprendizagem Comercial
@@ -1854,7 +1853,7 @@ A comparação mede apenas o desempenho no Juliet, e não o ruído em código re
 As medições desta subseção foram feitas a posteriori, sobre os registros das execuções (141 resumos de validação cruzada, um por semente executada, e os registros por dobra), reexecutando apenas o SemGrep sobre as regras já registradas, sem nenhuma nova chamada a modelo de linguagem, com o objetivo de explicar por que cada CWE reprova no \textit{gate} e de onde vem a variação observada. 
 \par
 Os valores de \textit{recall}, falsos positivos e alertas por KLOC são os do lado de teste; a aprovação, por sua vez, é decidida no lado de treino (Seção \ref{sec:protocoloavaliacao}). 
-Os \textit{scripts} e os resultados completos estão no repositório do trabalho (\url{https://github.com/caiocxs/SemGrep-MultiAgent}).
+Os \textit{scripts} e os resultados completos estão no repositório do trabalho \cite{silva2026semgrepmultiagent}.
 \par
 A Tabela \ref{tab:criteriosporcwe} mostra, para a melhor configuração de cada CWE, em quantas dobras com regra (aquelas em que o corretor produziu uma regra válida) cada critério do \textit{gate} é satisfeito isoladamente e em quantas os três o são ao mesmo tempo. Os critérios são medidos ali no lado de teste, enquanto a aprovação é decidida no treino; no CWE-416, as duas dobras que satisfazem os três critérios no teste são as mesmas duas aprovadas no treino, coincidência que não era garantida. Fora do CWE-416, nenhuma dobra satisfaz os três critérios, e cada CWE falha por um motivo distinto.
 
