@@ -409,7 +409,7 @@
 % ---------------------------------------------------------------
 \section{Resultados}
 % ---------------------------------------------------------------
-\begin{frame}{Configurações avaliadas: formato, modelo e exemplos}
+\begin{frame}{Configurações avaliadas}
   \footnotesize
   \begin{itemize}
     \item \textbf{Formato de saída} (liberdade do gerador): \texttt{yaml} $>$ \texttt{spec} $>$ \texttt{template} $>$ \texttt{form} $>$ \texttt{formsearch} (gramática formal).
@@ -425,8 +425,6 @@
       \item \texttt{graph}: achados de um analisador de grafos de eventos, sem LLM.
     \end{itemize}
   \end{itemize}
-  \vspace{0.1cm}
-  \textit{\footnotesize Leitura: ``Combo D, \texttt{template}, \texttt{pairs}'' = modelo de 30B, formato \texttt{template}, exemplos em pares.}
   \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seções 3.2.2, 3.2.3 e 3.2.5 (Tabela 4).}
 \end{frame}
@@ -482,7 +480,7 @@
   \toprule
   \textbf{CWE} & \textbf{Melhor configuração} & \textbf{\textit{Recall}} & \textbf{Aprovação} \\
   \midrule
-  416 & Combo D, \texttt{template}, \texttt{pairs+guard}* & 89,2--100\% & 2 de 5 sementes \\
+  416 & Combo D, \texttt{template}, \texttt{pairs+guard}* & 89,2--100\% & 2 de 5 \\
   415 & Combo D, \texttt{yaml}, \texttt{graph} & 43,3--76,3\% & 0 de 5 \\
   401 & Combo D, \texttt{yaml}, \texttt{graph} & 25,2--25,7\% & 0 de 2 \\
   476 & Combo D, \texttt{yaml}, \texttt{graph} & 22,9--24,8\% & 0 de 2 \\
@@ -490,6 +488,12 @@
   \bottomrule
   \end{tabular}
   \end{table}
+  \vspace{-0.2cm}
+  \begin{itemize}
+    \footnotesize
+    \item \textit{Recall}: média das 5 dobras de cada semente, incluindo as reprovadas. A dobra aprovada do CWE-416 teve 57\%.
+    \item Só o CWE-416 teve regra aprovada; o CWE-415 chegou perto e nunca passou.
+  \end{itemize}
   \vfill
   {\scriptsize *Empatada com \texttt{pairs} sem \texttt{guard}: 2 dobras aprovadas em cada, com regras idênticas.\par}
   {\tiny\itshape CWE-416: Uso Após Liberação; CWE-415: Liberação Dupla; CWE-401: Vazamento; CWE-476: Ponteiro Nulo; CWE-457: Var. Não Inicializada.\par}
@@ -511,11 +515,9 @@
   \end{table}
   \begin{itemize}
     \footnotesize
-    \item \texttt{pairs} ainda tinha de 84 a 320 falsos positivos.
-    \item \texttt{project\_apis} foi a fonte do ruído.
-    \item Mantendo apenas \texttt{guard}: 2 de 5 sementes com aprovação, mas o mesmo total de dobras aprovadas que \texttt{pairs} (2 de 25); o \texttt{guard} não tem efeito demonstrado.
-    \item A dobra efetivamente aprovada teve 57\% de \textit{recall} e 0,03--0,04 alertas/KLOC.
-    \item As dobras de \textit{recall} mais alto foram as que geraram ruído e reprovaram.
+    \item Somar \texttt{guard} e \texttt{project\_apis} multiplicou os falsos positivos; \texttt{project\_apis} era a fonte do ruído.
+    \item Só com \texttt{guard}: o mesmo total de dobras aprovadas que \texttt{pairs} (2 de 25 cada); efeito não demonstrado.
+    \item A dobra aprovada teve 57\% de \textit{recall} e 0,03 a 0,04 alerta/KLOC; as de \textit{recall} mais alto reprovaram por ruído.
     \item[] \scriptsize *Linha do meio: rodada de diagnóstico isolado, só 2 sementes; as demais usam 5.
   \end{itemize}
   \vspace{0.2cm}
@@ -536,11 +538,10 @@
   \end{tabular}
   \end{center}
   \begin{itemize}
-    \item Variação instável.
-    \item Nas duas primeiras sementes: 63,8\% e 64,8\%.
-    \item Em casos específicos, a variação entre repetições supera o efeito de um mecanismo isolado.
-    \item A causa não é a semente em si: é a dobra (poucas variantes cada) e o caminho da geração. Reexecutada com a mesma semente, a aprovação muda de dobra.
-    \item Nunca aprovada pelo \textit{gate}: \textit{recall} $\geq$ 50\% \textbf{e} ruído real $\leq$ 0,1 alertas/KLOC, simultaneamente, nunca aconteceram juntos.
+    \item As duas primeiras sementes (63,8\% e 64,8\%) sugeriam um resultado estável; com cinco, a amplitude é de 33 pontos.
+    \item Com poucas repetições, um resultado engana: a variação pode ser do tamanho do efeito de um mecanismo.
+    \item A causa não é a semente em si, mas a dobra (poucas variantes cada) e o caminho da geração: reexecutada com a mesma semente, a aprovação muda de dobra.
+    \item Nunca aprovado: \textit{recall} $\geq$ 50\% e ruído $\leq$ 0,1 alerta/KLOC nunca aconteceram juntos.
   \end{itemize}
   \vspace{0.1cm}
   \vfill
@@ -563,30 +564,49 @@
   \end{table}
   \begin{itemize}
     \footnotesize
-    \item A regra aprovada, no mesmo conjunto da tradicional, supera em \textit{recall} \textbf{e} precisão.
-    \item As médias incluem regras reprovadas pelo \textit{gate}: \textit{recall} maior, precisão nem sempre.
-    \item Tradicional: pacote \texttt{r/c} do registro público do SemGrep (\texttt{function-use-after-free}).
-    \item CWE-415 (sem regra aprovada): médias superam em \textit{recall} (43,3--76,3\% contra 28,7\% do pacote \texttt{r/c} inteiro; 4,4\% da regra \texttt{double-free}), não em precisão em todas as sementes.
-    \item Vantagem medida no Juliet: em 16 \textit{commits} de correção do \textit{git/git}, as regras não superaram o acaso.
+    \item A regra aprovada, no mesmo conjunto da tradicional, supera em \textit{recall} \textbf{e} precisão; McNemar exato sobre os 138 casos: $p < 0{,}001$.
+    \item Mas o processo chegou a ela em \textbf{4 de 50 dobras}, e ela detecta os mesmos 72 casos que uma regra de desreferência escrita à mão.
+    \item As médias incluem regras reprovadas pelo \textit{gate}: não são o que o sistema entrega.
+    \item CWE-415 (sem regra aprovada): médias de 43,3 a 76,3\% contra 28,7\% do pacote \texttt{r/c} inteiro (4,4\% da regra \texttt{double-free} isolada).
   \end{itemize}
   \vspace{0.1cm}
   \vfill
   {\tiny\itshape CWE-416: Uso Após Liberação (\textit{Use After Free}); CWE-415: Liberação Dupla (\textit{Double Free}).\par}
-  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.6 (Tabela 11); regra \texttt{r/c} do registro público do SemGrep.}
+  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.6 (Tabela 11); pacote \texttt{r/c} do registro do SemGrep, obtido em 29/11/2026.}
 \end{frame}
 
-\begin{frame}{Não funcionou: limites do SemGrep, não da busca}
+\begin{frame}{Por que os outros CWEs não passaram}
+  \footnotesize
+  Dois tipos de limite: da \textbf{linguagem} (dá para \textit{escrever} a condição?) e do \textbf{motor} (ele consegue \textit{calcular} a condição escrita?).
   \begin{itemize}
-    \small
-    \item \textbf{CWE-457}: o motor \textit{Open Source} do SemGrep não inicia rastreamento de contaminação a partir de uma declaração sem valor, e uma regra de busca escrita à mão chega a $\approx$31\% de \textit{recall}, abaixo do piso do \textit{gate}.
-    \item \textbf{CWE-401} (vazamento): a condição é um argumento de vivacidade sobre todos os caminhos da função, ao que tudo indica mais do que uma regra de \textit{taint} consegue expressar (argumento, não prova).
-    \item \textbf{CWE-415} (liberação dupla): a condição \textbf{é expressável} (\texttt{by-side-effect: only}); o motor de \textit{taint}, restrito a uma função, deixa a regra precisa em 41,9\% de \textit{recall} (piso: 50\%); o ruído fica abaixo do limite com a regra bem escrita; e o gerador não conhecia essa opção.
-    \item \textbf{CWE-476} (ponteiro nulo): a ausência de teste é uma condição sobre \textbf{caminhos}, não uma forma sintática única a excluir.
+    \item \textbf{CWE-457} (motor): o \textit{taint} não parte de declaração sem valor; busca escrita à mão: $\approx$31\%.
+    \item \textbf{CWE-415} (motor): \textbf{expressável} com \texttt{by-side-effect: only}, mas o motor vê uma função por vez: 41,9\%. O gerador não conhecia a opção.
+    \item \textbf{CWE-401} (linguagem): condição sobre todos os caminhos até a saída, não entre dois pontos.
+    \item \textbf{CWE-476} (linguagem): ausência de teste de nulo ao longo de um caminho.
+    \item Três métodos (LLM, gerador determinístico, regra do grafo) falharam pela mesma causa: \textbf{argumento}, não prova.
   \end{itemize}
-  \vspace{0.02cm}
   \vfill
   {\tiny\itshape CWE-457: Variável Não Inicializada; CWE-401: Vazamento de Memória; CWE-415: Liberação Dupla; CWE-476: Ponteiro Nulo.\par}
-  \fonte{Elaborado pelo autor (2026). TCC, Seções 3.4.1, 3.4.5 (itens iv a vi; Tabela 10) e 3.4.8.}
+  \fonte{Elaborado pelo autor (2026). TCC, Seções 2.2.1.7, 3.4.1, 3.4.5 (itens iv a vi) e 3.4.8.}
+\end{frame}
+
+\begin{frame}{Custo e ameaças à validade}
+  \footnotesize
+  \textbf{Custo} (combinação D, máquina local):
+  \begin{itemize}
+    \item 15 a 20 mil \textit{tokens} por execução de síntese, 83\% a 88\% de entrada.
+    \item Cerca de 1,2 milhão de \textit{tokens} e 6,5 horas por regra aprovada; depois, a regra roda no SemGrep sem LLM.
+  \end{itemize}
+  \vspace{0.1cm}
+  \textbf{Ameaças à validade}:
+  \begin{itemize}
+    \item Configuração escolhida depois de ver os resultados; as sementes posteriores confirmam só em parte.
+    \item \textit{Recall} por função, e não pela linha exata do defeito.
+    \item Só Juliet e um repositório de negativos; em 16 \textit{commits} reais de correção do \textit{git/git}, as regras não superaram o acaso.
+    \item Reprodutível é ``a semente tem alguma dobra aprovada'', não ``esta dobra é aprovada''.
+  \end{itemize}
+  \vfill
+  \fonte{Elaborado pelo autor (2026). TCC, Seções 3.2.4, 3.4.9 (Tabela 15) e 4.3.}
 \end{frame}
 
 % ---------------------------------------------------------------
@@ -598,9 +618,9 @@
     \setlength{\itemsep}{0pt}
     \item \textbf{Hipótese parcialmente confirmada}: refutada na forma ampla (nem todas as 5 categorias).
     \item \textbf{Não refutada} no CWE-416: a regra aprovada supera a tradicional em \textit{recall} e precisão, no Juliet; ela equivale a uma regra de desreferência escrita à mão, e o valor está em chegar a ela automaticamente.
+    \item \textit{Corner-cases}: parte da hipótese não testada.
     \item Objetivos específicos \textbf{parcialmente alcançados}: limites da ferramenta, não \textit{corner-cases}; comparação só no 416 e 415; o 4B executa tudo, mas as aprovações vieram do 30B.
-    \item Ameaças: configuração escolhida após ver os resultados; só Juliet e um repositório de negativos.
-    \item Contribuição: distinguir um limite de \textbf{busca} de um da \textbf{linguagem-alvo} do SemGrep.
+    \item Contribuição: distinguir um limite de \textbf{busca} de um da \textbf{linguagem-alvo} do SemGrep, e mostrar que poucas repetições enganam.
     \item \textbf{Próximos passos:} outros repositórios de negativos; classificar os alertas do \textit{git/git}; motores sensíveis a caminho (CodeQL, Joern).
   \end{itemize}
   \vspace{0cm}
@@ -618,7 +638,9 @@
   \vspace{0.3cm}
   {\normalsize Perguntas?\par}
   \vspace{0.6cm}
-  {\footnotesize Caio Xavier da Silva \\ \texttt{[caioxaviercxs@gmail.com]}}
+  {\footnotesize Caio Xavier da Silva \\ \texttt{[caioxaviercxs@gmail.com]}\par}
+  \vspace{0.3cm}
+  {\scriptsize Código, dados e medições: \texttt{github.com/caiocxs/SemGrep-MultiAgent}\par}
 \end{frame}
 
 \end{document}
