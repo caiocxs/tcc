@@ -29,7 +29,7 @@
 **Fala sugerida:**
 - Para dimensionar o problema
 
-- Em 2014, CVE do OpenSSL deu origem ao Heartbleed.
+- Em 2014, uma vulnerabilidade do CVE do OpenSSL deu origem ao Heartbleed.
 
 - Na prática, essa falha permitia que qualquer pessoa, de fora, lesse pedaços da memória do servidor afetado como: senhas, dados pessoais e até as chaves criptográficas usadas para proteger a comunicação.
 

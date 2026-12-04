@@ -188,30 +188,16 @@
 \end{frame}
 
 % ===============================================================
-% Orçamento de tempo (alvo: ~20 minutos)
-%   - Problema e motivação .......... ~1,5 min (1 slide)
-%   - Ferramentas utilizadas ......... ~3,75 min (4 slides: SemGrep, exemplo
-%                                                 de regra, Juliet, pergunta de pesquisa)
-%   - Trabalhos relacionados ......... ~1,75 min (2 slides: resumo dos três
-%                                                 trabalhos, comparação)
-%   - Objetivos e método ............ ~2,5 min (3 slides: objetivos, arquitetura
-%                                                 em tópicos, arquitetura em diagrama)
-%   - Resultados ..................... ~11,25 min (12 slides, incl. 7 slides
-%                                                 de vocabulário: formato+
-%                                                 combo, nossas combinações,
-%                                                 por que detector pequeno/
-%                                                 fixo, findings, pairs,
-%                                                 graph, guard+project_apis;
-%                                                 síntese por CWE inclui
-%                                                 nota sobre recall vir só
-%                                                 do teste isolado do Juliet)
-%   - Conclusão ...................... ~1,5 min (1 slide)
-% Capa + roteiro + encerramento não entram nesse orçamento.
-% Soma atual dos blocos: ~22 min (acima do alvo de ~20; enxugar se preciso).
-% Referencial teórico em profundidade, o detalhe de cada trabalho
-% correlato, o detalhamento fino de formatos de regra/combos de modelo
-% e o cronograma ficam no apêndice (sem tempo fixo -- usar apenas se
-% a banca perguntar).
+% Orçamento de tempo (limite: 30 minutos; alvo de fala: ~27 minutos)
+%   - Capa, roteiro e problema ........ ~1,7 min (3 slides)
+%   - Ferramentas e pergunta .......... ~3,5 min (5 slides)
+%   - Trabalhos relacionados .......... ~1,3 min (1 slide)
+%   - Objetivos e método .............. ~2,7 min (3 slides)
+%   - Configurações avaliadas ......... ~2,7 min (3 slides)
+%   - Resultados ...................... ~11 min (6 slides)
+%   - Custo, ameaças e conclusão ...... ~3,3 min (2 slides)
+% O restante (detalhe dos correlatos, das combinações, do diagnóstico
+% do gate e do CWE-415) fica no apêndice das falas, para a arguição.
 % ===============================================================
 
 % ---------------------------------------------------------------
@@ -339,26 +325,16 @@
 \section{Trabalhos relacionados}
 % ---------------------------------------------------------------
 \begin{frame}{Trabalhos relacionados}
-  \begin{itemize}
-    \item \textbf{KNighter} (Yang et al., SOSP 2025): a partir de \textit{commits} de correção, gera \textit{checkers} para o Clang Static Analyzer; 92 novos \textit{bugs} no \textit{kernel} do Linux, e 32,2\% de falsos positivos nos relatórios dos 37 \textit{checkers} plausíveis. \cit{Yang et al., 2025}
-    \item \textbf{Hou et al.} (QRS 2025): gera, migra e otimiza regras do \textbf{SemGrep} por \textit{few-shot learning}; 41 regras válidas contra 37 do KNighter. \cit{Hou et al., 2025}
-    \item \textbf{RepoAudit} (Guo et al., ICML 2025): agente autônomo que audita repositórios inteiros; precisão de 78,43\% (40 verdadeiros e 11 falsos positivos), mas o modelo é consultado a cada auditoria (US\$ 2,54 por projeto). \cit{Guo et al., 2025}
-  \end{itemize}
-  \vfill
-  \fonte{Yang et al. (2025); Hou et al. (2025); Guo et al. (2025). TCC, Seção 2.3.}
-\end{frame}
-
-\begin{frame}{Trabalhos relacionados: o que este trabalho muda}
   \scriptsize
   \begin{table}
   \setlength{\tabcolsep}{4pt}
   \begin{tabular}{p{2.0cm}p{3.6cm}p{3.1cm}p{3.7cm}}
   \toprule
-  \textbf{Trabalho} & \textbf{Papel do LLM} & \textbf{Motor} & \textbf{Limitação apontada} \\
+  \textbf{Trabalho} & \textbf{Papel do LLM} & \textbf{Motor} & \textbf{Resultado e limitação} \\
   \midrule
-  KNighter & Sintetiza verificadores a partir de \textit{commits} & \mbox{Clang Static Analyzer} & Restrito a C/C++; falsos positivos em lógica de estado complexa \\
-  Hou et al. & Gera, otimiza e migra regras & SemGrep & Depende da capacidade do LLM; amostra de verificação limitada; intervenção humana por iteração \\
-  RepoAudit & Audita o repositório (agente com memória e validadores) & Claude 3.5 Sonnet + \textit{tree-sitter} & Custo a cada auditoria; análise limitada a cadeias de quatro funções \\
+  KNighter & Sintetiza verificadores a partir de \textit{commits} & \mbox{Clang Static Analyzer} & 92 \textit{bugs} novos no Linux; 32,2\% de falsos positivos \\
+  Hou et al. & Gera, otimiza e migra regras & SemGrep & 41 regras válidas (37 do KNighter); intervenção humana por iteração \\
+  RepoAudit & Audita o repositório (agente com memória e validadores) & Claude 3.5 Sonnet + \textit{tree-sitter} & Precisão de 78\%; o LLM é consultado a cada auditoria \\
   \midrule
   \textbf{Este trabalho} & Gera e corrige a regra, com exemplos do Juliet & SemGrep & Limites do SemGrep: linguagem (CWE-401 e 476) e motor \textit{taint} (CWE-415 e 457) \\
   \bottomrule
@@ -388,25 +364,19 @@
   \end{enumerate}
   \vspace{0.2cm}
 
-  \textbf{Hipótese:} o modelo automatizado detecta vulnerabilidades com taxas consistentemente superiores às abordagens tradicionais.
+  \textbf{Hipótese:} as regras geradas detectam vulnerabilidades com \textit{recall} e F1 consistentemente superiores, e com maior identificação de \textit{corner-cases}, que o \textit{ruleset} tradicional.
   \vfill
   \fonte{TCC, Seção 1.3.}
 \end{frame}
 
-\begin{frame}{Arquitetura implementada}
+\begin{frame}{Arquitetura implementada e protocolo}
+  \footnotesize
   \begin{itemize}
-    \item Arquitetura simplificada.
-    \item Gerador e Corretor, com Gate determinístico.
-    \item \textbf{\textit{Gate}}: valida a sintaxe, executa o SemGrep e mede \textit{recall}, precisão e falsos positivos.
-    \item \textbf{Aprovação}: \textit{recall} $\geq$ 50\%, zero falsos positivos no Juliet, $\leq$ 0,1 alertas por KLOC em código real, assumido correto (git).
-    \begin{itemize}
-      \item Até 6 tentativas de correção, teto empírico (começou em 3).
-    \end{itemize}
-    \item A repetição persistiu (5 de 6), o que motivou o \texttt{field\_correct} (corrige só o campo errado).
-    \item Validação cruzada ($k=5$), até 5 sementes por configuração.
-    \begin{itemize}
-      \item Número que define o sorteio do Juliet Test Suite para a validação.
-    \end{itemize}
+    \item \textbf{Gerador} e \textbf{Corretor} (LLM), com um \textbf{\textit{Gate}} determinístico: valida a sintaxe, executa o SemGrep e mede.
+    \item \textbf{Aprovação}, decidida no treino: \textit{recall} $\geq$ 50\%, zero falsos positivos no Juliet e $\leq$ 0,1 alerta por KLOC no \textit{git/git}, código real assumido correto (o ``ruído'').
+    \item \textbf{Como o \textit{recall} é contado}: um alerta em qualquer linha da função vulnerável conta como acerto. Por isso o \textit{recall} só vale junto com zero falsos positivos e ruído baixo.
+    \item Até 6 correções (teto empírico); a repetição da mesma regra motivou o \texttt{field\_correct}.
+    \item \textbf{Validação cruzada} ($k=5$) por variante de fluxo: cada dobra é uma síntese completa, com o próprio \textit{gate}; até 5 sementes por configuração.
   \end{itemize}
   \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seções 3.2.2 e 3.2.6.}
@@ -439,76 +409,26 @@
 % ---------------------------------------------------------------
 \section{Resultados}
 % ---------------------------------------------------------------
-\begin{frame}{Antes dos números: formato e combinação de modelo}
-  \begin{itemize}
-    \item \textbf{Formato de saída} (liberdade do modelo gerador): \texttt{yaml} $>$ \texttt{spec} $>$ \texttt{template} $>$ \texttt{form} $>$ \texttt{formsearch}.
-    \item \textbf{Combinação de modelo} (\textit{combo}): define o(s) LLM(s) usados como gerador/corretor: o Combo D usa um modelo de 30B (\textit{Mixture-of-Experts}); o Combo C, um modelo de 4B.
-  \end{itemize}
-  \vspace{0.2cm}
-  \textit{\footnotesize Leitura: ``Combo D, \texttt{template}'' = modelo de 30B, formato \texttt{template}.}
-  \vfill
-  \fonte{Elaborado pelo autor (2026). TCC, Seções 3.2.3 e 3.2.5.}
-\end{frame}
-
-\begin{frame}{Nossas combinações de modelo}
+\begin{frame}{Configurações avaliadas: formato, modelo e exemplos}
   \footnotesize
-  \begin{table}
-  \scriptsize
-  \begin{tabular}{cp{9cm}}
-  \toprule
-  \textbf{Combo} & \textbf{Modelo gerador/corretor} \\
-  \midrule
-  A & Qwen2.5-Coder-3B em todos os papéis \\
-  B & Qwen2.5-Coder-7B \\
-  C & Qwen3-4B-Instruct-2507 \\
-  D & Qwen3-Coder-30B-A3B (\textit{MoE}, $\sim$3B parâmetros ativos/\textit{token}) \\
-  E & Qwen3-Coder-30B-A3B, sem troca de modelos entre papéis \\
-  F & Phi-4-mini \\
-  \bottomrule
-  \end{tabular}
-  \end{table}
-  \vspace{-0.3cm}
   \begin{itemize}
-    \item Todas usam o mesmo modelo de detecção inicial (Qwen2.5-Coder-3B); variam só o gerador/corretor.
-    \item Mantém custo baixo para a análise completa do projeto.
-    \item Determinando áreas de possíveis \textit{bugs}.
-    \item Combo D é do tipo \textit{Mixture-of-Experts}.
+    \item \textbf{Formato de saída} (liberdade do gerador): \texttt{yaml} $>$ \texttt{spec} $>$ \texttt{template} $>$ \texttt{form} $>$ \texttt{formsearch} (gramática formal).
+    \item \textbf{Combinação de modelo} (gerador e corretor), em \textit{hardware} local:
     \begin{itemize}
-      \item Só uma fração pequena desses parâmetros entra em ação a cada \textit{token}: cerca de 3 bilhões.
+      \item \textbf{C}: Qwen3-4B-Instruct; \textbf{D}: Qwen3-Coder-30B-A3B (\textit{Mixture-of-Experts}, $\sim$3B parâmetros ativos por \textit{token}).
+      \item A, B, E e F: exploratórias. O detector inicial é sempre o Qwen2.5-Coder-3B.
+    \end{itemize}
+    \item \textbf{Modo de exemplos} (o que o gerador vê antes de escrever a regra):
+    \begin{itemize}
+      \item \texttt{findings}: relatório textual do detector (modo padrão);
+      \item \texttt{pairs}: o par vulnerável e corrigido do Juliet (única configuração aprovada);
+      \item \texttt{graph}: achados de um analisador de grafos de eventos, sem LLM.
     \end{itemize}
   \end{itemize}
-  \vspace{-0.10cm}
+  \vspace{0.1cm}
+  \textit{\footnotesize Leitura: ``Combo D, \texttt{template}, \texttt{pairs}'' = modelo de 30B, formato \texttt{template}, exemplos em pares.}
   \vfill
-  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.2.5 (Tabela 4).}
-\end{frame}
-
-\begin{frame}{Modo de exemplos: \texttt{findings} (padrão)}
-  \begin{itemize}
-    \item O \textbf{modo de exemplos} (\texttt{example\_mode}) define o que é mostrado ao gerador antes de escrever a regra;
-    \begin{itemize}
-      \item Tendo quatro valores: \texttt{findings}, \texttt{pairs}, \texttt{graph} e \texttt{none}.
-    \end{itemize}
-    \item Em \texttt{findings}, o gerador recebe o relatório textual de um \textbf{detector inicial}, em linguagem natural, onde acredita haver o defeito.
-    \item Foi o modo padrão, usado nas primeiras rodadas experimentais, antes de qualquer alternativa ser testada.
-    \item Limitação observada: a descrição é apenas textual, não apontando as linhas exatas do código envolvidas no defeito.
-  \end{itemize}
-  \vfill
-  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.2.2.}
-\end{frame}
-
-\begin{frame}{Modo de exemplos: \texttt{pairs}}
-  \begin{itemize}
-    \item O gerador recebe, lado a lado, o par de código do próprio Juliet Test Suite.
-    \item É o parâmetro da \textbf{única configuração aprovada pelo \textit{gate}} em validação cruzada com o critério de código real (Combo D, \texttt{template}, CWE-416).
-    \item Vantagem sobre \texttt{findings}:
-    \begin{itemize}
-      \item Mostra ao modelo não só onde está o defeito;
-      \item Mas também o que o diferencia do código seguro equivalente.
-    \end{itemize}
-  \end{itemize}
-  \vfill
-  {\tiny\itshape CWE-416: Uso Após Liberação (\textit{Use After Free}).\par}
-  \fonte{Elaborado pelo autor (2026), com pares do Juliet (NSA CAS, 2017). TCC, Seção 3.2.2.}
+  \fonte{Elaborado pelo autor (2026). TCC, Seções 3.2.2, 3.2.3 e 3.2.5 (Tabela 4).}
 \end{frame}
 
 \begin{frame}{Modo de exemplos: \texttt{graph}}
@@ -553,20 +473,6 @@
   \vfill
   {\tiny\itshape CWE-416: Uso Após Liberação (\textit{Use After Free}).\par}
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.2.2.}
-\end{frame}
-
-\begin{frame}{Síntese dos resultados por CWE: leitura}
-  \begin{itemize}
-    \item Apenas o CWE-416 teve dobras aprovadas pelo \textit{gate} (2 de 5 sementes, de forma instável).
-    \item O CWE-415 chegou perto.
-    \item \textit{Recall} é a média das 5 dobras por semente.
-    \item A dobra do CWE-416 que passou no \textit{gate} teve 57\%, não o topo da faixa.
-    \item As 4 regras aprovadas detectam os mesmos 72 de 138 casos que uma regra de desreferência escrita à mão.
-    \item Aprovação exige também $\leq$ 0,1 alertas/KLOC no git/git.
-  \end{itemize}
-  \vfill
-  {\tiny\itshape CWE-416: Uso Após Liberação; CWE-415: Liberação Dupla.\par}
-  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4 (Tabela 7).}
 \end{frame}
 
 \begin{frame}{Síntese dos resultados por CWE}
@@ -667,24 +573,6 @@
   \vfill
   {\tiny\itshape CWE-416: Uso Após Liberação (\textit{Use After Free}); CWE-415: Liberação Dupla (\textit{Double Free}).\par}
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.6 (Tabela 11); regra \texttt{r/c} do registro público do SemGrep.}
-\end{frame}
-
-\begin{frame}{Dois tipos de limite do SemGrep}
-  \footnotesize
-  \begin{center}
-  \begin{tabular}{p{1.8cm}p{5.4cm}p{5.4cm}}
-  \toprule
-   & \textbf{Limite da linguagem de padrões} & \textbf{Limite do motor de \textit{taint}} \\
-  \midrule
-  Pergunta & É possível \textit{escrever} a condição da vulnerabilidade? & O motor consegue \textit{calcular} a condição já escrita? \\
-  Natureza & Expressividade: formas de código e relações entre pontos nomeados & Capacidade de análise: uma função, sem sensibilidade a caminho, sem análise de ponteiros \cit{Semgrep, 2026b} \\
-  No TCC & CWE-401 (vivacidade) e CWE-476 (ausência de teste) & CWE-457 (declaração sem valor) e CWE-415 (fluxo entre funções) \\
-  Saída & Outro formalismo (CodeQL, Joern, grafo) & Outro modo (busca) ou edição (\textit{Pro}) \\
-  \bottomrule
-  \end{tabular}
-  \end{center}
-  \vfill
-  \fonte{Semgrep (2026a; 2026b). TCC, Seção 2.2.1.7.}
 \end{frame}
 
 \begin{frame}{Não funcionou: limites do SemGrep, não da busca}
