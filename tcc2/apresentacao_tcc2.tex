@@ -11,7 +11,7 @@
 % (AST, CFG, DFA, arquitetura Transformer, NLP, agentes), o
 % detalhamento fino de cada trabalho correlato (só uma síntese em 2
 % slides entrou na fala principal), o detalhamento fino dos
-% formatos de regra/combinações de modelo (fica só um resumo rápido,
+% formatos de regra/combinações de modelos (fica só um resumo rápido,
 % o nível de detalhe completo está no apêndice) e o cronograma (já
 % cumprido). Esse material fica no APÊNDICE, como apoio para a
 % arguição da banca (não conta no tempo).
@@ -206,7 +206,7 @@
     \item Acesso a senhas, dados pessoais e chaves criptográficas.
     \item Entre 24\% e 55\% dos servidores HTTPS mais acessados do mundo ficaram vulneráveis. \cit{Durumeric et al., 2014}
     \begin{itemize}
-      \item Entre elas: Yahoo \cit{Wilhelm, 2014} e a Receita Federal do Canadá \cit{Williams, 2014}.
+      \item Entre elas: Yahoo \cit{Wilhelm, 2014} e a agência de receita do Canadá (CRA) \cit{Williams, 2014}.
     \end{itemize}
     \item Cerca de 70\% das vulnerabilidades com CVE da Microsoft e das falhas graves do Chromium são erros de segurança de memória. \cit{Thomas, 2019; Chromium, 2020}
   \end{itemize}
@@ -217,15 +217,19 @@
 \begin{frame}{Duas saídas, dois custos}
   \footnotesize
   \begin{itemize}
-    \item \textbf{Análise estática}: examina o código sem executá-lo, procurando padrões de defeito descritos em \textbf{regras}.
-    \item \textbf{Análise estática tradicional}: regras rígidas, escritas à mão;
+    \item Formas da \textbf{análise estática}.
+    \item \textbf{Análise estática tradicional} depende de regras rígidas escritas à mão;
     \begin{itemize}
       \footnotesize
       \item Menos de 5\% das lógicas de detecção da indústria são escritas por usuários comuns. \cit{Hou et al., 2025}
     \end{itemize}
-    \item \textbf{Código inteiro em um LLM} (modelo de linguagem de grande escala): dezenas de milhões de \textit{tokens} (pedaços de texto que o modelo processa), dias de processamento e risco de alucinação, isto é, de apontar defeitos que não existem. \cit{Hou et al., 2025}
-    \item \textbf{Proposta}: o LLM escreve a regra uma vez; uma ferramenta tradicional a executa, sem LLM.
-    \item A ferramenta escolhida é o \textbf{SemGrep}: analisador estático de código aberto, que executa regras escritas em YAML (detalhado adiante).
+    \item \textbf{Código inteiro em um LLM} (modelo de linguagem de larga escala);
+    \begin{itemize}
+      \footnotesize
+      \item Dezenas de milhões de \textit{tokens}, dias de processamento e risco de alucinação, isto é, de apontar defeitos que não existem. \cit{Hou et al., 2025}
+    \end{itemize}
+    \item \textbf{Proposta}: o LLM escreve a regra uma vez; uma ferramenta tradicional a executa.
+    \item A ferramenta escolhida é o \textbf{SemGrep}: analisador estático de código aberto, que executa regras escritas em YAML.
   \end{itemize}
   \vfill
   \fonte{Hou et al. (2025). TCC, Seção 1.1 e Tabela 1.}
@@ -234,15 +238,15 @@
 \begin{frame}{Limitações da análise estática tradicional}
   \footnotesize
   \begin{table}
-  \begin{tabular}{L{3.2cm}L{8.4cm}}
+  \begin{tabular}{L{3.6cm}L{9.5cm}}
   \toprule
   \textbf{Limitação} & \textbf{Descrição} \\
   \midrule
-  Escalabilidade e diversidade de \textit{bugs} & Verificações predefinidas cobrem um subconjunto limitado de padrões; defeitos imprevistos e \textit{corner-cases} (casos raros ou atípicos) escapam. \cit{Yang et al., 2025} \\
+  Escalabilidade e diversidade de \textit{bugs} & Verificações predefinidas cobrem um subconjunto limitado de padrões; defeitos imprevistos e \textit{corner-cases} (casos extremos) escapam. \cit{Yang et al., 2025} \\
   \midrule
   Esforço humano & Escrever verificações exige alta especialização; menos de 5\% das lógicas de detecção da indústria são criadas por usuários comuns. \cit{Hou et al., 2025} \\
   \midrule
-  Extensibilidade multilinguagem & A lógica é fixa para uma linguagem; cada nova linguagem exige um novo analisador sintático. \cit{Hou et al., 2025} \\
+  Falta de extensibilidade multilinguagem & A lógica é fixa para uma linguagem; cada nova linguagem exige um novo analisador sintático. \cit{Hou et al., 2025} \\
   \midrule
   Falsos positivos e negativos & Regras manuais não preveem todas as variações estruturais do código, o que gera muitos alarmes imprecisos. \cit{Jiang et al., 2025} \\
   \bottomrule
@@ -277,8 +281,8 @@
   \vspace{0.3cm}
   \textbf{Escopo:} linguagem C, SemGrep como motor de execução, cinco CWEs de memória:
   \begin{center}
-  \small CWE-401 (vazamento) \quad CWE-415 (liberação dupla) \quad CWE-416 (uso após liberação)\\
-  CWE-457 (variável não inicializada) \quad CWE-476 (ponteiro nulo)
+  \footnotesize CWE-401 (vazamento de memória) \quad CWE-415 (liberação dupla) \quad CWE-416 (uso após liberação)\\
+  CWE-457 (uso de variável não inicializada) \quad CWE-476 (desreferenciamento de ponteiro nulo)
   \end{center}
   \vspace{0.1cm}
   {\scriptsize
@@ -301,7 +305,7 @@
 
   \textbf{Objetivos específicos:}
   \begin{enumerate}
-    \item Determinar os limites de detecção semântica (\textit{corner-cases}: casos raros ou atípicos que regras escritas à mão não preveem) que podem ser superados pela abordagem gerativa de LLMs em relação aos \textit{rulesets} estáticos.
+    \item Determinar os limites de detecção semântica (\textit{corner-cases}: casos extremos que regras escritas à mão não preveem) que podem ser superados pela abordagem gerativa de LLMs em relação aos conjuntos de regras predefinidas (\textit{ruleset}) estáticos.
     \item Avaliar o ganho quantitativo de desempenho (\textit{recall}, precisão e F1-Score) de regras sintetizadas dinamicamente frente aos analisadores tradicionais do estado da arte.
     \item Determinar a viabilidade técnica e a escalabilidade de inferência da arquitetura com modelos de linguagem de menor escala, em infraestrutura local.
   \end{enumerate}
@@ -312,7 +316,7 @@
 
 \begin{frame}{Hipótese}
   \begin{quote}
-    \itshape A geração automatizada de regras por um \textit{framework} multi-agente baseado em LLMs, integrado ao SemGrep, produzirá taxas de detecção (\textit{recall} e F1-Score) consistentemente superiores, e com maior identificação de \textit{corner-cases}, que os \textit{rulesets} predefinidos (por exemplo, as regras públicas do próprio SemGrep).
+    \itshape A geração automatizada de regras por meio de um \textit{framework} multi-agente baseado em LLMs, integrado ao motor do SemGrep, produzirá taxas de detecção (\textit{Recall} e \textit{F1-Score}) de vulnerabilidades (CWEs) em C consistentemente superiores e com maior identificação de \textit{corner-cases} quando comparada aos conjuntos de regras predefinidas dos analisadores estáticos tradicionais (como por exemplo \textit{ruleset} tradicional do SemGrep).
   \end{quote}
   \vspace{0.2cm}
   Duas partes a avaliar no fim, ao lado do objetivo geral (cinco CWEs):
@@ -357,7 +361,7 @@
     \item Aprendizado por poucos exemplos (\textit{few-shot}): regras de exemplo e a documentação de sintaxe do SemGrep vão no contexto do modelo.
     \item Três estágios: \textbf{geração} (do \textit{patch} a uma descrição em linguagem natural, e dela à regra); \textbf{migração} para outra linguagem; \textbf{otimização}, com trechos de teste para \textit{corner-cases}.
     \item Validação gramatical (o SemGrep aceita a regra) e funcional (taxas de verdadeiros e falsos positivos em amostras).
-    \item Resultados: 41 regras válidas contra 37 do KNighter, nos 61 \textit{commits} do Linux; acharam \textit{bugs} que Smatch, Cppcheck, o \textit{ruleset} do SemGrep e TScanCode não acharam.
+    \item Resultados: 41 regras válidas contra 37 do KNighter, nos 61 \textit{commits} do Linux; acharam \textit{bugs} que Smatch, CPPCheck, o \textit{ruleset} do SemGrep e TScanCode não acharam.
     \item Limitação: intervenção humana de 10 a 30 minutos por iteração. Aqui o ciclo é automático.
   \end{itemize}
   \vfill
@@ -396,7 +400,7 @@
   \end{table}
   {\tiny Clang Static Analyzer: analisador estático do compilador Clang. \textit{tree-sitter}: biblioteca que constrói a árvore sintática do código. \textit{Commit}: uma alteração registrada no histórico de um repositório.\par}
   \vfill
-  \fonte{Yang et al. (2025); Hou et al. (2025); Guo et al. (2025). TCC, Seção 2.3 (Tabela 2).}
+  \fonte{Yang et al. (2025); Hou et al. (2025); Guo et al. (2025). TCC, Seção 2.3.4 (Tabela 2).}
 \end{frame}
 
 % ---------------------------------------------------------------
@@ -407,9 +411,9 @@
   \begin{itemize}
     \item Analisador estático de código aberto; regras em YAML, com padrões que imitam a sintaxe da linguagem. \cit{Hou et al., 2025}
     \item Converte o código em uma árvore de sintaxe abstrata universal (UAST): o mesmo motor em mais de 30 linguagens.
-    \item \textbf{Metavariáveis} (\texttt{\$VAR}) capturam um valor e exigem reuso idêntico; \textbf{reticências} (\texttt{...}) pulam trechos irrelevantes.
+    \item \textbf{Metavariáveis} (\texttt{\$VAR}) capturam um valor e exigem reuso idêntico; o \textbf{curinga} (\textit{ellipsis}, \texttt{...}) representa qualquer sequência de código.
     \item Dois modos: \textbf{busca}, que casa formas de código, e \textbf{\textit{taint}}, que rastreia um dado da fonte ao sumidouro (próximo slide).
-    \item \textit{Ruleset} público para C: o pacote \texttt{r/c}. A ``regra tradicional'' do CWE-416 é a regra desse pacote para ele; no CWE-415, a linha de base é o pacote inteiro, porque a regra \texttt{double-free} isolada detecta só 4,4\%.
+    \item \textit{Ruleset} tradicional para C: o pacote \texttt{r/c}. A ``regra tradicional'' do CWE-416 é a regra desse pacote para ele; no CWE-415, a linha de base é o pacote inteiro, porque a regra \texttt{double-free} isolada detecta só 4,4\%.
   \end{itemize}
   \vfill
   \fonte{Hou et al. (2025). TCC, Seção 2.2.1.6.}
@@ -423,7 +427,7 @@
   \raggedright\footnotesize
   Regra de busca em Python: \texttt{pattern} casa funções com senha embutida como argumento padrão; \texttt{pattern-not} exclui as senhas vazias; \texttt{\$FUNC} é uma metavariável.
   \vfill
-  \fonte{Elaborado pelo autor (2026). TCC, Seção 1.1 (Figura 2).}
+  \fonte{Adaptado de Hou et al. (2025). TCC, Seção 1.1 (Figura 2).}
 \end{frame}
 
 \begin{frame}{Modo \textit{taint}: como o SemGrep rastreia um dado}
@@ -490,7 +494,7 @@
   \footnotesize
   \begin{itemize}
     \item \textbf{DSR} \cit{Hevner et al., 2004}: pesquisa orientada à construção e avaliação de artefatos: constructo, modelo, método e instanciação.
-    \item Ciclo em quatro fases: \textit{dataset}; \textit{pipeline} de geração; avaliação no Juliet; aplicação no código real: o \textit{git/git}, código-fonte do próprio Git, em C.
+    \item Ciclo em quatro fases: \textit{dataset}; \textit{pipeline} de geração; avaliação de resultados no Juliet; aplicação no mundo real: o \textit{git/git}, código-fonte do próprio Git, em C.
     \item O projeto previa \textbf{quatro agentes} LLM; a implementação convergiu para \textbf{dois papéis} de LLM (gerador e corretor) e um \textit{gate} determinístico: um filtro, sem LLM, que mede a regra e decide se ela é aprovada.
     \item \textbf{``Multi-agente'' em sentido restrito}: papéis distintos, com instruções próprias (gerador e corretor; o detector, uma etapa prévia; crítico e fusor, opcionais, sem resultado conclusivo), trocando artefatos em um ciclo com retorno.
     \item Não há negociação nem coordenação autônoma: a ordem das etapas é fixa.
@@ -505,7 +509,7 @@
 
   \vspace{0.1cm}
   \raggedright\footnotesize
-  O projeto previa quatro agentes LLM: análise do par de código, geração da regra, assistente de correção (descarte após três tentativas) e consolidação das regras de um mesmo CWE. A entrada seria um \textit{commit} ou os códigos do Juliet.
+  O projeto previa quatro agentes LLM: análise do par de código, geração da regra, correção sintática (descarte após três tentativas) e consolidação das regras de um mesmo CWE. A entrada seria um \textit{commit} ou os códigos do Juliet.
   \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.2.1 (Figura 8).}
 \end{frame}
@@ -622,7 +626,7 @@
   \begin{itemize}
     \item \texttt{yaml}: o modelo escreve a regra inteira, livre;
     \item \texttt{spec}: escreve um JSON, traduzido para a regra;
-    \item \texttt{template}: preenche um molde de regra \textit{taint} já pronto;
+    \item \texttt{template}: preenche uma estratégia \textit{taint} pré-definida;
     \item \texttt{form}: preenche as lacunas de uma regra \textit{taint}, sob uma gramática formal;
     \item \texttt{formsearch}: o mesmo que \texttt{form}, para o modo de busca.
   \end{itemize}
@@ -630,8 +634,8 @@
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.2.3.}
 \end{frame}
 
-\begin{frame}{Combinações de modelo}
-  \textbf{Combinação de modelo} (gerador e corretor), em \textit{hardware} local:
+\begin{frame}{Combinações de modelos}
+  \textbf{Combinação de modelos} (gerador e corretor), em \textit{hardware} local:
   \begin{itemize}
     \item \textbf{C}: Qwen3-4B-Instruct, com 4 bilhões de parâmetros (denso, de uso geral);
     \item \textbf{D}: Qwen3-Coder-30B-A3B, com 30 bilhões (mistura de especialistas: só $\sim$3B ativos por \textit{token}; especializado em código).
@@ -936,7 +940,7 @@
     \item \textbf{CWE-476} (linguagem): ausência de teste de nulo ao longo de um caminho.
   \end{itemize}
   \vfill
-  {\tiny\itshape CWE-457: Variável Não Inicializada; CWE-401: Vazamento de Memória; CWE-415: Liberação Dupla; CWE-476: Ponteiro Nulo.\par}
+  {\tiny\itshape CWE-457: Uso de Variável Não Inicializada; CWE-401: Vazamento de Memória; CWE-415: Liberação Dupla; CWE-476: Desreferenciamento de Ponteiro Nulo.\par}
   \fonte{Elaborado pelo autor (2026). TCC, Seções 2.2.1.7, 3.4.1, 3.4.5 (itens iv a vi) e 3.4.8.}
 \end{frame}
 
@@ -976,7 +980,7 @@
   \end{tabular}
   \end{table}
   \begin{itemize}
-    \item 83\% a 88\% dos \textit{tokens} são de entrada: cada correção reenvia documentação, molde, regra e retorno do \textit{gate}.
+    \item 83\% a 88\% dos \textit{tokens} são de entrada: cada correção reenvia a documentação, o \textit{template}, a regra anterior e o retorno do \textit{gate}.
     \item D, CWE-416: \textbf{1,2 milhão de \textit{tokens}} e \textbf{6,5 horas} por aprovação; as 4 são a mesma regra em comportamento: o processo chegou a uma única regra distinta.
     \item Pago uma vez: depois, a regra roda no SemGrep sem LLM. Cerca de metade dos \textit{tokens} de entrada é estimada.
   \end{itemize}
@@ -1001,16 +1005,17 @@
 \begin{frame}{Avaliação do objetivo geral e da hipótese}
   \footnotesize
   \begin{table}
-  \begin{tabular}{L{4.4cm}L{2.6cm}L{4.8cm}}
+  \begin{tabular}{L{3.2cm}L{3.1cm}L{6.3cm}}
   \toprule
   \textbf{Critério} & \textbf{Resultado} & \textbf{Evidência} \\
   \midrule
-  Objetivo geral: cinco CWEs & Não alcançado & Só o CWE-416 teve regra aprovada \\
+  Objetivo geral: cinco CWEs & Não plenamente alcançado & Só o CWE-416 teve regra aprovada \\
   \midrule
   \multicolumn{3}{l}{\textit{Hipótese, parte 1: superioridade consistente}} \\
+  Formulação ampla & Refutada & Não generalizou às cinco CWEs \\
   CWE-416, o artefato & Não refutada & Regra aprovada supera em \textit{recall} e precisão; $p < 0{,}001$ \\
   CWE-416, o processo & Não sustentada & Chegou à regra em 4 de 50 dobras \\
-  CWE-415 & Só nas médias & \textit{Recall} superior; precisão não em todas as sementes \\
+  CWE-415 & Só nas médias & Só o \textit{recall}, nas médias por semente \\
   \midrule
   \multicolumn{3}{l}{\textit{Hipótese, parte 2}} \\
   \textit{Corner-cases} & Não testada & Nenhum caracterizado \\
@@ -1148,7 +1153,7 @@
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.5 (Tabela 10).}
 \end{frame}
 
-\begin{frame}{Reserva: combinações de modelo}
+\begin{frame}{Reserva: combinações de modelos}
   \begin{table}
   \small
   \begin{tabular}{cp{8cm}c}
@@ -1158,7 +1163,7 @@
   A & Qwen2.5-Coder-3B em todos os papéis & Q6\_K \\
   B & Qwen2.5-Coder-7B & IQ4\_XS \\
   C & Qwen3-4B-Instruct-2507 & Q6\_K \\
-  D & Qwen3-Coder-30B-A3B (\textit{MoE}, $\sim$3B ativos/\textit{token}, \textit{offload} parcial) & IQ4\_XS \\
+  D & Qwen3-Coder-30B-A3B (\textit{Mixture-of-Experts}, $\sim$3B ativos/\textit{token}, \textit{offload} parcial) & IQ4\_XS \\
   E & Qwen3-Coder-30B-A3B, sem troca de modelos entre papéis & IQ4\_XS \\
   F & Phi-4-mini & Q6\_K \\
   \bottomrule
