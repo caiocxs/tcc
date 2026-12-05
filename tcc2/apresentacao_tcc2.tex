@@ -218,7 +218,11 @@
   \footnotesize
   \begin{itemize}
     \item \textbf{Análise estática}: examina o código sem executá-lo, procurando padrões de defeito descritos em \textbf{regras}.
-    \item \textbf{Análise estática tradicional}: regras rígidas, escritas à mão; menos de 5\% das lógicas de detecção da indústria são escritas por usuários comuns. \cit{Hou et al., 2025}
+    \item \textbf{Análise estática tradicional}: regras rígidas, escritas à mão;
+    \begin{itemize}
+      \footnotesize
+      \item Menos de 5\% das lógicas de detecção da indústria são escritas por usuários comuns. \cit{Hou et al., 2025}
+    \end{itemize}
     \item \textbf{Código inteiro em um LLM} (modelo de linguagem de grande escala): dezenas de milhões de \textit{tokens} (pedaços de texto que o modelo processa), dias de processamento e risco de alucinação, isto é, de apontar defeitos que não existem. \cit{Hou et al., 2025}
     \item \textbf{Proposta}: o LLM escreve a regra uma vez; uma ferramenta tradicional a executa, sem LLM.
     \item A ferramenta escolhida é o \textbf{SemGrep}: analisador estático de código aberto, que executa regras escritas em YAML (detalhado adiante).
@@ -308,7 +312,7 @@
 
 \begin{frame}{Hipótese}
   \begin{quote}
-    \itshape A geração automatizada de regras por um \textit{framework} multi-agente baseado em LLMs, integrado ao SemGrep, produzirá taxas de detecção (\textit{recall} e F1-Score) consistentemente superiores, e com maior identificação de \textit{corner-cases}, que os \textit{rulesets} predefinidos (aqui, as regras públicas do próprio SemGrep).
+    \itshape A geração automatizada de regras por um \textit{framework} multi-agente baseado em LLMs, integrado ao SemGrep, produzirá taxas de detecção (\textit{recall} e F1-Score) consistentemente superiores, e com maior identificação de \textit{corner-cases}, que os \textit{rulesets} predefinidos (por exemplo, as regras públicas do próprio SemGrep).
   \end{quote}
   \vspace{0.2cm}
   Duas partes a avaliar no fim, ao lado do objetivo geral (cinco CWEs):
@@ -405,7 +409,7 @@
     \item Converte o código em uma árvore de sintaxe abstrata universal (UAST): o mesmo motor em mais de 30 linguagens.
     \item \textbf{Metavariáveis} (\texttt{\$VAR}) capturam um valor e exigem reuso idêntico; \textbf{reticências} (\texttt{...}) pulam trechos irrelevantes.
     \item Dois modos: \textbf{busca}, que casa formas de código, e \textbf{\textit{taint}}, que rastreia um dado da fonte ao sumidouro (próximo slide).
-    \item \textit{Ruleset} público para C: o pacote \texttt{r/c}. A ``regra tradicional'' de cada CWE é a regra desse pacote para ele; só o CWE-416 e o CWE-415 têm regra direta.
+    \item \textit{Ruleset} público para C: o pacote \texttt{r/c}. A ``regra tradicional'' do CWE-416 é a regra desse pacote para ele; no CWE-415, a linha de base é o pacote inteiro, porque a regra \texttt{double-free} isolada detecta só 4,4\%.
   \end{itemize}
   \vfill
   \fonte{Hou et al. (2025). TCC, Seção 2.2.1.6.}
@@ -459,7 +463,7 @@
       \item Linhas 2 a 6: a \textbf{fonte} é \texttt{free(\$P)}; com \texttt{by-side-effect}, o próprio \texttt{\$P} fica contaminado.
       \item Linhas 7 a 10: o \textbf{sumidouro} é o acesso \texttt{\$P->...}.
       \item Linhas 11 a 15: o \textbf{desinfetante} é \texttt{\$P = NULL}.
-      \item É o formato que o gerador preenche no modo \texttt{template} (adiante).
+      \item É a regra aprovada do CWE-416, em forma simplificada (resultados adiante).
     \end{itemize}
   \end{columns}
   \vfill
@@ -469,7 +473,7 @@
 \begin{frame}{Ferramenta: Juliet Test Suite}
   \footnotesize
   \begin{itemize}
-    \item Coleção de domínio público do NIST, o instituto de padrões dos EUA (repositório SARD) \cit{NSA CAS, 2017}: milhares de casos sintéticos em C/C++ e Java, rotulados por CWE.
+    \item Coleção de domínio público desenvolvida pelo NSA Center for Assured Software \cit{NSA CAS, 2017}: milhares de casos sintéticos em C/C++ e Java, rotulados por CWE.
     \item Cada caso tem uma versão vulnerável e uma corrigida do mesmo código.
     \item O mesmo defeito aparece em várias \textbf{variantes de fluxo}: dentro de uma função, atravessando funções ou arquivos, em laços, com ponteiros intermediários.
     \item E em várias \textbf{variantes funcionais}: o tipo de dado envolvido (\texttt{char}, \texttt{wchar\_t}, \texttt{struct}...).
@@ -927,7 +931,7 @@
   Dois tipos de limite do SemGrep: da \textbf{linguagem} (dá para \textit{escrever} a condição?) e do \textbf{motor} (ele consegue \textit{calcular} a condição escrita?).
   \begin{itemize}
     \item \textbf{CWE-457} (motor): o \textit{taint} não parte de declaração sem valor; uma regra de busca escrita à mão chega a $\approx$31\%.
-    \item \textbf{CWE-415} (motor): as regras geradas usam \texttt{true} e marcam todo \texttt{free} (escrita à mão: 83,8\% de \textit{recall}, 6,42 alertas/KLOC). Com \texttt{only}, a condição é \textbf{expressável} e precisa (95\%), mas o motor vê uma função por vez: 41,9\% de \textit{recall}. O gerador não conhecia a opção.
+    \item \textbf{CWE-415} (motor): as regras geradas usam \texttt{true}, que marca a própria ocorrência; a mesma regra escrita à mão com \texttt{true} marca todo \texttt{free}: 83,8\% de \textit{recall} e 6,42 alertas/KLOC, da ordem dos 6,7 das sintetizadas. Com \texttt{only}, a condição é \textbf{expressável} e precisa (95\%), mas o motor vê uma função por vez: 41,9\% de \textit{recall}. O gerador não conhecia a opção.
     \item \textbf{CWE-401} (linguagem): condição sobre todos os caminhos até a saída, não entre dois pontos.
     \item \textbf{CWE-476} (linguagem): ausência de teste de nulo ao longo de um caminho.
   \end{itemize}
@@ -945,7 +949,7 @@
       \item uma regra compilada direto da lógica do grafo, sem busca.
     \end{itemize}
     \item O que têm em comum é o destino, uma regra SemGrep: o limite parece estar no destino (linguagem e motor), não na busca.
-    \item Mas não são totalmente independentes, e o CWE-415 mostra o risco: atribuído de início à linguagem, a condição era expressável.
+    \item Mas é um argumento apoiado em tentativas que falharam, e o CWE-415 recomenda cautela: atribuído de início à linguagem, a condição era expressável.
     \item No CWE-401, duas dobras chegaram a 61\% e 65\% com ruído baixo e reprovaram por falsos positivos no Juliet.
   \end{itemize}
   \vfill
@@ -973,7 +977,7 @@
   \end{table}
   \begin{itemize}
     \item 83\% a 88\% dos \textit{tokens} são de entrada: cada correção reenvia documentação, molde, regra e retorno do \textit{gate}.
-    \item D, CWE-416: \textbf{1,2 milhão de \textit{tokens}} e \textbf{6,5 horas} por aprovação; como as 4 são a mesma regra em comportamento, cerca de 4,7 milhões por regra distinta.
+    \item D, CWE-416: \textbf{1,2 milhão de \textit{tokens}} e \textbf{6,5 horas} por aprovação; as 4 são a mesma regra em comportamento: o processo chegou a uma única regra distinta.
     \item Pago uma vez: depois, a regra roda no SemGrep sem LLM. Cerca de metade dos \textit{tokens} de entrada é estimada.
   \end{itemize}
   \vfill
@@ -1027,7 +1031,7 @@
       \item 3: o modelo de 4B executa tudo, mas as aprovações vieram do de 30B; a escalabilidade com o tamanho do projeto não foi medida.
     \end{itemize}
     \item \textbf{Contribuições}: distinguir um limite da \textbf{busca} (o método que gera a regra) de um do \textbf{destino} (linguagem e motor do SemGrep); mostrar que poucas repetições enganam; o \textit{pipeline} completo, em \textit{hardware} local.
-    \item \textbf{Próximos passos}: outros repositórios de negativos; testar as regras aprovadas em \textit{bugs} reais; classificar os alertas do \textit{git/git}; motores sensíveis a caminho (CodeQL, Joern).
+    \item \textbf{Próximos passos}: outros repositórios de negativos; motores sensíveis a caminho (CodeQL, Joern); refazer a síntese do CWE-415 com \texttt{only}; classificar os alertas do \textit{git/git}.
   \end{itemize}
   \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Capítulo 4.}

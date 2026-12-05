@@ -1,6 +1,6 @@
 # Roteiro de falas: defesa do TCC2 (limite de 30 minutos)
 
-Tempos entre parênteses são estimativas por slide. Lidas a 130 palavras por minuto, as falas somam cerca de 24,5 minutos; a 110 palavras por minuto, cerca de 29, sem contar as transições entre os 43 slides principais. A folga é pequena: cronometre um ensaio completo e, se passar de 28 minutos, reduza a uma frase as falas dos slides de figura que repetem a tabela anterior (KNighter: visão geral; CWE-416: falsos positivos por configuração; Regra tradicional e regras sintetizadas). Os seis slides depois do "Obrigado" são de reserva, só para a arguição.
+Tempos entre parênteses são estimativas por slide. Lidas a 130 palavras por minuto, as falas somam cerca de 25 minutos; a 110 palavras por minuto, cerca de 29,5, sem contar as transições entre os 43 slides principais. A folga é pequena: cronometre um ensaio completo e, se passar de 28 minutos, reduza a uma frase as falas dos slides de figura que repetem a tabela anterior (KNighter: visão geral; CWE-416: falsos positivos por configuração; Regra tradicional e regras sintetizadas). Os seis slides depois do "Obrigado" são de reserva, só para a arguição.
 
 Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no slide e na fala.
 
@@ -25,33 +25,54 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 ### Slide: O problema (~50s)
 **No TCC:** Capítulo 1, abertura (p. 11-12).
 > "Em 2014, a ausência de uma única verificação de tamanho em uma rotina de manipulação de memória da biblioteca OpenSSL[...] deu origem à vulnerabilidade conhecida como *Heartbleed* (CVE-2014-0160)." (Cap. 1, p. 11)
+> "A falha permitia que qualquer pessoa lesse trechos da memória dos servidores afetados, expondo senhas, dados pessoais e chaves criptográficas." (Cap. 1, p. 11)
+> "Estima-se que, no momento da divulgação, entre 24% e 55% dos servidores HTTPS do milhão de *sites* mais acessados do mundo estavam vulneráveis." (Cap. 1, p. 11)
+> "Entre as organizações expostas estavam o Yahoo e a agência de receita do Canadá (CRA), que teve extraídos os números de seguro social de cerca de 900 contribuintes." (Cap. 1, p. 11)
+> "A Microsoft relata que cerca de 70% das vulnerabilidades de seus produtos às quais atribui um CVE a cada ano são problemas de segurança de memória." (Cap. 1, p. 11)
+> "A equipe do navegador Chromium, do Google, chegou a uma proporção semelhante ao analisar 912 falhas de severidade alta ou crítica registradas desde 2015: cerca de 70% eram problemas de segurança de memória [...]" (Cap. 1, p. 11)
 
 **Fala sugerida:**
-- Em 2014, a falta de uma única checagem de tamanho no OpenSSL, a biblioteca de criptografia usada pela maior parte dos servidores web, deu origem ao Heartbleed.
-- Qualquer pessoa conseguia ler a memória do servidor: senhas, dados pessoais, chaves.
-- Entre 24% e 55% dos servidores HTTPS mais acessados ficaram vulneráveis, entre eles o Yahoo e a Receita Federal do Canadá.
-- E não é exceção: cerca de 70% das vulnerabilidades com CVE, o identificador público de vulnerabilidades, da Microsoft e das falhas graves do Chromium são erros de segurança de memória.
+- Em 2014, a falta de uma única checagem de tamanho no OpenSSL, a biblioteca escrita em C que protege a comunicação de grande parte dos sites da internet, deu origem ao Heartbleed.
+- Qualquer pessoa conseguia ler a memória do servidor;
+  - Senhas, dados pessoais, chaves.
+- Entre 24% e 55% dos servidores HTTPS mais acessados ficaram vulneráveis;
+- Entre eles o Yahoo e a Receita Federal do Canadá.
+- A receita federal confirmou publicamente o roubo dos números de seguro social de cerca de 900 contribuintes através dessa falha.
+- Cerca de 70% das vulnerabilidades com CVE, o identificador público de vulnerabilidades, da Microsoft e das falhas graves do Chromium são erros de segurança de memória.
 
 ### Slide: Duas saídas, dois custos (~1 min)
-**No TCC:** Seção 1.1 (p. 13-15) e Tabela 1 (p. 12).
+**No TCC:** Capítulo 1 (p. 12), Tabela 1 (p. 12), Seção 1.1 (p. 13-15) e Seção 1.4 (p. 17).
+> "Em termos simples, essas ferramentas funcionam como um revisor automático que lê o código em busca de padrões perigosos, sem precisar executá-lo." (Cap. 1, p. 12)
 > "Pesquisas revelam que menos de 5% das lógicas de detecção utilizadas na indústria são criadas por usuários comuns." (Tabela 1, p. 12)
+> "Estudos empíricos confirmam que essa abordagem pode consumir dezenas de milhões de *tokens* e exigir dias de processamento contínuo, criando uma limitação crítica para a escalabilidade das ferramentas. Essa sobrecarga de contexto exacerba o risco de alucinações da inteligência artificial [...]" (Seção 1.1, p. 14)
+> "Gerar as regras uma única vez e reutilizá-las no SemGrep, cuja execução não depende de LLMs, ataca os dois problemas." (Seção 1.4, p. 17)
+> "O SemGrep é uma ferramenta de código aberto na qual o usuário descreve, em arquivos no formato YAML, regras cujos padrões imitam a própria sintaxe da linguagem analisada [...]" (Seção 1.1, p. 15)
 
 **Fala sugerida:**
 - A análise estática examina o código sem executá-lo, procurando padrões de defeito descritos em regras.
 - A forma tradicional depende de regras escritas à mão, por especialistas.
-- A alternativa seria entregar o código inteiro a um LLM, um modelo de linguagem de grande escala: são dezenas de milhões de tokens, os pedaços de texto que o modelo processa, dias de processamento e risco de alucinação, de apontar defeitos que não existem.
+- A alternativa seria entregar o código inteiro a um LLM, um modelo de linguagem de grande escala;
+- São dezenas de milhões de tokens, os pedaços de texto que o modelo processa, dias de processamento e risco de alucinação, de apontar defeitos que não existem.
 - A proposta fica no meio: o LLM escreve a regra uma vez, e uma ferramenta tradicional a executa, sem LLM.
 - A ferramenta escolhida é o SemGrep, um analisador estático de código aberto que executa regras em YAML.
 
 ### Slide: Limitações da análise estática tradicional (~40s)
 **No TCC:** Capítulo 1, Tabela 1 (p. 12).
+> "A dependência de verificações pré-definidas ou modelagens formais restringe as ferramentas a um subconjunto limitado de padrões de *bugs*. Isso prejudica a escalabilidade e a capacidade de detectar vulnerabilidades imprevistas ou casos extremos (*corner-cases*)" (Tabela 1, p. 12)
+> "A configuração de verificações personalizadas exige um alto nível de especialização técnica." (Tabela 1, p. 12)
+> "A necessidade de construir e manter *parsers* específicos para cada nova linguagem exige alta especialização técnica [...]" (Tabela 1, p. 12)
+> "é inviável que verificações manuais estáticas prevejam todas as variações estruturais. Essa generalização falha resulta em uma abundância de alarmes imprecisos no mundo real" (Tabela 1, p. 12)
 
 **Fala sugerida:**
 - A literatura aponta quatro limitações da análise estática tradicional.
 - Ela cobre só os padrões previstos, e escapam os corner-cases, que são casos raros ou atípicos; exige especialistas para escrever as verificações; cada nova linguagem pede um novo analisador; e as regras manuais não preveem todas as variações do código, o que gera alarmes imprecisos.
 
 ### Slide: Três caminhos para projetos de larga escala (~40s)
-**No TCC:** Seção 1.1, Figura 1 (p. 13), adaptada de Yang et al. (2025).
+**No TCC:** Seção 1.1, Figura 1 (p. 13-16), adaptada de Yang et al. (2025).
+> "Em projetos grandes, a análise estática enfrenta dois desafios simultâneos, criar regras para muitos padrões de defeito, incluindo *corner-cases* e semânticas específicas de cada sistema, e percorrer bases de código imensas, e os métodos existentes geralmente sacrificam um deles (Figura 1)" (Seção 1.1, p. 15)
+> "Mesmo com janelas da ordem de milhões de *tokens*, submeter uma base de código inteira ao modelo tem custo proibitivo" (Seção 1.1, p. 14)
+> "a varredura da base é feita pelo próprio analisador, e não pelo LLM, o que contorna o limite de contexto e o custo" (Seção 1.1, p. 15)
+> "Por dispensar a construção de um analisador específico para cada tipo de falha, Hou et al. (2025) utilizam o SemGrep como base para as regras que geram por meio de LLMs, abordagem também adotada neste trabalho." (Seção 1.1, p. 15-16)
 
 **Fala sugerida:**
 - Esta figura, adaptada do KNighter, resume os três caminhos.
@@ -59,8 +80,12 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - É o caminho deste trabalho, com o SemGrep executando as regras.
 
 ### Slide: Pergunta de pesquisa (~45s)
-**No TCC:** Seção 1.2 "Formulação do problema" (p. 16).
+**No TCC:** Seção 1.2 "Formulação do problema" (p. 16); termos no Capítulo 1 (p. 11) e na Seção 2.2.4.4 (p. 32).
 > "Um *framework* multi-agente baseado em LLMs é capaz de sintetizar regras para o SemGrep que detectem vulnerabilidades em código C com *recall* e precisão consistentemente superiores aos do *ruleset* tradicional da ferramenta?" (Seção 1.2, p. 16)
+> "Esses tipos de erro são catalogados pela CWE (*Common Weakness Enumeration*), uma lista mantida pela comunidade que descreve fraquezas comuns de *software* [...]" (Cap. 1, p. 11)
+> "No contexto desse trabalho, representa a proporção de trechos de códigos classificados que realmente eram *bugs*." (Seção 2.2.4.4, p. 32)
+> "Neste caso, indica quantas das vulnerabilidades foram realmente identificadas pelo modelo." (Seção 2.2.4.4, p. 32)
+> "O escopo restringe-se à linguagem C, a cinco categorias de CWE (Seção 2.2.2.2) e ao SemGrep como motor de execução das regras." (Seção 1.2, p. 16)
 
 **Fala sugerida:**
 - A pergunta central é esta [ler o slide].
@@ -72,8 +97,14 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 ## 2. Objetivos
 
 ### Slide: Objetivos (~50s)
-**No TCC:** Seções 1.3.1 e 1.3.2 (p. 16-17).
-> "Como os critérios de sucesso de um objetivo de pesquisa devem ser definidos antes da execução, e não ajustados depois para se adequar ao resultado [...], o objetivo geral é mantido em sua forma original" (1.3.1, p. 16)
+**No TCC:** Seções 1.3.1 e 1.3.2 (p. 16-17) e Seção 2.2.4.4 (p. 33).
+> "Como os critérios de sucesso de um objetivo de pesquisa devem ser definidos antes da execução, e não ajustados depois para se adequar ao resultado [...], o objetivo geral é mantido em sua forma original" (Seção 1.3.1, p. 16-17)
+> "O objetivo geral deste trabalho é demonstrar que um *framework* de síntese automatizada de regras [...] apresenta precisão e *recall* consistentemente superiores às abordagens estáticas tradicionais na detecção de vulnerabilidades críticas em linguagem C." (Seção 1.3.1, p. 16)
+> "Busca-se demonstrar que este modelo supera abordagens estáticas tradicionais na identificação precisa de, no mínimo, cinco categorias de vulnerabilidades de software [...]" (Seção 1.3.1, p. 16)
+> "Determinar os limites de detecção semântica (*corner-cases*) que podem ser superados pela abordagem gerativa de LLMs em relação aos conjuntos de regras predefinidas (*ruleset*) estáticos." (Seção 1.3.2, p. 17)
+> "Avaliar o ganho quantitativo de desempenho (*Recall*, Precisão e F1-Score) de regras sintetizadas dinamicamente frente aos analisadores tradicionais do estado da arte." (Seção 1.3.2, p. 17)
+> "Determinar a viabilidade técnica e a escalabilidade de inferência da arquitetura proposta utilizando modelos de linguagem de menor escala [...]" (Seção 1.3.2, p. 17)
+> "A métrica **F1-Score** representa a média harmônica entre a Precisão e Revocação [...]" (Seção 2.2.4.4, p. 33)
 
 **Fala sugerida:**
 - Os objetivos estão como no texto: critérios não se ajustam depois do resultado.
@@ -81,10 +112,13 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - Os específicos: determinar os corner-cases, os casos atípicos que mencionei, superados pela abordagem gerativa; avaliar o ganho quantitativo, em recall, precisão e F1, que é a média harmônica das duas; e determinar a viabilidade e a escalabilidade com modelos menores, em hardware local.
 
 ### Slide: Hipótese (~30s)
-**No TCC:** Seção 1.3.3 (p. 17).
+**No TCC:** Seção 1.3.3 (p. 17) e Seção 1.1 (p. 15).
+> "A hipótese desta pesquisa é a de que a geração automatizada de regras [...] produzirá taxas de detecção (*Recall* e *F1-Score*) de vulnerabilidades (CWEs) em C consistentemente superiores e com maior identificação de *corner-cases* quando comparada aos conjuntos de regras predefinidas dos analisadores estáticos tradicionais (como por exemplo *ruleset* tradicional do SemGrep)." (Seção 1.3.3, p. 17)
+> "neste trabalho, a expressão *ruleset* tradicional designa as regras desse conjunto para a linguagem C, publicadas no registro público do SemGrep como o pacote `r/c`" (Seção 1.1, p. 15)
+> "A hipótese é avaliada diante dos resultados nas Seções 3.4.6 e 4.1." (Seção 1.3.3, p. 17)
 
 **Fala sugerida:**
-- Os rulesets predefinidos da hipótese são as regras públicas do próprio SemGrep.
+- Os rulesets predefinidos da hipótese são os dos analisadores tradicionais, como as regras públicas do próprio SemGrep.
 - A hipótese tem duas partes, e vou avaliar cada uma no fim, junto com o objetivo geral de cinco CWEs: superioridade consistente nas taxas de detecção, e maior identificação de corner-cases.
 
 ---
@@ -93,7 +127,12 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 
 ### Slide: Trabalho 1: KNighter (~1 min)
 **No TCC:** Seção 2.3.1 (p. 34-36).
-> "Dos 37 *checkers* plausíveis, o agente de triagem classificou 90 relatórios como *bug*; após verificação manual, 61 eram verdadeiros positivos, o que corresponde a uma taxa de falsos positivos de 32,2%." (2.3.1, p. 35)
+> "O KNighter foi o primeiro sistema totalmente automatizado de geração de analisadores estáticos." (Seção 2.3.1, p. 34)
+> "Com um *commit* como entrada, KNighter retorna como saída um analisador gerado para *Clang Static Analyzer* (CSA)." (Seção 2.3.1, p. 34)
+> "Dos 37 *checkers* plausíveis, o agente de triagem classificou 90 relatórios como *bug*; após verificação manual, 61 eram verdadeiros positivos, o que corresponde a uma taxa de falsos positivos de 32,2%." (Seção 2.3.1, p. 35)
+> "Em escala maior, os verificadores sintetizados identificaram 92 novos *bugs* no *kernel* do Linux, dos quais 77 foram confirmados, 57 corrigidos e 30 receberam identificadores CVE" (Seção 2.3.1, p. 35)
+> "Além disso, notaram limitações relacionadas a *Buffer Overflow* e *Use After Free*." (Seção 2.3.1, p. 35)
+> "No entanto, a ferramenta auxiliar difere: enquanto Yang et al. (2025) opera gerenciando regras para CSA, este trabalho opera exclusivamente com SemGrep [...]" (Seção 2.3.1, p. 35)
 
 **Fala sugerida:**
 - O KNighter foi o primeiro sistema totalmente automático de geração de analisadores. Recebe um commit de correção, isto é, uma alteração registrada no histórico, e gera um verificador para o Clang Static Analyzer, o analisador do compilador Clang. 
@@ -101,13 +140,22 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - Daqui eu herdo a automação com agentes de correção; a diferença é usar o SemGrep e os exemplos do Juliet.
 
 ### Slide: KNighter: visão geral (~25s)
-**No TCC:** Seção 2.3.1, Figura 7 (p. 34).
+**No TCC:** Seção 2.3.1, Figura 7 (p. 34-35), e Seção 2.2.3.2 (p. 31).
+> "Na figura 7 mostra como o KNighter funciona em duas fases: sintetização de *checkers*, o projeto analisa o *patch* de entrada para identificar padrões de *bugs*, sintetiza, a partir do conteúdo identificado, um plano de detecção e implementa um CSA *checker*" (Seção 2.3.1, p. 34)
+> "Se ocorre qualquer erro de compilação, é encaminhado para um agente de sintaxe que automaticamente repara o *checker* a partir das mensagens de erro" (Seção 2.3.1, p. 35)
+> "no agente de triagem do KNighter, que descarta alarmes falsos produzidos pelos verificadores gerados" (Seção 2.2.3.2, p. 31)
 
 **Fala sugerida:**
 - Na figura: em cima, a síntese, com análise do padrão, plano, geração e reparo de erros de compilação; embaixo, o verificador roda na base de código e um LLM faz a triagem e o refinamento.
 
 ### Slide: Trabalho 2: Hou et al. (~1 min)
-**No TCC:** Seção 2.3.2 (p. 36-38).
+**No TCC:** Seção 2.3.2 (p. 36-38) e Tabela 2 (p. 41).
+> "A ferramenta de análise estática utilizada é o SemGrep, escolhido pela extensibilidade de suas regras e pelo suporte a mais de 30 linguagens, o que dispensa construir um analisador para cada checagem" (Seção 2.3.2, p. 36)
+> "Para a adaptação de gramática do SemGrep, Hou et al. (2025) utiliza a documentação oficial do SemGrep, incluindo partes relacionadas a Sintaxe de Regras e Sintaxe de Padrões." (Seção 2.3.2, p. 37)
+> "Do ponto de vista técnico, a abordagem proposta segue um *workflow* de três estágios: a Geração, Migração e Otimização das regras." (Seção 2.3.2, p. 36)
+> "Resultados de Hou et al. (2025) criaram 41 regras válidas comparadas com as 37 geradas por Yang et al. (2025) [...]" (Seção 2.3.2, p. 38)
+> "Hou et al. (2025) compara sua efetividade contra ferramentas comuns de análise estática como Smatch, CPPCheck, *ruleset* oficial do SemGrep e TScanCode. Nenhuma das ferramentas identificaram os mesmos de alguns *bugs* que sua metodologia conseguiu [...]" (Seção 2.3.2, p. 38)
+> "intervenção humana (10 a 30 min por iteração)" (Tabela 2, p. 41)
 
 **Fala sugerida:**
 - Hou e colegas geram regras para o próprio SemGrep, escolhido pela extensibilidade e pelas mais de 30 linguagens.
@@ -117,6 +165,13 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 
 ### Slide: Trabalho 3: RepoAudit (~1 min)
 **No TCC:** Seção 2.3.3 (p. 38-40).
+> "**(ii) Explorador**, que percorre o repositório sob demanda, analisando uma função por vez." (Seção 2.3.3, p. 39)
+> "uma nova consulta ao modelo verifica se as condições de caminho entre funções diferentes não se contradizem, descartando o relatório caso se contradigam" (Seção 2.3.3, p. 39)
+> "O agente reproduziu todos os 21 *bugs* relatados em trabalhos anteriores e encontrou 19 novos, totalizando 40 verdadeiros positivos e 11 falsos positivos, uma precisão de 78,43% [...]" (Seção 2.3.3, p. 39)
+> "Sem os validadores, os falsos positivos aumentam 245,45%." (Seção 2.3.3, p. 39)
+> "Segundo, demonstra empiricamente que etapas de validação reduzem de forma expressiva os falsos positivos gerados por LLMs, o que fundamenta a etapa de validação do *pipeline* (o *gate* determinístico, Seção 3.2.2)." (Seção 2.3.3, p. 40)
+> "Primeiro, cobre três das cinco CWEs adotadas neste TCC, oferecendo uma referência direta de desempenho para as mesmas classes de falha." (Seção 2.3.3, p. 40)
+> "o RepoAudit consulta o modelo a cada auditoria, de modo que o custo se repete a cada execução e cresce com o tamanho do projeto, enquanto este trabalho utiliza a LLM apenas para gerar regras" (Seção 2.3.3, p. 40)
 
 **Fala sugerida:**
 - O RepoAudit é um agente que audita o repositório inteiro, seguindo o dado por várias funções.
@@ -125,7 +180,12 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - Ele cobre três das minhas cinco CWEs, mas consulta o LLM a cada auditoria; aqui o LLM só gera a regra.
 
 ### Slide: Síntese comparativa (~30s)
-**No TCC:** Seção 2.3.4, Tabela 2 (p. 41).
+**No TCC:** Seção 2.3.4, Tabela 2 (p. 40-41), e Seção 4.2 (p. 75).
+> "LLMs + Clang Static Analyzer (CSA)" (Tabela 2, p. 41)
+> "intervenção humana (10 a 30 min por iteração)" (Tabela 2, p. 41)
+> "Custo proporcional ao número de fontes e análise entre funções limitada a quatro funções." (Tabela 2, p. 41)
+> "*Recall*, precisão/F1, falsos positivos no Juliet, alertas por KLOC em código real." (Tabela 2, p. 41)
+> "capaz de operar inteiramente em *hardware* de consumo com modelos de linguagem locais de código aberto" (Seção 4.2, p. 75)
 
 **Fala sugerida:**
 - A tabela resume: o KNighter usa o Clang, Hou e colegas dependem de intervenção humana, e o RepoAudit paga o LLM a cada auditoria. Aqui o ciclo é automático, roda em modelos locais e mede os alertas em código real. Os exemplos vêm de um conjunto de testes, o Juliet, que apresento a seguir.
@@ -135,24 +195,37 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 ## 4. Ferramentas utilizadas
 
 ### Slide: Ferramenta: SemGrep (~1 min)
-**No TCC:** Seção 2.2.1.6 (p. 21-23) e Seção 1.1 (p. 15).
-> "O SemGrep disponibiliza um *ruleset* oficial [...]; neste trabalho, a expressão *ruleset* tradicional designa as regras desse conjunto para a linguagem C, publicadas no registro público do SemGrep como o pacote `r/c`." (Seção 1.1, p. 15)
+**No TCC:** Seções 2.2.1.6 e 2.2.1.7 (p. 21-23), Seção 1.1 (p. 15) e Seção 3.4.6 (p. 64).
+> "Sua gramática baseada em YAML mimetiza a sintaxe da linguagem alvo [...]" (Seção 2.2.1.6, p. 21)
+> "SemGrep converte código em uma árvore de sintaxe abstrata universal (UAST), aplicando um *pattern-matching* uniforme em mais de 30 linguagens" (Seção 2.2.1.6, p. 21)
+> "se a metavariável é reutilizada na mesma regra, o SemGrep exigirá que o valor capturado seja exatamente o mesmo" (Seção 2.2.1.6, p. 21)
+> "é possível omitir detalhes não importantes com (...)" (Seção 2.2.1.6, p. 22)
+> "Além do modo de busca (*search*), que casa formas sintáticas de código, o SemGrep possui um modo de rastreamento de contaminação (*taint*), habilitado por `mode: taint`, que pergunta se um dado que nasce em um ponto do código alcança outro" (Seção 2.2.1.7, p. 23)
+> "O SemGrep disponibiliza um *ruleset* oficial [...]; neste trabalho, a expressão *ruleset* tradicional designa as regras desse conjunto para a linguagem C, publicadas no registro público do SemGrep como o pacote `r/c`" (Seção 1.1, p. 15)
+> "do qual duas regras mostraram-se diretamente relevantes para os CWEs avaliados neste trabalho: `c.lang.security.function-use-after-free`, para o CWE-416, e `c.lang.security.double-free`, para o CWE-415." (Seção 3.4.6, p. 64)
 
 **Fala sugerida:**
 - No SemGrep, o padrão da regra imita a sintaxe da própria linguagem, e o código vira uma árvore de sintaxe universal: o mesmo motor serve a mais de 30 linguagens.
 - A metavariável captura um valor e exige que ele se repita igual; as reticências pulam trechos irrelevantes.
 - Ele tem dois modos: o de busca, que casa formas de código, e o taint, que rastreia um dado da fonte ao sumidouro, no próximo slide.
-- O conjunto público de regras para C é o pacote `r/c`; a regra tradicional de cada CWE é a regra dele para esse CWE. Só o 416 e o 415 têm uma.
+- O conjunto público de regras para C é o pacote `r/c`. No CWE-416, a regra tradicional é a regra do pacote para ele; no 415, a linha de base é o pacote inteiro, porque a regra `double-free` sozinha pega só 4,4%.
 
 ### Slide: Exemplo de regra SemGrep (~30s)
-**No TCC:** Seção 1.1, Figura 2 (p. 15).
+**No TCC:** Seção 1.1, Figura 2 (p. 15) e Seção 2.2.1.6 (p. 21-23).
+> "O SemGrep é uma ferramenta de código aberto na qual o usuário descreve, em arquivos no formato YAML, regras cujos padrões imitam a própria sintaxe da linguagem analisada, como ilustra a Figura 2" (Seção 1.1, p. 15)
+> "(i) **Metavariáveis** (ex.: *$USER_DATA*, *$X*), a partir de um cifrão e nome da variável em letras maiúsculas." (Seção 2.2.1.6, p. 21)
+> "Predicados de exclusão, como *pattern-not* e *pattern-not-inside*, descartam ocorrências que já estão protegidas [...]" (Seção 2.2.1.6, p. 22-23)
 
 **Fala sugerida:**
 - Um exemplo de regra de busca, em Python: o `pattern` casa funções com senha embutida como argumento padrão, e o `pattern-not` exclui as senhas vazias. `$FUNC` é uma metavariável, e a mensagem pode reutilizá-la.
 
 ### Slide: Modo *taint* (~1 min)
 **No TCC:** Seção 2.2.1.7 (p. 23-25).
+> "A regra nomeia três papéis: as **fontes** (`pattern-sources`), onde o dado passa a ser considerado contaminado; os **sumidouros** (`pattern-sinks`), onde o uso de um dado contaminado é perigoso; e, opcionalmente, os **desinfetantes** (`pattern-sanitizers`), onde a contaminação termina." (Seção 2.2.1.7, p. 23)
+> "com a fonte `free(p)`, ficaria contaminado o resultado da chamada, que nem existe, pois `free` não retorna valor, e não a variável `p`, que é o que importa nos usos seguintes." (Seção 2.2.1.7, p. 23)
 > "A opção `by-side-effect` resolve isso. Quando a fonte casa, a variável indicada por `focus-metavariable` passa a ser considerada contaminada daquele ponto do código em diante [...]" (Seção 2.2.1.7, p. 23)
+> "Com `by-side-effect: true`, a própria ocorrência casada pela fonte também conta como contaminada: em `free(p)`, o `p` que aparece dentro da chamada já está contaminado. Com `by-side-effect: only`, a contaminação vale apenas para as ocorrências seguintes da variável, e não para a que a fonte casou" (Seção 2.2.1.7, p. 23)
+> "Assim, em `free(p); ...; p->campo = 1;` a contaminação nasce em `free(p)` e chega ao sumidouro `p->campo`, e o achado é reportado; se entre as duas linhas houver `p = NULL`, o desinfetante encerra o rastreamento e nada é reportado." (Seção 2.2.1.7, p. 24)
 
 **Fala sugerida:**
 - Uma regra de taint tem três papéis: a fonte, onde o dado fica "contaminado"; o sumidouro, onde usar esse dado é perigoso e o alerta sai; e o desinfetante, onde a contaminação termina.
@@ -161,16 +234,24 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - No exemplo: depois de `free(p)`, `p->campo` gera alerta; com `p = NULL` no meio, não.
 
 ### Slide: Regra *taint* para o CWE-416 (~30s)
-**No TCC:** Seção 2.2.1.7, Figura 6 (p. 24).
+**No TCC:** Seção 2.2.1.7, Figura 6 (p. 24), e Seção 3.2.3 (p. 46).
+> "Em forma simplificada, a fonte é `free($P)`, com a própria variável contaminada por efeito colateral; um dos sumidouros é o acesso `$P->...`; e os desinfetantes são as reatribuições, como `$P = NULL`" (Seção 2.2.1.7, p. 24)
+> "o modelo preenche uma estratégia pré-definida de rastreamento de contaminação (*taint*, Seção 2.2.1.7), representada como um JSON de preenchimento, reduzindo a liberdade de síntese à escolha dos padrões e nomes de funções relevantes" (Seção 3.2.3, p. 46)
 
 **Fala sugerida:**
-- E esta é a mesma ideia escrita como regra: as linhas 2 a 6 são a fonte, `free($P)` com `by-side-effect`; as linhas 7 a 10, o sumidouro, um acesso a `$P`; e as linhas 11 a 15, o desinfetante, `$P = NULL`. É esse molde que o gerador preenche no formato `template`.
+- E esta é a mesma ideia escrita como regra: as linhas 2 a 6 são a fonte, `free($P)` com `by-side-effect`; as linhas 7 a 10, o sumidouro, um acesso a `$P`; e as linhas 11 a 15, o desinfetante, `$P = NULL`. É a regra aprovada do CWE-416, em forma simplificada.
 
 ### Slide: Ferramenta: Juliet Test Suite (~50s)
-**No TCC:** Seção 2.2.4.1 (p. 31-32).
+**No TCC:** Seção 2.2.4.1 (p. 31-32), Seção 3.2.2 (p. 45), Tabela 6 (p. 52), Seção 3.4.8 (p. 70) e Seção 4.3 (p. 77).
+> "O *Juliet Test Suite* é uma coleção de programas escritos em C/C++ e Java, contendo casos de teste sintéticos, que foram desenvolvidas como exemplos de vulnerabilidades" (Seção 2.2.4.1, p. 31)
+> "A coleção foi desenvolvida por NSA Center for Assured Software (2017), um projeto de domínio público. A versão mais recente 1.3 para C/C++ possui mais de 64 mil casos de teste espalhados em mais de 100 mil arquivos." (Seção 2.2.4.1, p. 31)
+> "976 vulneráveis e 976 corrigidos" (Tabela 6, p. 52)
+> "os 6 casos de cada uma das 19 variantes de fluxo do Juliet que cabem em uma função (01 a 18 e 31), e nenhum caso das variantes que cruzam funções ou arquivos ou usam globais, ponteiros para ponteiros ou uniões" (Seção 3.4.8, p. 70)
+> "mas não por variante funcional (o tipo de dado do caso, como `char`, `wchar_t` ou `struct`), que aparece dos dois lados" (Seção 4.3, p. 77)
+> "pares de código vulnerável/seguro do *dataset* (`pairs`)" (Seção 3.2.2, p. 45)
 
 **Fala sugerida:**
-- O Juliet é uma coleção pública do NIST, o instituto de padrões dos Estados Unidos, com milhares de casos sintéticos, rotulados por CWE, cada um em duas versões: a vulnerável e a corrigida.
+- O Juliet é uma coleção de domínio público desenvolvida pelo NSA Center for Assured Software, com milhares de casos sintéticos, rotulados por CWE, cada um em duas versões: a vulnerável e a corrigida.
 - O mesmo defeito aparece em várias variantes de fluxo: dentro de uma função, atravessando funções ou arquivos, em laços, com ponteiros intermediários. E em variantes funcionais, que mudam o tipo de dado envolvido.
 - Aqui ele fornece treino e teste, as versões corrigidas medem os falsos positivos, e o par pode servir de exemplo ao modelo.
 
@@ -180,7 +261,10 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 
 ### Slide: Método: DSR e "multi-agente" (~1 min)
 **No TCC:** Seção 3.1 (p. 42), Seção 3.2.1 (p. 42) e Seção 3.2.2 (p. 42-43).
-> "O termo multi-agente, mantido no título, deve ser lido nesse sentido restrito: o sistema é composto de papéis distintos [...] que trocam artefatos [...] em um ciclo com retorno [...]; não há negociação nem coordenação autônoma entre eles, e a ordem das etapas é fixa." (3.2.2, p. 43)
+> "O DSR é um paradigma de pesquisa fundamentalmente focado na resolução de problemas, responsável por produzir quatro tipos de artefatos: constructos, modelos, métodos, instanciações" (Seção 3.1, p. 42)
+> "(4) **aplicação no mundo real**, em que as regras são executadas sobre o repositório *open-source* *git/git*, assumido como funcionalmente correto, para medir a taxa de alertas por KLOC." (Seção 3.1, p. 42)
+> "o sistema implementado estrutura-se em dois papéis centrais executados por modelos de linguagem (**gerador** e **corretor**) e um componente determinístico, o ***gate* de avaliação** [...]" (Seção 3.2.2, p. 42)
+> "O termo multi-agente, mantido no título, deve ser lido nesse sentido restrito: o sistema é composto de papéis distintos [...] que trocam artefatos [...] em um ciclo com retorno [...]; não há negociação nem coordenação autônoma entre eles, e a ordem das etapas é fixa." (Seção 3.2.2, p. 43)
 
 **Fala sugerida:**
 - O método é o Design Science Research: construir um artefato e avaliá-lo, com quatro tipos de contribuição, constructo, modelo, método e instanciação.
@@ -189,22 +273,32 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - Por isso "multi-agente" vale aqui num sentido restrito: são papéis distintos, com instruções próprias, que trocam artefatos num ciclo com retorno. O detector é uma etapa prévia; crítico e fusor são opcionais. Não há negociação, e a ordem é fixa.
 
 ### Slide: Arquitetura proposta no projeto (~40s)
-**No TCC:** Seção 3.2.1, Figura 8 (p. 43).
+**No TCC:** Seção 3.2.1, Figura 8 (p. 42-43).
+> "O projeto inicial previa um *pipeline* de quatro agentes LLM (Figura 8): análise e abstração dos exemplos de código vulnerável e corrigido; síntese da regra na gramática do SemGrep; correção sintática, com descarte da regra após três tentativas; e consolidação periódica das regras de um mesmo CWE." (Seção 3.2.1, p. 42)
+> "O módulo de *dataset* combinaria o Juliet Test Suite com históricos de *commits* de projetos *open-source*." (Seção 3.2.1, p. 42)
+> "A Seção 3.2.2 descreve como esse desenho foi reduzido durante a implementação." (Seção 3.2.1, p. 42)
 
 **Fala sugerida:**
 - No projeto, o pipeline tinha quatro agentes LLM: um que analisa o par de código e descreve o padrão, um que gera a regra, um assistente que corrige erros do SemGrep, descartando a regra após três tentativas, e um que consolidaria as regras de um mesmo CWE.
 - A entrada seria um commit ou os códigos do Juliet. Na implementação, isso foi reduzido.
 
 ### Slide: Arquitetura efetivamente implementada (~50s)
-**No TCC:** Seção 3.2.2, Figura 9 (p. 44).
+**No TCC:** Seção 3.2.2 (p. 43) e Figura 9 (p. 44).
+> "A entrada reúne os casos do Juliet Test Suite, divididos em treino e teste por variante de fluxo, o repositório *git/git*, também dividido em treino e teste, e os exemplos escolhidos para o gerador. O gerador escreve a regra candidata, que o *gate* avalia apenas sobre o treino." (Seção 3.2.2, p. 43)
+> "Se a regra é aprovada, ela é executada sobre o teste e passa ao conjunto final; se é reprovada, o crítico, quando ativado, explica a causa provável, e o corretor escreve uma nova versão, que volta ao *gate*." (Seção 3.2.2, p. 43)
 
 **Fala sugerida:**
 - Esta é a arquitetura que de fato rodou. A entrada são os casos do Juliet, divididos em treino e teste, e o git/git, também dividido.
 - O gerador escreve a regra no formato configurado; o gate a avalia no treino; aprovada, ela é medida no teste e entra no conjunto final; reprovada, passa pelo crítico, que é opcional, e pelo corretor, que escreve uma nova versão e a devolve ao gate.
 
 ### Slide: Arquitetura implementada e critério de aprovação (~50s)
-**No TCC:** Seção 3.2.2 (p. 42-45).
-> "Uma regra é considerada **aprovada** quando satisfaz, no conjunto de treinamento, os três critérios do *gate* definidos na Seção 3.2.6" (3.2.2, p. 44)
+**No TCC:** Seção 3.2.2 (p. 42-45), Seção 3.2.3 (p. 46) e Seção 3.2.6 (p. 50-51).
+> "O ciclo se repete até a aprovação ou até o fim do orçamento de seis correções, o que dá até sete tentativas avaliadas por dobra, contando a geração." (Seção 3.2.2, p. 43)
+> "com o orçamento original de três, o corretor repetia a mesma regra reprovada já na terceira ou quarta tentativa. A repetição persistiu em parte das execuções [...], o que motivou o mecanismo `field_correct`" (Seção 3.2.2, p. 44)
+> "o corretor responde apenas com o novo valor de um único campo (um padrão, uma exclusão ou um padrão de exclusão de contexto), escolhido ciclicamente a cada tentativa, enquanto o restante da regra permanece inalterado." (Seção 3.2.3, p. 46)
+> "Uma regra é considerada **aprovada** quando satisfaz, no conjunto de treinamento, os três critérios do *gate* definidos na Seção 3.2.6" (Seção 3.2.2, p. 45)
+> "Uma regra somente é considerada aprovada quando atinge *recall* mínimo de 50% no conjunto de treinamento, nenhum falso positivo no Juliet Test Suite e taxa de alerta no mundo real igual ou inferior a 0,1 alertas por KLOC." (Seção 3.2.6, p. 50-51)
+> "a taxa de alertas em código assumido correto, um desses critérios, é chamada neste texto também de **ruído**." (Seção 3.2.2, p. 45)
 
 **Fala sugerida:**
 - O corretor tenta até seis vezes. Como ele tendia a repetir a mesma regra, criei o `field_correct`, que corrige só o campo apontado.
@@ -212,7 +306,12 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 
 ### Slide: Protocolo de avaliação e métrica (~1,1 min)
 **No TCC:** Seção 2.2.4.4 (p. 32-33) e Seção 3.2.6 (p. 50-51).
-> "Esse critério não verifica se o alerta aponta a linha exata do defeito, o que favorece regras amplas [...] o *recall* só é tomado como evidência quando acompanhado de zero falso positivo no Juliet e de ruído baixo em código real" (2.2.4.4, p. 33)
+> "A avaliação de cada regra sintetizada segue um protocolo de validação cruzada por dobras (*k-fold cross-validation*), com k = 5, agrupado pelas variantes de fluxo do Juliet Test Suite [...]" (Seção 3.2.6, p. 50)
+> "“Dobra aprovada” designa, portanto, uma execução cuja regra passou no *gate*." (Seção 3.2.6, p. 50)
+> "Os arquivos do repositório *git/git* são divididos, de forma determinística, em uma parte de treino (70%) e uma de teste (30%) [...]" (Seção 3.2.6, p. 51)
+> "A semente determina a distribuição das variantes entre as dobras, os exemplos mostrados ao gerador e a divisão do *git/git* em treino e teste" (Seção 3.2.6, p. 50)
+> "cada configuração experimental foi repetida com múltiplas sementes (*seeds*) de particionamento, inicialmente duas e, nas configurações consideradas mais relevantes, estendidas a cinco." (Seção 3.2.6, p. 50)
+> "Esse critério não verifica se o alerta aponta a linha exata do defeito, o que favorece regras amplas [...] o *recall* só é tomado como evidência quando acompanhado de zero falso positivo no Juliet e de ruído baixo em código real" (Seção 2.2.4.4, p. 33)
 
 **Fala sugerida:**
 - A avaliação é por validação cruzada: as variantes de fluxo do Juliet são divididas em cinco grupos, e em cada dobra a regra é sintetizada com quatro grupos e testada no quinto. Uma dobra aprovada é uma execução cuja regra passou.
@@ -221,7 +320,12 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - E, como é usual no Juliet, um alerta em qualquer linha da função vulnerável conta como acerto. Isso favorece regras amplas, então o recall só vale junto com zero falsos positivos e ruído baixo.
 
 ### Slide: Ambiente experimental e dados (~35s)
-**No TCC:** Seção 3.3.1, Tabelas 5 e 6 (p. 51-52).
+**No TCC:** Seção 3.3.1, Tabelas 5 e 6 (p. 51-52), e Seção 4.2 (p. 75).
+> "capaz de operar inteiramente em *hardware* de consumo com modelos de linguagem locais de código aberto" (Seção 4.2, p. 75)
+> "NVIDIA GeForce GTX 1060, 6 GB" (Tabela 5, p. 52)
+> "O modelo de 30 bilhões de parâmetros (16,4 GB) não cabe na memória da placa de vídeo; por isso, apenas 10 de suas 48 camadas são carregadas na GPU e as demais permanecem na memória principal [...]" (Seção 3.3.1, p. 52)
+> "Juliet, CWE-401 [...] 976 [...] Juliet, CWE-416 [...] 138" (Tabela 6, p. 52)
+> "644 arquivos `.c` (399.562 linhas), assumidos corretos" (Tabela 6, p. 52)
 
 **Fala sugerida:**
 - Tudo rodou num computador doméstico, com placa de vídeo de 6 GB; o modelo de 30 bilhões só cabe nela em parte.
@@ -232,7 +336,13 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 ## 6. Configurações avaliadas
 
 ### Slide: Formatos de saída do gerador (~50s)
-**No TCC:** Seção 3.2.3 (p. 45-47).
+**No TCC:** Seção 3.2.3 (p. 45-46).
+> "cinco formatos distintos de saída foram implementados e avaliados para a regra candidata, cada um restringindo de forma diferente a liberdade do modelo gerador" (Seção 3.2.3, p. 45)
+> "o modelo escreve livremente a regra completa na gramática YAML do SemGrep" (Seção 3.2.3, p. 45)
+> "o modelo escreve uma especificação em JSON dos padrões, posteriormente traduzida deterministicamente para a gramática do SemGrep" (Seção 3.2.3, p. 45)
+> "o modelo preenche uma estratégia pré-definida de rastreamento de contaminação" (Seção 3.2.3, p. 46)
+> "o modelo preenche as lacunas de uma regra em modo *taint* (fonte, desinfetantes e usos perigosos de uma variável), com o decodificador do modelo restrito por uma gramática formal do esqueleto" (Seção 3.2.3, p. 46)
+> "equivalente ao anterior, porém para o modo de busca (*search*) do SemGrep" (Seção 3.2.3, p. 46)
 
 **Fala sugerida:**
 - O formato de saída é a forma em que o gerador entrega a regra, do mais livre ao mais restrito.
@@ -240,14 +350,21 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 
 ### Slide: Combinações de modelo (~45s)
 **No TCC:** Seção 3.2.5 e Tabela 4 (p. 49-50).
-> "As combinações C e D diferem não só no número de parâmetros, mas também na família [...], na arquitetura [...] e na quantização, de modo que a diferença entre elas não pode ser atribuída ao porte isoladamente." (3.2.5, p. 49)
+> "Todas as combinações utilizam o mesmo modelo de 3 bilhões de parâmetros (Qwen2.5-Coder-3B) na etapa de detecção inicial de vulnerabilidades, variando o modelo responsável pela geração e correção das regras." (Seção 3.2.5, p. 49)
+> "a combinação C, baseada em um modelo de 4 bilhões de parâmetros" (Seção 3.2.5, p. 49)
+> "Qwen3-Coder-30B-A3B (*Mixture-of-Experts*, aproximadamente 3 bilhões de parâmetros ativos por *token*, com *offload* parcial para GPU)" (Tabela 4, p. 50)
+> "As combinações C e D diferem não só no número de parâmetros, mas também na família [...], na arquitetura [...] e na quantização, de modo que a diferença entre elas não pode ser atribuída ao porte isoladamente." (Seção 3.2.5, p. 49)
 
 **Fala sugerida:**
 - A combinação é qual LLM gera e corrige. As principais: a C, de 4 bilhões de parâmetros, de uso geral; e a D, de 30 bilhões, especializada em código, com uns 3 bilhões ativos por token.
 - Um cuidado: C e D diferem em porte, família, arquitetura e quantização, que é a compressão dos pesos. Então eu não atribuo a diferença entre elas só ao tamanho.
 
 ### Slide: Modo de exemplos e mecanismos do corretor (~45s)
-**No TCC:** Seção 3.2.2 (p. 42-45).
+**No TCC:** Seção 3.2.2 (p. 42-45), Seção 3.2.4 (p. 47) e Seção 3.2.5 (p. 49).
+> "o parâmetro de **modo de exemplos** (`example_mode`), que determina o que é mostrado ao gerador: os achados do detector (`findings`, padrão), pares de código vulnerável/seguro do *dataset* (`pairs`), achados da análise de grafos de eventos (`graph`) ou nenhum exemplo (`none`)." (Seção 3.2.2, p. 45)
+> "Apontar textualmente onde um defeito pode estar é uma tarefa estruturalmente mais tolerante a erro do que produzir uma regra sintaticamente válida, de modo que um modelo pequeno foi usado para a primeira" (Seção 3.2.5, p. 49)
+> "Para cada função do código-fonte analisado, esse componente constrói, por meio de *tree-sitter*, um grafo de eventos (alocação, liberação, uso, reatribuição) conectados por arestas de fluxo de controle [...]" (Seção 3.2.4, p. 47)
+> "o ***guard***, que impede que uma correção substitua a melhor regra já encontrada caso a nova versão apresente pontuação inferior; o **`project_apis`**, que insere no *prompt* os nomes das funções de memória próprias do projeto-alvo" (Seção 3.2.2, p. 45)
 
 **Fala sugerida:**
 - O modo de exemplos é o que o gerador vê: o relatório do detector, um LLM pequeno que aponta trechos suspeitos; o par do Juliet; ou os achados de um analisador de grafos que construí, sem LLM, que segue alocação, liberação e uso de cada ponteiro.
@@ -260,7 +377,14 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 *(É o bloco mais longo. Fale devagar nos dois slides da comparação.)*
 
 ### Slide: Síntese dos resultados por CWE (~1 min)
-**No TCC:** Seção 3.4, Tabela 7 (p. 54).
+**No TCC:** Seção 3.4, Tabela 7 (p. 54), Seção 3.4.1 (p. 55), Seção 3.4.3 (p. 57-58) e Seção 3.4.5 (p. 59).
+> "Ao final das rodadas experimentais, apenas o CWE-416 obteve alguma dobra aprovada pelo *gate*, e de forma inconsistente entre sementes" (Seção 3.4.5, p. 59)
+> "CWE-415 [...] 43,3%–76,3% [...] 0 de 5 [...] CWE-401 [...] 25,2%–25,7% [...] 0 de 2 [...] CWE-476 [...] 22,9%–24,8% [...] 0 de 2" (Tabela 7, p. 54)
+> "duas das cinco sementes passaram a obter ao menos uma dobra aprovada" (Seção 3.4.3, p. 57)
+> "Em nenhuma das cinco sementes da melhor configuração (`yaml`, `example_mode=graph`, combinação D) os três critérios do *gate* foram satisfeitos ao mesmo tempo" (Seção 3.4.5, p. 59)
+> "(*recall* médio por semente de 5,0% e 0%)" (Seção 3.4.1, p. 55)
+> "*Recall*: faixa das médias por semente no conjunto de teste." (Tabela 7, p. 54)
+> "a dobra efetivamente aprovada em cada uma dessas duas sementes obteve 57,14% de *recall* (o valor mais baixo entre as cinco dobras de sua semente)" (Seção 3.4.3, p. 57)
 
 **Fala sugerida:**
 - Só o CWE-416 teve regra aprovada pelo gate, em duas das cinco sementes.
@@ -268,24 +392,36 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - A coluna de recall é a média das cinco dobras, incluindo as reprovadas. A dobra que de fato passou no gate teve 57%.
 
 ### Slide: CWE-416: evolução até a melhor configuração (~1 min)
-**No TCC:** Seção 3.4.3 (p. 56-58), Tabela 8 (p. 56) e Figura 10 (p. 57).
-> "A combinação do parâmetro `pairs` com os mecanismos `guard` e `project_apis` alterou o *recall* sem direção definida [...] porém às custas de um aumento severo de ruído" (3.4.3, p. 57)
+**No TCC:** Seção 3.4.3 (p. 56-58), Tabela 8 (p. 56), Figura 10 (p. 57) e Seção 3.4.5 (p. 60).
+> "O que variou entre as sementes foi o ruído: o número de falsos positivos no conjunto de teste (84 a 320 ocorrências) [...]" (Seção 3.4.3, p. 57)
+> "A combinação do parâmetro `pairs` com os mecanismos `guard` e `project_apis` alterou o *recall* sem direção definida [...] porém às custas de um aumento severo de ruído (619 a 799 falsos positivos; 25,6 a 47,3 alertas por KLOC no mundo real)" (Seção 3.4.3, p. 57)
+> "uma rodada dedicada isolou o `project_apis` como causa." (Seção 3.4.5, p. 60)
+> "`pairs` + `guard` [...] 12–216" (Tabela 8, p. 56)
+> "o ganho em número de sementes com aprovação (de uma para duas de cinco) é modesto, e o total de dobras aprovadas foi o mesmo nas duas configurações (duas)" (Seção 3.4.3, p. 57-58)
+> "a dobra efetivamente aprovada em cada uma dessas duas sementes obteve 57,14% de *recall* [...], acompanhado de uma taxa de alerta no mundo real de apenas 0,03 a 0,04 alertas por KLOC [...]; as demais dobras, com *recall* mais alto, foram justamente as que geraram ruído excessivo e não foram aprovadas." (Seção 3.4.3, p. 57)
 
 **Fala sugerida:**
 - A configuração `pairs` já tinha recall alto, mas de 84 a 320 falsos positivos.
-- Somar `guard` e `project_apis` não mudou o recall de forma consistente e levou os falsos positivos para 600 a 800. Uma rodada dedicada mostrou que a causa era o `project_apis`.
+- Somar `guard` e `project_apis` não mudou o recall de forma consistente e levou os falsos positivos para 600 a 800. Uma rodada dedicada isolou o `project_apis` como causa.
 - Só com o `guard`, os falsos positivos caíram para 12 a 216, mas o total de dobras aprovadas empatou com a configuração sem ele.
-- A dobra aprovada teve 57% de recall e 0,03 alerta por mil linhas: passou por ser a mais silenciosa.
+- A dobra aprovada teve 57% de recall e 0,03 a 0,04 alerta por mil linhas: passou por ser a mais silenciosa.
 
 ### Slide: CWE-416: falsos positivos por configuração (~20s)
 **No TCC:** Seção 3.4.3, Figura 10 (p. 57).
+> "Falsos positivos no conjunto de teste, por semente (soma das cinco dobras; escala logarítmica)" (Figura 10, p. 57)
+> "porém às custas de um aumento severo de ruído (619 a 799 falsos positivos; 25,6 a 47,3 alertas por KLOC no mundo real), não resultando em nenhuma dobra aprovada." (Seção 3.4.3, p. 57)
+> "semente com dobra aprovada" (Figura 10, p. 57)
 
 **Fala sugerida:**
 - O mesmo em gráfico, em escala logarítmica: o `project_apis` empurra os falsos positivos para centenas, e os círculos cheios são as sementes com dobra aprovada.
 
 ### Slide: CWE-416: a regra aprovada supera a tradicional no Juliet (~1,3 min)
-**No TCC:** Seção 3.4.6 (p. 64-66), Tabela 11 (p. 65).
-> "A comparação que corresponde ao que o *framework* efetivamente entrega é a da regra aprovada: avaliada sobre o mesmo conjunto que a regra tradicional, ela detecta 52,2% dos casos do CWE-416 (72 de 138) sem nenhum falso positivo, com F1 de 0,69 contra 0,276." (3.4.6)
+**No TCC:** Seção 3.4.6 (p. 64-66), Tabela 11 (p. 65) e Seção 4.1 (p. 73).
+> "*recall* de 52,2% contra 17,4% e precisão de 100% contra 66,7% (F1 de 0,69 contra 0,276)" (Seção 4.1, p. 73)
+> "Pacote `r/c` inteiro [...] 29,0%" (Tabela 11, p. 65)
+> "A comparação que corresponde ao que o *framework* efetivamente entrega é a da regra aprovada: avaliada sobre o mesmo conjunto que a regra tradicional, ela detecta 52,2% dos casos do CWE-416 (72 de 138) sem nenhum falso positivo, com F1 de 0,69 contra 0,276." (Seção 3.4.6, p. 65)
+> "o teste de McNemar exato sobre esses pares discordantes dá p ≈ 6 × 10⁻⁸ (contra o pacote `r/c` inteiro, 64 contra 32 e p ≈ 0,001)." (Seção 3.4.6, p. 66)
+> "por isso a Tabela 11 traz também a regra aprovada, medida, como a tradicional, sobre o conjunto inteiro." (Seção 3.4.6, p. 66)
 
 **Fala sugerida:**
 - Este é o resultado central.
@@ -296,13 +432,21 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 *(Pausa curta: 52% sem falso positivo, contra 17%.)*
 
 ### Slide: Regra tradicional e regras sintetizadas (~30s)
-**No TCC:** Seção 3.4.6, Figura 12 (p. 65).
+**No TCC:** Seção 3.4.6 (p. 64), Figura 12 (p. 65) e Seção 4.1 (p. 73).
+> "Em cada painel, a barra escura é a linha de base tradicional (no CWE-416, a regra isolada; no CWE-415, o pacote `r/c` inteiro); a faixa clara vai do menor ao maior valor da melhor configuração sintetizada entre as cinco sementes, e cada círculo é uma semente; o losango é a regra aprovada do CWE-416, avaliada sobre o mesmo conjunto que a tradicional." (Seção 3.4.6, p. 64)
+> "a regra aprovada, avaliada sobre o mesmo conjunto que a regra tradicional, a supera nas duas medidas da pergunta" (Seção 4.1, p. 73)
 
 **Fala sugerida:**
 - Em gráfico, nos dois CWEs: a barra escura é a tradicional, a faixa vai da pior à melhor semente, e o losango é a regra aprovada do 416, acima da tradicional em recall e precisão.
 
 ### Slide: A comparação, com as ressalvas (~1,2 min)
-**No TCC:** Seção 3.4.6 (p. 64-66) e Seção 3.4.7 (p. 68).
+**No TCC:** Seção 3.4.6 (p. 64-66), Seção 3.4.7 (p. 68) e Seção 4.1 (p. 73-74).
+> "Como o conjunto inteiro inclui as variantes de treino de cada regra aprovada, vale notar que, no teste isolado da própria dobra, três delas detectaram 57,1% dos casos e uma 30,8%, todas sem falso positivo." (Seção 3.4.6, p. 66)
+> "O *framework* chegou a essa regra em 4 das 50 dobras dessas duas configurações." (Seção 4.1, p. 73)
+> "ela detecta exatamente os mesmos casos que uma regra escrita à mão que casa apenas desreferências do ponteiro liberado" (Seção 3.4.6, p. 66)
+> "O valor demonstrado é, portanto, o de chegar automaticamente, a partir de exemplos e sem intervenção humana, a uma regra que um especialista escreve em poucas linhas [...]" (Seção 4.1, p. 73)
+> "A comparação mede apenas o desempenho no Juliet, e não o ruído em código real exigido pelo *gate*" (Seção 3.4.6, p. 66)
+> "no CWE-415, que nunca foi aprovado, apoiada apenas pelas médias por semente, e apenas quanto a *recall*" (Seção 4.1, p. 74)
 
 **Fala sugerida:**
 - Agora as ressalvas, que estão no texto.
@@ -313,7 +457,13 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - No CWE-415, sem regra aprovada, as médias superam o pacote em recall, mas a precisão não supera em todas as sementes.
 
 ### Slide: A lição metodológica das repetições (~1 min)
-**No TCC:** Seção 3.4.4 (p. 58-59), Figura 11 (p. 58) e Seção 3.4.7, Tabela 13 (p. 69).
+**No TCC:** Seção 3.4.4 (p. 58-59), Figura 11 (p. 58) e Seção 3.4.7, Tabela 13 (p. 68-69).
+> "suas duas sementes originais apresentaram *recall* de 63,8% e 64,8%, valores próximos entre si que, isoladamente, sugeririam um resultado estável em torno de 64%." (Seção 3.4.4, p. 58)
+> "A extensão para cinco sementes revelou uma realidade distinta: 63,8%, 64,8%, 47,3%, 43,3% e 76,3%, uma amplitude de 33 pontos percentuais" (Seção 3.4.4, p. 58)
+> "um resultado obtido com poucas repetições pode enganar" (Seção 3.4.4, p. 58)
+> "A causa dessa variação, porém, não é a semente em si. [...] o que varia muito é a dobra individual, que testa poucas variantes de fluxo cada uma, e o próprio caminho da geração." (Seção 3.4.4, p. 58)
+> "por soma de quadrados hierárquica nos níveis CWE, configuração, execução e dobra (478 dobras com regra, modelos locais)" (Seção 3.4.7, p. 68-69)
+> "as duas sementes aprovadas da configuração `pairs` + `guard` do CWE-416 mantiveram ao menos uma dobra aprovada, mas não as mesmas dobras, e a primeira semente da configuração `pairs` passou de duas dobras aprovadas para nenhuma: o retorno do *gate* enviado ao corretor não é determinístico" (Seção 3.4.4, p. 59)
 
 **Fala sugerida:**
 - No gráfico, o recall médio de cada semente no CWE-415. As duas primeiras deram 63,8% e 64,8%. Pareciam estáveis. Com cinco, a amplitude foi de 33 pontos.
@@ -323,6 +473,10 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 
 ### Slide: Modo de exemplos `graph` (~40s)
 **No TCC:** Seção 3.2.4 (p. 47-49) e Seção 3.4.5, item (v), Tabela 9 (p. 60-61).
+> "testar se seus achados, por identificarem precisamente as duas linhas de código envolvidas em cada ocorrência (a liberação e o uso posterior), constituiriam exemplos de treinamento de maior qualidade para o gerador [...]" (Seção 3.2.4, p. 47)
+> "Substituir os achados do detector pelos achados do analisador de grafos como exemplo (`example_mode=graph`) tornou a regra do CWE-416 mais abrangente, não mais silenciosa: o *recall* subiu, mas a precisão caiu e os falsos positivos e o ruído no código real aumentaram" (Seção 3.4.5, p. 60)
+> "*Recall* [...] 71,6% [...] 91,6% [...] Precisão [...] 89,4% [...] 69,8%" (Tabela 9, p. 61)
+> "informa ao modelo *onde* está o defeito, mas não *o que* a regra deve excluir: a própria linha de liberação, sendo também um uso do ponteiro segundo a definição do padrão de sumidouro da regra, acaba capturada pela regra gerada" (Seção 3.4.5, p. 60)
 
 **Fala sugerida:**
 - O grafo aponta as duas linhas exatas do defeito.
@@ -330,21 +484,31 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - O achado diz onde está o defeito, mas não ensina a excluir a própria linha da liberação: a regra ficou mais abrangente, não mais silenciosa.
 
 ### Slide: Por que os outros CWEs não passaram (~1,3 min)
-**No TCC:** Seção 2.2.1.7 (p. 25), Seção 3.4.1 (p. 55), Seção 3.4.5, itens (iv) a (vi) (p. 59-63), e Seção 3.4.8 (p. 69-72).
+**No TCC:** Seção 2.2.1.7 (p. 25), Seção 3.3.2 (p. 53), Seção 3.4.1 (p. 55), Seção 3.4.5, itens (iv) a (vi) (p. 59-63), Seção 3.4.8 (p. 69-72) e Seção 4.1 (p. 74).
+> "O **limite da linguagem de padrões** é de expressividade e responde à pergunta: é possível *escrever* a condição que define a vulnerabilidade?" (Seção 2.2.1.7, p. 25)
+> "O **limite do motor de *taint*** é de capacidade de análise e responde a outra pergunta: dada uma regra que descreve a condição, o motor consegue *calculá-la*?" (Seção 2.2.1.7, p. 25)
+> "atinge um *recall* de aproximadamente 31% sem falsos positivos nos primeiros 120 pares de arquivos do Juliet" (Seção 3.3.2, p. 53)
+> "Com a opção `true`, a regra marca todos os `free`: *recall* de 83,8% [...], 636 falsos positivos e 6,42 alertas por KLOC, da mesma ordem do ruído mediano de 6,7 das regras sintetizadas." (Seção 3.4.8, p. 70)
+> "`by-side-effect: only` [...] 41,9% [...] 95,0%" (Tabela 14, p. 70)
+> "o motor de *taint* não parte de uma declaração sem valor (CWE-457) e analisa uma função por vez, o que mantém em 41,9% o *recall* da regra precisa do CWE-415 [...]; e a linguagem de padrões não expressa uma condição de vivacidade sobre todos os caminhos (CWE-401) nem a ausência de teste ao longo de um caminho (CWE-476)" (Seção 4.1, p. 74)
+> "o texto de documentação fornecido ao modelo descreve apenas `by-side-effect: true`" (Seção 3.4.8, p. 71)
 
 **Fala sugerida:**
 - Separo dois tipos de limite do SemGrep: o da linguagem, se dá para escrever a condição, e o do motor, se ele consegue calcular o que foi escrito.
 - No CWE-457, o motor taint não parte de uma variável declarada sem valor, e uma regra de busca escrita à mão chega a uns 31%.
-- No CWE-415, as regras geradas usam `true` e marcam todo `free`: 83,8% de recall, mas 6,42 alertas por mil linhas. Com `only`, a condição dá para escrever e a precisão vai a 95%, mas o recall cai para 41,9%, porque o motor só enxerga uma função por vez. E a documentação dada ao gerador só mostrava o `true`.
+- No CWE-415, as regras geradas usam `true`. A mesma regra escrita à mão com `true` marca todo `free`: 83,8% de recall, mas 6,42 alertas por mil linhas, da ordem dos 6,7 das sintetizadas. Com `only`, a condição dá para escrever e a precisão vai a 95%, mas o recall cai para 41,9%, porque o motor só enxerga uma função por vez. E a documentação dada ao gerador só mostrava o `true`.
 - No 401 e no 476, a condição é sobre caminhos: liberar em todos até a saída, ou testar o nulo antes do uso.
 
 ### Slide: Um argumento, não uma prova (~50s)
 **No TCC:** Seção 3.4.5, item (vi) (p. 61-63).
+> "O fato de essas causas se manterem idênticas através de métodos tão distintos quanto um modelo de 30 bilhões de parâmetros orientado pelos achados do grafo, um gerador determinístico por síntese de padrões e um programa que compila a lógica do grafo diretamente em uma regra fixa [...] é o principal indício deste trabalho de que o limite não está na busca, mas no destino dela: toda tentativa testada escreve uma regra SemGrep [...]" (Seção 3.4.5, p. 63)
+> "O próprio CWE-415 recomenda essa cautela: ele também foi atribuído, de início, a um limite da linguagem de padrões, e uma opção documentada do SemGrep (`by-side-effect: only`) mostrou que a condição era expressável" (Seção 3.4.5, p. 63)
+> "Essa é a leitura mais provável para o CWE-401 e o CWE-476, mas é um argumento apoiado em tentativas que falharam, e não uma prova de que nenhuma regra SemGrep satisfaz o *gate*." (Seção 3.4.5, p. 63)
 
 **Fala sugerida:**
 - Três métodos de busca falharam pela mesma causa em cada CWE: o LLM; um gerador determinístico, que combina padrões dos achados do grafo; e uma regra compilada direto do grafo.
 - O que eles têm em comum é o destino, uma regra SemGrep. Por isso o limite parece estar no destino, a linguagem e o motor do SemGrep, e não na busca.
-- Mas eles não são totalmente independentes, e o CWE-415 mostra o risco: atribuí de início à linguagem, e a condição era expressável.
+- Mas é um argumento apoiado em tentativas que falharam, e o CWE-415 recomenda cautela: atribuí de início à linguagem, e a condição era expressável.
 - Por isso falo em causa provável, e não em prova.
 
 ---
@@ -352,15 +516,24 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 ## 8. Custo, ameaças e conclusão
 
 ### Slide: Custo em *tokens* e tempo (~50s)
-**No TCC:** Seção 3.4.9 e Tabela 15 (p. 72).
+**No TCC:** Seção 3.4.9 e Tabela 15 (p. 72) e Seção 4.1 (p. 73).
+> "Uma execução consome da ordem de 15 a 20 mil *tokens*, dos quais de 83% a 88% são de entrada [...]" (Seção 3.4.9, p. 72)
+> "Como a combinação D aprovou 4 das 261 execuções do CWE-416, cada regra aprovada custou cerca de 1,2 milhão de *tokens* e, ao ritmo medido de 126 segundos por mil *tokens* de saída, cerca de 6,5 horas de processamento na máquina local." (Seção 3.4.9, p. 72)
+> "As quatro regras aprovadas, em duas configurações e duas sementes, têm texto diferente, mas detectam exatamente os mesmos 72 dos 138 casos do Juliet (52,2%) [...]" (Seção 4.1, p. 73)
+> "Esse custo é pago uma vez por regra: uma vez obtida, a regra aprovada é executada pelo SemGrep sem nenhuma chamada a modelo [...]" (Seção 3.4.9, p. 72)
 
 **Fala sugerida:**
 - Cada execução usa de 15 a 20 mil tokens, quase tudo de entrada.
-- Na combinação D, no CWE-416, foram 4 aprovações em 261 execuções: cerca de 1,2 milhão de tokens e 6,5 horas por aprovação. Como as quatro são a mesma regra em comportamento, por regra distinta são uns 4,7 milhões.
+- Na combinação D, no CWE-416, foram 4 aprovações em 261 execuções: cerca de 1,2 milhão de tokens e 6,5 horas por aprovação. E as quatro são a mesma regra em comportamento: o processo chegou a uma única regra distinta.
 - Esse custo é pago uma vez: depois, a regra roda no SemGrep sem LLM.
 
 ### Slide: Ameaças à validade (~1,1 min)
-**No TCC:** Seção 4.3 (p. 76-77) e Seção 3.2.4 (p. 48-49).
+**No TCC:** Seção 4.3 (p. 76-77), Seção 3.2.4 (p. 48-49) e Seção 3.4.4 (p. 59).
+> "As configurações tratadas como as melhores de cada CWE foram escolhidas depois de examinar os resultados, inclusive os do lado de teste, de mais de cem execuções, sem um conjunto de validação separado e sem correção para comparações múltiplas." (Seção 4.3, p. 76)
+> "os limiares do *gate* [...] foram fixados pelo autor, sem calibração formal, e o critério de código real foi introduzido durante o trabalho, depois da primeira regra aprovada" (Seção 4.3, p. 76)
+> "como a variante funcional influencia a detecção [...], o desempenho de teste pode ser otimista em relação a casos de um tipo de dado nunca visto." (Seção 4.3, p. 77)
+> "Os resultados vêm de um único analisador (SemGrep *Community*), de um único repositório de negativos (*git/git*) [...]. No único teste com defeitos reais, duas regras sintetizadas do CWE-416, anteriores às regras aprovadas, não apontaram as correções melhor do que o acaso [...]; com 16 *commits*, o teste não tem poder para uma conclusão firme, e as regras aprovadas não foram avaliadas nele" (Seção 4.3, p. 77)
+> "O que se reproduz, portanto, é “a semente tem alguma dobra aprovada”, e não “esta dobra é aprovada”." (Seção 3.4.4, p. 59)
 
 **Fala sugerida:**
 - Escolhi a melhor configuração depois de ver os resultados; as sementes posteriores confirmam só em parte.
@@ -371,7 +544,10 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 
 ### Slide: Avaliação do objetivo geral e da hipótese (~1 min)
 **No TCC:** Seção 4.1 (p. 73-74).
-> "não refutada no CWE-416 quanto ao artefato, pois a regra aprovada supera a tradicional em *recall* e precisão [...], mas não sustentada quanto à consistência do processo, que chegou a essa regra em 4 de 50 dobras" (4.1, p. 74)
+> "sim, para o CWE-416, único em que alguma dobra foi aprovada pelo *gate*" (Seção 4.1, p. 73)
+> "O Objetivo Geral (Seção 1.3.1), generalizar essa superioridade a, no mínimo, cinco categorias de CWE, não foi plenamente alcançado [...]" (Seção 4.1, p. 73)
+> "não refutada no CWE-416 quanto ao artefato, pois a regra aprovada supera a tradicional em *recall* e precisão [...], mas não sustentada quanto à consistência do processo, que chegou a essa regra em 4 de 50 dobras" (Seção 4.1, p. 74)
+> "no CWE-415, que nunca foi aprovado, apoiada apenas pelas médias por semente, e apenas quanto a *recall*; e não testada quanto à identificação de *corner-cases*, que também fazia parte de sua formulação." (Seção 4.1, p. 74)
 
 **Fala sugerida:**
 - Voltando ao objetivo geral e à hipótese.
@@ -381,12 +557,17 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 
 ### Slide: Conclusão (~1 min)
 **No TCC:** Seção 4.1 (p. 73-74), Seção 4.2 (p. 74-76) e Seção 4.4 (p. 78).
-> "Contribui-se ainda com um diagnóstico que distingue [...] um limite de **busca** de um limite de **linguagem-alvo**." (4.2, p. 75)
+> "Dos três Objetivos Específicos (Seção 1.3.2), nenhum foi plenamente alcançado. [...] em vez de *corner-cases* superados pela síntese, o que se delimitou foram limites da própria ferramenta que nenhuma das regras testadas superou. [...] o modelo de 4 bilhões de parâmetros executa o *framework* por completo, mas toda dobra aprovada veio da combinação D, de 30 bilhões [...]; o segundo (comparação quantitativa com analisadores tradicionais) foi parcialmente alcançado, restrito às duas categorias de CWE [...]" (Seção 4.1, p. 73-74)
+> "Contribui-se ainda com um diagnóstico que distingue [...] um limite de **busca** de um limite de **linguagem-alvo**" (Seção 4.2, p. 75)
+> "a variação entre repetições da mesma configuração pode ser comparável, em casos específicos, ao efeito de mecanismos experimentais isolados" (Seção 4.2, p. 75)
+> "o *pipeline* completo e executável (gerador, corretor, *gate* determinístico e protocolo de validação cruzada), capaz de operar inteiramente em *hardware* de consumo com modelos de linguagem locais de código aberto" (Seção 4.2, p. 75)
+> "(i) Validar as configurações já aprovadas sobre múltiplos repositórios de negativos do mundo real, e não apenas o *git/git*" (Seção 4.4, p. 78)
+> "testar um motor de análise com sensibilidade a caminho, como o CodeQL ou o Joern" (Seção 4.4, p. 78)
 
 **Fala sugerida:**
 - Os objetivos específicos foram alcançados em parte: achei limites da ferramenta, não corner-cases; a comparação coube em dois CWEs; e o modelo de 4 bilhões roda tudo, mas as aprovações vieram do de 30.
 - As contribuições: distinguir um limite da busca, o método que gera a regra, de um limite do destino, a linguagem e o motor do SemGrep; mostrar que poucas repetições enganam; e o pipeline completo, em hardware local.
-- Próximos passos: testar as regras em bugs reais, outros repositórios de negativos e motores sensíveis a caminho, como o CodeQL.
+- Próximos passos: outros repositórios de negativos, motores sensíveis a caminho, como o CodeQL, e refazer a síntese do CWE-415 com a opção `only`.
 - Obrigado.
 
 ### Slide: Obrigado! (~10s)
@@ -433,7 +614,7 @@ Ordem de prioridade. Para cada pergunta, onde está a resposta no TCC e uma resp
 
 7. **"Há evidência de que as regras encontram bugs reais?"**
    - Onde: TCC 3.2.4 (p. 48-49), 4.3 (p. 77); slide "Ameaças".
-   - Resposta: "Não há. No teste com 16 commits de correção do git/git, duas regras anteriores às aprovadas não superaram o acaso, e as aprovadas não foram testadas. Com 16 commits, o teste não tem poder para uma conclusão firme. Testar em bugs reais é o primeiro trabalho futuro."
+   - Resposta: "Não há. No teste com 16 commits de correção do git/git, duas regras anteriores às aprovadas não superaram o acaso, e as aprovadas não foram testadas. Com 16 commits, o teste não tem poder para uma conclusão firme. Validar as regras em outros repositórios reais é o primeiro trabalho futuro."
 
 8. **"Você escolheu a melhor configuração depois de ver o teste. Como confiar?"**
    - Onde: TCC 4.3 (p. 76); slide "Ameaças".
