@@ -54,7 +54,8 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
   - Menos de 5% das lógicas de detecção são criadas por usuários comuns.
 - A alternativa seria entregar o código inteiro a um LLM, um modelo de linguagem de larga escala;
 - São dezenas de milhões de tokens, dias de processamento e risco de alucinação, de apontar defeitos que não existem.
-- A proposta fica no meio: o LLM escreve a regra uma vez, e uma ferramenta tradicional a executa, sem LLM.
+- A proposta fica no meio;
+  - o LLM escreve a regra uma vez, e uma ferramenta tradicional a executa.
 - A ferramenta escolhida é o SemGrep, um analisador estático de código aberto que executa regras em YAML.
 
 ### Slide: Limitações da análise estática tradicional (~40s)
@@ -218,7 +219,7 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "Predicados de exclusão, como *pattern-not* e *pattern-not-inside*, descartam ocorrências que já estão protegidas [...]" (Seção 2.2.1.6, p. 22-23)
 
 **Fala sugerida:**
-- Um exemplo de regra de busca, em Python: o `pattern` casa funções com senha embutida como argumento padrão, e o `pattern-not` exclui as senhas vazias. `$FUNC` é uma metavariável, e a mensagem pode reutilizá-la.
+- Um exemplo de regra de busca, em Python: o `pattern` casa funções com senha embutida como argumento padrão, e o `pattern-not` exclui as senhas vazias. `$FUNC` é uma metavariável, e a mensagem pode reutilizá-la. O exemplo é adaptado de Hou et al.
 
 ### Slide: Modo *taint* (~1 min)
 **No TCC:** Seção 2.2.1.7 (p. 23-25).
@@ -269,7 +270,7 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 
 **Fala sugerida:**
 - O método é o Design Science Research: construir um artefato e avaliá-lo, com quatro tipos de artefato: constructo, modelo, método e instanciação.
-- O código real usado é o git/git, o código-fonte do próprio Git, em C.
+- O ciclo tem quatro fases: dataset, pipeline de geração, avaliação de resultados no Juliet e aplicação no mundo real, no git/git, o código-fonte do próprio Git, em C.
 - A implementação tem dois papéis de LLM, o gerador e o corretor, e um gate determinístico: um filtro, sem LLM, que mede a regra e decide se ela é aprovada.
 - Por isso "multi-agente" vale aqui num sentido restrito: são papéis distintos, com instruções próprias, que trocam artefatos num ciclo com retorno. O detector é uma etapa prévia; crítico e fusor são opcionais. Não há negociação, e a ordem é fixa.
 
@@ -518,13 +519,13 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 
 ### Slide: Custo em *tokens* e tempo (~50s)
 **No TCC:** Seção 3.4.9 e Tabela 15 (p. 72) e Seção 4.1 (p. 73).
-> "Uma execução consome da ordem de 15 a 20 mil *tokens*, dos quais de 83% a 88% são de entrada [...]" (Seção 3.4.9, p. 72)
+> "Uma execução consome da ordem de 15 a 20 mil *tokens*, dos quais de 83% a 88% são de entrada, porque cada correção reenvia a documentação do SemGrep, o *template*, a regra anterior e o retorno do *gate*." (Seção 3.4.9, p. 72)
 > "Como a combinação D aprovou 4 das 261 execuções do CWE-416, cada regra aprovada custou cerca de 1,2 milhão de *tokens* e, ao ritmo medido de 126 segundos por mil *tokens* de saída, cerca de 6,5 horas de processamento na máquina local." (Seção 3.4.9, p. 72)
 > "As quatro regras aprovadas, em duas configurações e duas sementes, têm texto diferente, mas detectam exatamente os mesmos 72 dos 138 casos do Juliet (52,2%) [...]" (Seção 4.1, p. 73)
 > "Esse custo é pago uma vez por regra: uma vez obtida, a regra aprovada é executada pelo SemGrep sem nenhuma chamada a modelo [...]" (Seção 3.4.9, p. 72)
 
 **Fala sugerida:**
-- Cada execução usa de 15 a 20 mil tokens, quase tudo de entrada.
+- Cada execução usa de 15 a 20 mil tokens, de 83% a 88% de entrada, porque cada correção reenvia a documentação do SemGrep, o template, a regra anterior e o retorno do gate.
 - Na combinação D, no CWE-416, foram 4 aprovações em 261 execuções: cerca de 1,2 milhão de tokens e 6,5 horas por aprovação. E as quatro são a mesma regra em comportamento: o processo chegou a uma única regra distinta.
 - Esse custo é pago uma vez: depois, a regra roda no SemGrep sem LLM.
 
@@ -749,17 +750,17 @@ Estas entradas não são slides da apresentação principal: servem só como con
 
 - O detector rodou uma vez sobre o Juliet, e os achados dele foram reutilizados por todas as combinações; no modo `pairs` eles nem são usados. O efeito dessa escolha sobre as regras não foi medido.
 
-- Vai de um modelo de 3 bilhões sozinho, no Combo A, até o Combo D.
+- Vai de um modelo de 3 bilhões sozinho, na combinação A, até a combinação D.
 
-- O Combo D tem 30 bilhões de parâmetros no total, mas é do tipo *Mixture-of-Experts*: a cada token, só uma fração pequena desses parâmetros entra em ação, cerca de 3 bilhões.
+- O modelo da combinação D tem 30 bilhões de parâmetros no total, mas é do tipo *Mixture-of-Experts*: a cada token, só uma fração pequena desses parâmetros entra em ação, cerca de 3 bilhões.
 
-- Mesmo assim, ele é mais caro de rodar: 126 segundos por mil tokens de saída, contra 93 do Combo C, e precisa de offload parcial para a GPU por causa da memória.
+- Mesmo assim, ele é mais caro de rodar: 126 segundos por mil tokens de saída, contra 93 da combinação C, e precisa de offload parcial para a GPU por causa da memória.
 
-- O Combo E é o mesmo modelo do D, mas sem trocar de modelo entre os papéis de gerador e corretor.
+- A combinação E usa o mesmo modelo da D, mas sem trocar de modelo entre os papéis de gerador e corretor.
 
-- O Combo F troca a família do gerador e do corretor para o Phi-4-mini; o detector continua o mesmo.
+- A combinação F troca a família do gerador e do corretor para o Phi-4-mini; o detector continua o mesmo.
 
-- Todas as regras aprovadas vieram do Combo D. C e D diferem em porte, família, arquitetura e quantização, então não atribuo a diferença só ao tamanho.
+- Todas as regras aprovadas vieram da combinação D. C e D diferem em porte, família, arquitetura e quantização, então não atribuo a diferença só ao tamanho.
 
 ### Modos de exemplo `findings` e `pairs` em detalhe
 **No TCC:** Seção 3.2.2 (p. 42-45) e Seção 3.3.4 (p. 54).
