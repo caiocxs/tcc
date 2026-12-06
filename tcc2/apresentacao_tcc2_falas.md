@@ -337,27 +337,8 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - Por trás dos panos, ele converte o código numa árvore de sintaxe universal, o que permite rodar o mesmo motor de busca em mais de 30 linguagens diferentes.
 - A metavariável captura um valor e exige que ele se repita igual; o curinga, as reticências, representa qualquer sequência de código.
 - E as reticências, que deixam ignorar qualquer trecho irrelevante no meio do padrão.
-
-- A ferramenta contém, além da busca por padrões, um modo *taint*, que rastreia um dado de uma fonte até um sumidouro em vez de casar um padrão isolado. Explico em seguida, em um slide próprio.
-
-- E uma última coisa importante: o SemGrep tem um conjunto de regras público, de várias CWEs de diversas linguagens, mantido pela comunidade, é esse conjunto que será nossa "regras tradicionais".
-    - Das cinco CWEs do nosso escopo, só duas têm regra tradicional direta nesse pacote: a 416, uso após liberação, e a 415, liberação dupla.
-
-- No SemGrep, o padrão da regra imita a sintaxe da própria linguagem, e o código vira uma árvore de sintaxe abstrata universal: o mesmo motor serve a mais de 30 linguagens.
-
 - Ele tem dois modos: o de busca, que casa formas de código, e o taint, que rastreia um dado da fonte ao sumidouro, no próximo slide.
-- O ruleset tradicional para C é o pacote `r/c`. No CWE-416, a regra tradicional é a regra do pacote para ele; no 415, a linha de base é o pacote inteiro, porque a regra `double-free` sozinha pega só 4,4%.
-
-### Slide: Exemplo de regra SemGrep (~30s)
-**No TCC:** Seção 1.1, Figura 2 (p. 15) e Seção 2.2.1.6 (p. 21-23).
-> "O SemGrep é uma ferramenta de código aberto na qual o usuário descreve, em arquivos no formato YAML, regras cujos padrões imitam a própria sintaxe da linguagem analisada, como ilustra a Figura 2" (Seção 1.1, p. 15)
-> "(i) **Metavariáveis** (ex.: *$USER_DATA*, *$X*), a partir de um cifrão e nome da variável em letras maiúsculas." (Seção 2.2.1.6, p. 21)
-> "Predicados de exclusão, como *pattern-not* e *pattern-not-inside*, descartam ocorrências que já estão protegidas [...]" (Seção 2.2.1.6, p. 22-23)
-> "Regra SemGrep para senha embutida em argumento (Python)" (Figura 2, p. 15)
-> "*Tags* como *pattern* ou *pattern-inside* são predicados, com ***pattern*** sendo uma afirmação exata" (Seção 2.2.1.6, p. 22)
-
-**Fala sugerida:**
-- Um exemplo de regra de busca, em Python: o `pattern` casa funções com senha embutida como argumento padrão, e o `pattern-not` exclui as senhas vazias. `$FUNC` é uma metavariável, e a mensagem pode reutilizá-la. O exemplo é adaptado de Hou et al.
+- O ruleset tradicional para C é o pacote `r/c`. 
 
 ### Slide: Modo *taint* (~1 min)
 **No TCC:** Seção 2.2.1.7 (p. 23-25).
@@ -369,9 +350,14 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "Se um dado contaminado e não higienizado alcança um sumidouro, o achado é reportado no sumidouro" (Seção 2.2.1.7, p. 23)
 
 **Fala sugerida:**
-- Uma regra de taint tem três papéis: a fonte, onde o dado fica "contaminado"; o sumidouro, onde usar esse dado é perigoso e o alerta sai; e o desinfetante, onde a contaminação termina.
+- Uma regra de taint tem três papéis: 
+  - a fonte, onde o dado fica "contaminado"; 
+  - o sumidouro, onde usar esse dado é perigoso e o alerta sai; 
+  - e o desinfetante, onde a contaminação termina.
 - Em C, `free(p)` não produz valor, mas muda o estado de `p`; a opção `by-side-effect` contamina a própria variável dali em diante.
-- Ela tem dois valores: com `true`, a própria ocorrência da fonte também conta; com `only`, só as ocorrências seguintes. Guardem essa diferença, porque ela explica o CWE-415.
+- Ela tem dois valores: 
+  - com `true`, a própria ocorrência da fonte também conta; 
+  - com `only`, só as ocorrências seguintes. 
 - No exemplo: depois de `free(p)`, `p->campo` gera alerta; com `p = NULL` no meio, não.
 
 ### Slide: Regra *taint* para o CWE-416 (~30s)

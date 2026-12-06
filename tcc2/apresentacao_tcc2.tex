@@ -537,24 +537,21 @@
     \item Converte o código em uma árvore de sintaxe abstrata universal (UAST): o mesmo motor em mais de 30 linguagens.
     \item \textbf{Metavariáveis} (\texttt{\$VAR}) capturam um valor e exigem reuso idêntico;
     \item \textbf{Reticências} (\texttt{...}) abstraem qualquer trecho irrelevante do padrão.
-    \item Modo \textit{taint}: rastreia um dado da \textbf{fonte} ao \textbf{sumidouro}, em vez de casar um padrão isolado (próximo slide).
-    \item Possuem \textit{ruleset} público/comunitário, e é esse conjunto que este trabalho chama de ``regra tradicional''.
-    \item Apenas a \textbf{CWE-416} e \textbf{CWE-415} têm regra tradicional direta no pacote \texttt{r/c}.
   \end{itemize}
-  \vspace{-0.33cm}
-  \vfill
-  {\tiny\itshape CWE-416: uso após liberação (\textit{use-after-free}); CWE-415: liberação dupla (\textit{double-free}).\par}
   \fonte{Hou et al. (2025); Jiang et al. (2025). TCC, Seção 2.2.1.6.}
 \end{frame}
 
 \begin{frame}{Ferramenta: SemGrep}
   \footnotesize
   \begin{itemize}
-    \item Analisador estático de código aberto; regras em YAML, com padrões que imitam a sintaxe da linguagem. \cit{Hou et al., 2025}
-    \item \textbf{Metavariáveis} (\texttt{\$VAR}) capturam um valor e exigem reuso idêntico; o \textbf{curinga} (\textit{ellipsis}, \texttt{...}) representa qualquer sequência de código.
-    \item Dois modos: \textbf{busca}, que casa formas de código, e \textbf{\textit{taint}}, que rastreia um dado da fonte ao sumidouro (próximo slide).
-    \item \textit{Ruleset} tradicional para C: o pacote \texttt{r/c}. A ``regra tradicional'' do CWE-416 é a regra desse pacote para ele; no CWE-415, a linha de base é o pacote inteiro, porque a regra \texttt{double-free} isolada detecta só 4,4\%.
+    \item Dois modos: \textbf{busca}, que casa formas de código, e \textbf{\textit{taint}}, que rastreia um dado da fonte ao sumidouro.
+    \item Possuem \textit{ruleset} público/comunitário, e é esse conjunto que este trabalho chama de ``regra tradicional''.
+    \item \textit{Ruleset} tradicional para C: o pacote \texttt{r/c}. 
+    \item Apenas a \textbf{CWE-416} e \textbf{CWE-415} têm regra tradicional direta.
   \end{itemize}
+  \vspace{-0.33cm}
+  \vfill
+  {\tiny\itshape CWE-416: uso após liberação (\textit{use-after-free}); CWE-415: liberação dupla (\textit{double-free}).\par}
   \fonte{Hou et al. (2025). TCC, Seção 2.2.1.6.}
 \end{frame}
 
