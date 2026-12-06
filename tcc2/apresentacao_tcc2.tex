@@ -264,8 +264,8 @@
     \column{0.58\textwidth}
     \footnotesize
     \begin{itemize}
-      \item \textbf{Tradicional}: regras desenhadas à mão; depende de força humana, não escala e é fraco em \textit{corner-cases}.
-      \item \textbf{Direto via LLM}: o modelo lê todo o código-fonte; o custo é proibitivo.
+      \item \textbf{Tradicional}: depende de especialistas, não escala e é fraco em \textit{corner-cases}.
+      \item \textbf{Direto via LLM}: o modelo lê todo o código-fonte; o custo é proibitivo e há risco de alucinação.
       \item \textbf{Via \textit{checkers} gerados por LLM}: o modelo aprende o padrão e desenha a regra, que depois roda sozinha; adaptável e escalável.
       \item Este trabalho segue o terceiro caminho, com o SemGrep como executor das regras.
     \end{itemize}
@@ -276,23 +276,29 @@
 
 \begin{frame}{Pergunta de pesquisa}
   \begin{quote}
-    \itshape Um \textit{framework} multi-agente baseado em LLMs é capaz de sintetizar regras para o SemGrep que detectem vulnerabilidades em código C com \textit{recall} e precisão consistentemente superiores aos do \textit{ruleset} tradicional da ferramenta?
+    \large\itshape Um \textit{framework} multi-agente baseado em LLMs é capaz de sintetizar regras para o SemGrep que detectem vulnerabilidades em código C com \textit{recall} e precisão consistentemente superiores aos do \textit{ruleset} tradicional da ferramenta?
   \end{quote}
-  \vspace{0.3cm}
-  \textbf{Escopo:} linguagem C, SemGrep como motor de execução, cinco CWEs de memória:
-  \begin{center}
-  \footnotesize CWE-401 (vazamento de memória) \quad CWE-415 (liberação dupla) \quad CWE-416 (uso após liberação)\\
-  CWE-457 (uso de variável não inicializada) \quad CWE-476 (desreferenciamento de ponteiro nulo)
-  \end{center}
-  \vspace{0.1cm}
-  {\scriptsize
-  \textbf{CWE} (Enumeração de Fraquezas Comuns): catálogo público que classifica tipos de fraqueza de \textit{software}.
-  \textbf{\textit{Ruleset}}: conjunto de regras distribuído com a ferramenta.
-  \textbf{\textit{Recall}}: fração dos casos vulneráveis que a regra detecta.
-  \textbf{Precisão}: fração dos alertas que são corretos.
-  \textbf{Multi-agente}: vários papéis de LLM que trocam resultados (detalhado no método).\par}
   \vfill
   \fonte{TCC, Seção 1.2 (Formulação do problema).}
+\end{frame}
+
+\begin{frame}{Escopo e termos}
+  \textbf{Escopo:} linguagem C, SemGrep como motor de execução, cinco CWEs de memória:
+  \begin{center}
+  \footnotesize CWE-401 (vazamento de memória) \quad CWE-416 (uso após liberação)\\ \quad CWE-415 (liberação dupla) \\
+  CWE-457 (uso de variável não inicializada) \quad CWE-476 (desreferenciamento de ponteiro nulo)
+  \end{center}
+  \vspace{0.3cm}
+  {\footnotesize
+  \begin{itemize}
+  \item \textbf{CWE} (Enumeração de Fraquezas Comuns): catálogo público que classifica tipos de fraqueza de \textit{software}.
+  \item \textbf{\textit{Ruleset}}: conjunto de regras distribuído com a ferramenta.
+  \item \textbf{\textit{Recall}}: casos vulneráveis detectados sobre o total de casos vulneráveis.
+  \item \textbf{Precisão}: alertas corretos sobre o total de alertas (detecções).
+  \item \textbf{Multi-agente}: vários papéis de LLM que trocam resultados (detalhado no método).
+  \end{itemize}\par}
+  \vfill
+  \fonte{TCC, Seção 1.2 (Formulação do problema), Capítulo 1 e Seção 2.2.4.4.}
 \end{frame}
 
 % ---------------------------------------------------------------
@@ -310,7 +316,7 @@
     \item Determinar a viabilidade técnica e a escalabilidade de inferência da arquitetura com modelos de linguagem de menor escala, em infraestrutura local.
   \end{enumerate}
   \vfill
-  {\tiny\textit{Recall}: fração dos casos vulneráveis detectados; precisão: fração dos alertas corretos; F1: média harmônica das duas.\par}
+  {\tiny\textit{Recall}: casos vulneráveis detectados sobre o total de casos vulneráveis; precisão: alertas corretos sobre o total de alertas; F1: média harmônica das duas.\par}
   \fonte{TCC, Seções 1.3.1 e 1.3.2 (texto literal, resumido só no objetivo geral).}
 \end{frame}
 

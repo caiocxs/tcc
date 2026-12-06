@@ -1,6 +1,6 @@
 # Roteiro de falas: defesa do TCC2 (limite de 30 minutos)
 
-Tempos entre parênteses são estimativas por slide. Lidas a 130 palavras por minuto, as falas somam cerca de 25 minutos; a 110 palavras por minuto, cerca de 29,5, sem contar as transições entre os 43 slides principais. A folga é pequena: cronometre um ensaio completo e, se passar de 28 minutos, reduza a uma frase as falas dos slides de figura que repetem a tabela anterior (KNighter: visão geral; CWE-416: falsos positivos por configuração; Regra tradicional e regras sintetizadas). Os seis slides depois do "Obrigado" são de reserva, só para a arguição.
+Tempos entre parênteses são estimativas por slide. Lidas a 130 palavras por minuto, as falas somam cerca de 25 minutos; a 110 palavras por minuto, cerca de 29,5, sem contar as transições entre os 44 slides principais. A folga é pequena: cronometre um ensaio completo e, se passar de 28 minutos, reduza a uma frase as falas dos slides de figura que repetem a tabela anterior (KNighter: visão geral; CWE-416: falsos positivos por configuração; Regra tradicional e regras sintetizadas). Os seis slides depois do "Obrigado" são de reserva, só para a arguição.
 
 Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no slide e na fala.
 
@@ -82,21 +82,33 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 
 **Fala sugerida:**
 - Esta figura, adaptada do KNighter, resume os três caminhos.
-- O tradicional depende de força humana e não escala. Mandar o código direto ao LLM tem custo proibitivo. O terceiro caminho, o LLM aprender o padrão e desenhar a regra, que depois roda sozinha, é adaptável e escalável.
+  - O tradicional depende de especialistas, não escala e é fraco em corner-cases. 
+  - Mandar o código direto ao LLM tem custo proibitivo. 
+  - O terceiro caminho, o LLM aprender o padrão e desenhar a regra, que depois roda sozinha, sendo adaptável e escalável.
 - É o caminho deste trabalho, com o SemGrep executando as regras.
 
-### Slide: Pergunta de pesquisa (~45s)
-**No TCC:** Seção 1.2 "Formulação do problema" (p. 16); termos no Capítulo 1 (p. 11) e na Seção 2.2.4.4 (p. 32).
+### Slide: Pergunta de pesquisa (~15s)
+**No TCC:** Seção 1.2 "Formulação do problema" (p. 16).
 > "Um *framework* multi-agente baseado em LLMs é capaz de sintetizar regras para o SemGrep que detectem vulnerabilidades em código C com *recall* e precisão consistentemente superiores aos do *ruleset* tradicional da ferramenta?" (Seção 1.2, p. 16)
+
+**Fala sugerida:**
+- A pergunta central é esta [ler o slide].
+
+### Slide: Escopo e termos (~30s)
+**No TCC:** Seção 1.2 (p. 16); termos no Capítulo 1 (p. 11) e na Seção 2.2.4.4 (p. 32).
 > "Esses tipos de erro são catalogados pela Enumeração de Fraquezas Comuns, do inglês *Common Weakness Enumeration* (CWE), uma lista mantida pela comunidade que descreve fraquezas comuns de *software* [...]" (Cap. 1, p. 11)
 > "No contexto desse trabalho, representa a proporção de trechos de códigos classificados que realmente eram *bugs*." (Seção 2.2.4.4, p. 32)
 > "Neste caso, indica quantas das vulnerabilidades foram realmente identificadas pelo modelo." (Seção 2.2.4.4, p. 32)
 > "O escopo restringe-se à linguagem C, a cinco categorias de CWE (Seção 2.2.2.2) e ao SemGrep como motor de execução das regras." (Seção 1.2, p. 16)
 
 **Fala sugerida:**
-- A pergunta central é esta [ler o slide].
-- Os termos: CWE, a Enumeração de Fraquezas Comuns, é um catálogo público de tipos de fraqueza; ruleset, o conjunto de regras da ferramenta; recall, a fração dos casos vulneráveis detectados; precisão, a fração dos alertas corretos. Multi-agente eu defino no método.
-- O escopo é a linguagem C, o SemGrep como motor, e cinco CWEs de memória: vazamento de memória, liberação dupla, uso após liberação, uso de variável não inicializada e desreferenciamento de ponteiro nulo.
+- Os termos: 
+  - CWE, a Enumeração de Fraquezas Comuns, é um catálogo público de tipos de fraqueza; 
+  - Ruleset, o conjunto de regras da ferramenta; 
+  - Recall, a fração dos casos vulneráveis detectados sobre o total de casos vulneráveis; 
+  - Precisão, a fração dos alertas corretos sobre o total de detecções. 
+  - Multi-agente vários papeis de LLM que trocam resultados, eu defino no método.
+- O escopo é [ler slide].
 
 ---
 
