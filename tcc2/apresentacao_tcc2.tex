@@ -85,7 +85,19 @@
 \setbeamercolor{itemize subitem}{fg=senacorange}
 \setbeamerfont{frametitle}{series=\bfseries}
 
+\makeatletter
+\newcommand{\senac@faixafonte}{%
+  \vbox to 10pt{\vfil
+    \hbox{\hspace*{\beamer@leftmargin}%
+      \parbox[b]{\dimexpr\paperwidth-\beamer@leftmargin-\beamer@rightmargin\relax}{%
+        \raggedright\tiny\itshape\color{black}%
+        \ifx\senac@fonte\@empty\strut\else Fonte: \senac@fonte\fi}}%
+    \vskip 2pt}%
+  \global\let\senac@fonte\@empty}
+\makeatother
+\makeatletter
 \setbeamertemplate{footline}{%
+  \senac@faixafonte
   \leavevmode%
   \hbox{%
     \begin{beamercolorbox}[wd=.34\paperwidth,ht=2.4ex,dp=1ex,leftskip=1em]{author in head/foot}%
@@ -99,6 +111,7 @@
     \end{beamercolorbox}%
   }\vskip0pt%
 }
+\makeatother
 \setbeamercolor{author in head/foot}{bg=senacblue,fg=white}
 \setbeamercolor{title in head/foot}{bg=senacblue!85,fg=white}
 
@@ -199,7 +212,13 @@
 \date{São Paulo, 2026}
 
 % ===============================================================
-\newcommand{\fonte}[1]{{\tiny\itshape Fonte: #1\par}}
+\makeatletter
+% A fonte de cada slide e impressa numa faixa de altura fixa logo acima
+% do rodape (ver template footline), fora do corpo do slide. Assim o
+% conteudo fica centralizado verticalmente entre o titulo e essa faixa.
+\gdef\senac@fonte{}
+\newcommand{\fonte}[1]{\gdef\senac@fonte{#1}}
+\makeatother
 \newcommand{\cit}[1]{{\scriptsize\itshape (#1)}}
 
 \begin{document}
@@ -257,7 +276,6 @@
     \end{itemize}
     \item Cerca de 70\% das vulnerabilidades com CVE (Vulnerabilidades e Exposições Comuns, o catálogo público de vulnerabilidades) da Microsoft e das falhas graves do Chromium são erros de segurança de memória. \cit{Thomas, 2019; Chromium, 2020}
   \end{itemize}
-  \vfill
   \fonte{Durumeric et al. (2014); Wilhelm (2014); Williams (2014); Thomas (2019); Chromium Projects (2020). TCC, Capítulo 1.}
 \end{frame}
 
@@ -278,7 +296,6 @@
   \bottomrule
   \end{tabular}
   \end{table}
-  \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Capítulo 1 (Tabela 1).}
 \end{frame}
 
@@ -299,7 +316,6 @@
     \item \textbf{Proposta}: o LLM escreve a regra uma vez; uma ferramenta tradicional a executa.
     \item A ferramenta escolhida é o \textbf{SemGrep}: analisador estático de código aberto, que executa regras escritas em YAML.
   \end{itemize}
-  \vfill
   \fonte{Hou et al. (2025). TCC, Seção 1.1 e Tabela 1.}
 \end{frame}
 
@@ -317,7 +333,6 @@
       \item Este trabalho segue o terceiro caminho, com o SemGrep como executor das regras.
     \end{itemize}
   \end{columns}
-  \vfill
   \fonte{Adaptado de Yang et al. (2025). TCC, Seção 1.1 (Figura 1).}
 \end{frame}
 
@@ -333,7 +348,6 @@
   \item \textbf{Precisão}: alertas corretos sobre o total de alertas (detecções).
   \item \textbf{\textit{Ruleset}}: conjunto de regras distribuído com a ferramenta.
   \end{itemize}\par}
-  \vfill
   \fonte{TCC, Seção 1.2 (Formulação do problema) e Seção 2.2.4.4.}
 \end{frame}
 
@@ -348,7 +362,6 @@
   \begin{itemize}
   \item \textbf{CWE} (Enumeração de Fraquezas Comuns): catálogo público que classifica tipos de fraqueza de \textit{software}.
   \end{itemize}\par}
-  \vfill
   \fonte{TCC, Seção 1.2 (Formulação do problema) e Capítulo 1.}
 \end{frame}
 
@@ -359,7 +372,6 @@
   \begin{quote}
   Demonstrar que um \textit{framework} de síntese automatizada de regras, baseando-se em Modelos de Linguagem de Larga Escala e integrado à ferramenta SemGrep, apresenta precisão e \textit{recall} consistentemente superiores às abordagens estáticas tradicionais na detecção de vulnerabilidades críticas em linguagem C.
   \end{quote}
-  \vfill
   \fonte{TCC, Seção 1.3.1.}
 \end{frame}
 
@@ -370,7 +382,7 @@
     \item Avaliar o ganho quantitativo de desempenho (\textit{recall}, precisão e F1-Score) de regras sintetizadas dinamicamente frente aos analisadores tradicionais do estado da arte.
     \item Determinar a viabilidade técnica e a escalabilidade de inferência da arquitetura proposta utilizando modelos de linguagem de menor escala (com contagem reduzida de parâmetros), visando garantir a viabilidade técnica da execução do \textit{framework} em infraestruturas locais com restrições de custo e \textit{hardware}.
   \end{enumerate}
-  \vfill
+  \vspace{0.25cm}
   {\scriptsize\textbf{F1-Score}: média harmônica entre precisão ($P$) e \textit{recall} ($R$), $F_1 = 2\cdot\frac{P \cdot R}{P + R}$. Mede o equilíbrio entre as duas: só é alto quando ambas são altas. Ex.: uma regra ampla com \textit{recall} de 100\% e precisão de 10\% tem F1 de apenas 0,18.\par}
   \fonte{TCC, Seções 1.3.2 e 2.2.4.4.}
 \end{frame}
@@ -385,7 +397,6 @@
     \item superioridade \textbf{consistente} nas taxas de detecção;
     \item maior identificação de \textbf{\textit{corner-cases}}.
   \end{enumerate}
-  \vfill
   \fonte{TCC, Seção 1.3.3.}
 \end{frame}
 
@@ -393,18 +404,22 @@
 \section{Trabalhos relacionados}
 % ---------------------------------------------------------------
 \begin{frame}{Trabalho 1: KNighter \cit{Yang et al., 2025}}
-  \footnotesize
-  \vfill
-  \begin{itemize}\setlength{\itemsep}{1pt}
+  \begin{itemize}\setlength{\itemsep}{0pt}
     \item Primeiro sistema totalmente automático de geração de analisadores estáticos.
     \item Entrada: um \textit{commit} de correção. Saída: um verificador para o Clang Static Analyzer (CSA).
     \item Duas fases com LLM: 
     \begin{itemize}
       \footnotesize\setlength{\itemsep}{0pt}
-      \item Síntese: análise de \textit{patch}, plano de detecção, geração do verificador.
+      \item Em síntese, análise de \textit{patch}, plano de detecção, geração do verificador.
       \item Em reparo de erros de compilação, repara o \textit{checker}.
       \item Em refinamento, um agente de triagem dos relatórios analisa falsos positivos.
     \end{itemize}
+  \end{itemize}
+  \fonte{Yang et al. (2025). TCC, Seção 2.3.1.}
+\end{frame}
+
+\begin{frame}{Trabalho 1: KNighter \cit{Yang et al., 2025}}
+  \begin{itemize}\setlength{\itemsep}{0pt}
     \item Resultados: 92 \textit{bugs} novos no \textit{kernel} do Linux (77 confirmados, 30 com CVE); 
     \begin{itemize}
       \footnotesize\setlength{\itemsep}{0pt}
@@ -415,30 +430,40 @@
     \item Para este trabalho: a automação com agentes de correção. 
     \item Diferenças: o SemGrep no lugar do CSA, e exemplos do Juliet além de \textit{commits}.
   \end{itemize}
-  \vfill
   \fonte{Yang et al. (2025). TCC, Seção 2.3.1.}
 \end{frame}
 
 \begin{frame}{Trabalho 2: Hou et al. \cit{2025}}
-  \footnotesize
-  \vfill
   \begin{itemize}\setlength{\itemsep}{1pt}
     \item O motor é o \textbf{SemGrep}, pela extensibilidade e pelas mais de 30 linguagens.
     \item Aprendizado por poucos exemplos (\textit{few-shot}) e a documentação de sintaxe do SemGrep vão no contexto do modelo.
     \item Dois estágios e ferramenta de migração: 
     \begin{itemize}
-      \scriptsize\setlength{\itemsep}{0pt}
-      \item \textbf{Geração} de regra a partir de um \textit{patch} a uma descrição em linguagem natural, e dela à regra; 
-      \item \textbf{Otimização}, com trechos de teste para \textit{corner-cases};
-      \item \textbf{Migração} para outra linguagem; 
+  \footnotesize
+      \item Geração de regra a partir de um \textit{patch} a uma descrição em linguagem natural, e dela à regra; 
+      \item Otimização com trechos de teste para \textit{corner-cases};
+      \item Migração para outra linguagem; 
     \end{itemize}
-    \item Validação gramatical (o SemGrep aceita a regra) e funcional (a regra reporta \textit{bugs} em uma amostra de teste).
-    \item Resultados: 41 regras válidas contra 37 do KNighter, nos 61 \textit{commits} do Linux; acharam \textit{bugs} que Smatch, CPPCheck, o \textit{ruleset} do SemGrep e TScanCode não acharam.
-    \item Limitação: intervenção humana de 10 a 30 minutos por iteração. Aqui o ciclo é automático.
   \end{itemize}
-  \vfill
   \fonte{Hou et al. (2025). TCC, Seção 2.3.2.}
 \end{frame}
+
+\begin{frame}{Trabalho 2: Hou et al. \cit{2025}}
+  \begin{itemize}\setlength{\itemsep}{1pt}
+    \item Validação gramatical: SemGrep aceita ou rejeita a regra.
+    \item Validação funcional: se a regra reporta \textit{bugs} em uma amostra de testes.
+    \item Resultados: 
+    \begin{itemize}
+  \footnotesize
+      \item 41 regras válidas contra 37 do KNighter, nos 61 \textit{commits} do Linux;
+      \item Acharam \textit{bugs} que Smatch, CPPCheck, o \textit{ruleset} do SemGrep e TScanCode não acharam.
+    \end{itemize}
+    \item Limitação: intervenção humana de 10 a 30 minutos por iteração. 
+    \item Neste trabalho, o ciclo é automático.
+  \end{itemize}
+  \fonte{Hou et al. (2025). TCC, Seção 2.3.2.}
+\end{frame}
+
 
 \begin{frame}{Trabalho 3: RepoAudit \cit{Guo et al., 2025}}
   \footnotesize
@@ -446,11 +471,17 @@
     \item Agente LLM autônomo que audita um repositório inteiro (Claude 3.5 Sonnet).
     \item Problemas: janela de contexto, alucinação e custo; 19 das 25 categorias do CWE Top 25 exigem raciocínio global e sensível ao caminho.
     \item Três componentes: \textbf{iniciador}, que acha as fontes com casadores escritos uma única vez para cada tipo de falha sobre o \textit{tree-sitter} (biblioteca que constrói a árvore de sintaxe); \textbf{explorador}, que segue o dado uma função por vez, com memória; \textbf{validador}, que confere a ordem do fluxo e as condições de caminho.
+  \end{itemize}
+  \fonte{Guo et al. (2025). TCC, Seção 2.3.3.}
+\end{frame}
+
+\begin{frame}{Trabalho 3: RepoAudit \cit{Guo et al., 2025}}
+  \footnotesize
+  \begin{itemize}
     \item Resultados: em 15 projetos, 40 verdadeiros e 11 falsos positivos (precisão de 78\%), a 0,44 h e US\$ 2,54 por projeto; sem os validadores, 245\% mais falsos positivos.
     \item Cobre três das cinco CWEs deste trabalho (476, 401 e 416) e mostra que validar reduz falsos positivos, ideia por trás do \textit{gate}.
     \item Contraste: consulta o LLM a cada auditoria; aqui o LLM só gera a regra.
   \end{itemize}
-  \vfill
   \fonte{Guo et al. (2025). TCC, Seção 2.3.3.}
 \end{frame}
 
@@ -471,7 +502,6 @@
   \end{tabular}
   \end{table}
   {\tiny Clang Static Analyzer: analisador estático do compilador Clang. \textit{tree-sitter}: biblioteca que constrói a árvore de sintaxe do código. \textit{Commit}: uma alteração registrada no histórico de um repositório.\par}
-  \vfill
   \fonte{Yang et al. (2025); Hou et al. (2025); Guo et al. (2025). TCC, Seção 2.3.4 (Tabela 2).}
 \end{frame}
 
@@ -487,7 +517,6 @@
     \item Dois modos: \textbf{busca}, que casa formas de código, e \textbf{\textit{taint}}, que rastreia um dado da fonte ao sumidouro (próximo slide).
     \item \textit{Ruleset} tradicional para C: o pacote \texttt{r/c}. A ``regra tradicional'' do CWE-416 é a regra desse pacote para ele; no CWE-415, a linha de base é o pacote inteiro, porque a regra \texttt{double-free} isolada detecta só 4,4\%.
   \end{itemize}
-  \vfill
   \fonte{Hou et al. (2025). TCC, Seção 2.2.1.6.}
 \end{frame}
 
@@ -498,7 +527,6 @@
   \vspace{0.2cm}
   \raggedright\footnotesize
   Regra de busca em Python: \texttt{pattern} casa funções com senha embutida como argumento padrão; \texttt{pattern-not} exclui as senhas vazias; \texttt{\$FUNC} é uma metavariável.
-  \vfill
   \fonte{Adaptado de Hou et al. (2025). TCC, Seção 1.1 (Figura 2).}
 \end{frame}
 
@@ -524,7 +552,6 @@
       p->campo = 1;\hfill{\rmfamily\itshape sem alerta}\par}
     \end{block}
   \end{columns}
-  \vfill
   \fonte{Semgrep (2026a; 2026c). TCC, Seção 2.2.1.7.}
 \end{frame}
 
@@ -542,7 +569,6 @@
       \item É a regra aprovada do CWE-416, em forma simplificada (resultados adiante).
     \end{itemize}
   \end{columns}
-  \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seção 2.2.1.7 (Figura 6).}
 \end{frame}
 
@@ -555,7 +581,6 @@
     \item E em várias \textbf{variantes funcionais}: o tipo de dado envolvido (\texttt{char}, \texttt{wchar\_t}, \texttt{struct}...).
     \item Neste trabalho, fornece os casos de treino e de teste; as versões corrigidas medem os falsos positivos; e o par vulnerável e corrigido pode ser mostrado ao modelo como exemplo.
   \end{itemize}
-  \vfill
   \fonte{NSA Center for Assured Software (2017). TCC, Seção 2.2.4.1.}
 \end{frame}
 
@@ -571,7 +596,6 @@
     \item \textbf{``Multi-agente'' em sentido restrito}: papéis distintos, com instruções próprias (gerador e corretor; o detector, uma etapa prévia; crítico e fusor, opcionais, sem resultado conclusivo), trocando artefatos em um ciclo com retorno.
     \item Não há negociação nem coordenação autônoma: a ordem das etapas é fixa.
   \end{itemize}
-  \vfill
   \fonte{Hevner et al. (2004). TCC, Seções 3.1, 3.2.1 e 3.2.2.}
 \end{frame}
 
@@ -582,14 +606,12 @@
   \vspace{0.1cm}
   \raggedright\footnotesize
   O projeto previa quatro agentes LLM: análise do par de código, geração da regra, correção sintática (descarte após três tentativas) e consolidação das regras de um mesmo CWE. A entrada seria um \textit{commit} ou os códigos do Juliet.
-  \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.2.1 (Figura 8).}
 \end{frame}
 
 \begin{frame}{Arquitetura efetivamente implementada}
   \centering
-  \vfill
-  \resizebox{\textwidth}{!}{%
+  \resizebox{0.95\textwidth}{!}{%
   \begin{tikzpicture}[
       font=\scriptsize,
       llm/.style={draw=blue!55!black, fill=blue!10, align=center, minimum width=1.7cm, minimum height=0.9cm, font=\footnotesize},
@@ -618,8 +640,6 @@
     \draw[seta] (cri) -- (cor);
     \draw[seta] (cor.north) -- ++(0,0.75) -| node[rot, pos=0.25, above=1pt]{nova versão} ([xshift=6pt]gate.south);
   \end{tikzpicture}}
-  \vfill
-  \raggedright
   \fonte{Elaborado pelo autor (2026), redesenhado da Figura 9 do TCC (Seção 3.2.2).}
 \end{frame}
 
@@ -636,7 +656,6 @@
       \item $\leq$ 0,1 alerta por KLOC (mil linhas de código) no \textit{git/git}, código real assumido correto (o ``ruído'').
     \end{itemize}
   \end{itemize}
-  \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.2.2.}
 \end{frame}
 
@@ -650,7 +669,6 @@
     \item \textbf{Como o \textit{recall} é contado}: por caso de teste; um alerta em qualquer linha da função vulnerável conta como acerto, e não só na linha do defeito.
     \item Isso favorece regras amplas: o \textit{recall} só vale junto com zero falsos positivos e ruído baixo.
   \end{itemize}
-  \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seções 2.2.4.4 e 3.2.6.}
 \end{frame}
 
@@ -686,7 +704,6 @@
   \end{columns}
   \vspace{0.3cm}
   \footnotesize Arquivos do Juliet: vulneráveis + corrigidos (um caso pode ocupar mais de um arquivo). O modelo de 30B (16,4 GB) não cabe na placa: só 10 de 48 camadas vão para a GPU (\textit{offload} parcial).
-  \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.3.1 (Tabelas 5 e 6).}
 \end{frame}
 
@@ -702,7 +719,6 @@
     \item \texttt{form}: preenche as lacunas de uma regra \textit{taint}, sob uma gramática formal;
     \item \texttt{formsearch}: o mesmo que \texttt{form}, para o modo de busca.
   \end{itemize}
-  \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.2.3.}
 \end{frame}
 
@@ -714,7 +730,6 @@
     \item C e D diferem em porte, família, arquitetura e quantização (compressão dos pesos): a diferença não é só de tamanho.
     \item O detector é sempre o Qwen2.5-Coder-3B; as combinações A, B, E e F e as sondagens remotas estão na reserva.
   \end{itemize}
-  \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.2.5 (Tabela 4).}
 \end{frame}
 
@@ -734,7 +749,6 @@
   \end{itemize}
   \vspace{0.1cm}
   \textit{Leitura: ``Combo D, \texttt{template}, \texttt{pairs+guard}'' = modelo de 30B, formato \texttt{template}, exemplos em pares, com \texttt{guard}.}
-  \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.2.2.}
 \end{frame}
 
@@ -761,7 +775,7 @@
     \item \textit{Recall}: média das 5 dobras de cada semente, incluindo as reprovadas. A dobra aprovada do CWE-416 teve 57\%.
     \item O CWE-415 teve \textit{recall} alto, mas nunca conjugado com zero falsos positivos e ruído baixo.
   \end{itemize}
-  \vfill
+  \vspace{0.05cm}
   {\scriptsize *Empatada com \texttt{pairs} sem \texttt{guard}: 2 dobras aprovadas em cada; as regras têm textos diferentes e o mesmo comportamento.\par}
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4 (Tabela 7).}
 \end{frame}
@@ -785,13 +799,11 @@
     \item Só com \texttt{guard}: o mesmo total de dobras aprovadas que \texttt{pairs} (2 de 25 cada); efeito não demonstrado.
     \item A dobra aprovada teve 57\% de \textit{recall} e 0,03 a 0,04 alerta/KLOC: passou por ser a mais silenciosa.
   \end{itemize}
-  \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.3 (Tabela 8).}
 \end{frame}
 
 \begin{frame}{CWE-416: falsos positivos por configuração}
   \centering
-  \vfill
   \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
     x=5cm, y=1cm,
@@ -845,7 +857,7 @@
     \node[fill=gray!25, minimum width=14pt, minimum height=5pt, inner sep=0pt] (m3) at ([xshift=16pt]t2.east) {};
     \node[anchor=west, font=\scriptsize] at ([xshift=2pt]m3.east) {faixa entre sementes};
 \end{tikzpicture}}
-  \vfill
+  \vspace{0.25cm}
   \raggedright\footnotesize Escala logarítmica; círculos cheios: sementes com dobra aprovada.
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.3 (Figura 10).}
 \end{frame}
@@ -870,14 +882,13 @@
     \item McNemar: teste pareado, que compara os casos que só uma das duas regras detecta.
     \item O 52,2\% é medido no conjunto inteiro, o mesmo da tradicional; por isso não é o 57\% da dobra (próximo slide). As médias incluem regras reprovadas.
   \end{itemize}
-  \vfill
+  \vspace{0.25cm}
   {\scriptsize *\texttt{c.lang.security.function-use-after-free}.\par}
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.6 (Tabela 11); pacote \texttt{r/c} obtido em 29/11/2026.}
 \end{frame}
 
 \begin{frame}{Regra tradicional e regras sintetizadas}
   \centering
-  \vfill
   \resizebox{!}{0.62\textheight}{%
 \begin{tikzpicture}[x=2cm, y=0.05cm,
     sem/.style={circle, draw=black, fill=white, inner sep=0pt, minimum size=4pt, line width=0.5pt}]
@@ -925,7 +936,7 @@
     \node[diamond, fill=black, inner sep=0pt, minimum size=6pt] (m4) at (2.3,-25) {};
     \node[anchor=west, font=\scriptsize] at ([xshift=2pt]m4.east) {regra aprovada pelo \textit{gate} (só CWE-416), sobre todo o subconjunto};
 \end{tikzpicture}}
-  \vfill
+  \vspace{0.25cm}
   \raggedright\footnotesize Barra escura: linha de base tradicional (no 416, a regra isolada; no 415, o pacote inteiro). Faixa: da pior à melhor semente; círculos: sementes; losango: a regra aprovada do 416.
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.6 (Figura 12).}
 \end{frame}
@@ -939,7 +950,6 @@
     \item A comparação mede só o Juliet, e não o ruído em código real.
     \item CWE-415, sem regra aprovada: médias de 43,3 a 76,3\% de \textit{recall} contra 28,7\% do pacote inteiro (4,4\% da regra \texttt{double-free} isolada) e F1 de 0,50 a 0,63 contra 0,364; a precisão, de 41,6 a 59,7\%, não supera os 50,0\% do pacote em todas as sementes.
   \end{itemize}
-  \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seções 3.4.6 e 3.4.7.}
 \end{frame}
 
@@ -977,7 +987,6 @@
     \item Pela decomposição de variância (reserva), a causa é a dobra, que testa poucas variantes, e o caminho da geração: o retorno do \textit{gate} ao corretor varia entre execuções. Não é a semente em si.
     \item No CWE-416, reexecutadas com a mesma semente, as aprovações mudaram de dobra; em \texttt{pairs}, a semente 1 caiu de 2 dobras aprovadas para 0.
   \end{itemize}
-  \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.4 (Figura 11: barras, \textit{recall} médio por semente; linha, piso do \textit{gate}).}
 \end{frame}
 
@@ -998,7 +1007,6 @@
   \end{tabular}
   \end{table}
   O achado diz \textit{onde} está o defeito, mas não ensina o modelo a excluir a própria linha da liberação.
-  \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seções 3.2.4 e 3.4.5 (Tabela 9).}
 \end{frame}
 
@@ -1011,7 +1019,7 @@
     \item \textbf{CWE-401} (linguagem): condição sobre todos os caminhos até a saída, não entre dois pontos.
     \item \textbf{CWE-476} (linguagem): ausência de teste de nulo ao longo de um caminho.
   \end{itemize}
-  \vfill
+  \vspace{0.25cm}
   {\tiny\itshape CWE-457: Uso de Variável Não Inicializada; CWE-401: Vazamento de Memória; CWE-415: Liberação Dupla; CWE-476: Desreferenciamento de Ponteiro Nulo.\par}
   \fonte{Elaborado pelo autor (2026). TCC, Seções 2.2.1.7, 3.4.1, 3.4.5 (itens iv a vi) e 3.4.8.}
 \end{frame}
@@ -1028,7 +1036,6 @@
     \item Mas é um argumento apoiado em tentativas que falharam, e o CWE-415 recomenda cautela: atribuído de início à linguagem, a condição era expressável.
     \item No CWE-401, duas dobras chegaram a 61\% e 65\% com ruído baixo e reprovaram por falsos positivos no Juliet.
   \end{itemize}
-  \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.5, item (vi).}
 \end{frame}
 
@@ -1056,13 +1063,12 @@
     \item D, CWE-416: \textbf{1,2 milhão de \textit{tokens}} e \textbf{6,5 horas} por aprovação; as 4 são a mesma regra em comportamento: o processo chegou a uma única regra distinta.
     \item Pago uma vez: depois, a regra roda no SemGrep sem LLM. Parte dos \textit{tokens} de entrada é estimada: a estimativa cobre cerca de metade das células da tabela.
   \end{itemize}
-  \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.9 (Tabela 15).}
 \end{frame}
 
 \begin{frame}{Ameaças à validade}
   \footnotesize
-  \begin{itemize}
+  \begin{itemize}\setlength{\itemsep}{1pt}
     \item \textbf{Seleção}: a melhor configuração foi escolhida depois de ver os resultados, sem conjunto de validação nem correção para comparações múltiplas; as sementes posteriores confirmam só em parte.
     \item \textbf{Limiares do \textit{gate}}: fixados sem calibração; uma regra chegou a ser aprovada antes de o critério de código real existir.
     \item \textbf{Métrica}: acerto em qualquer linha da função vulnerável, e não na linha do defeito.
@@ -1070,7 +1076,6 @@
     \item \textbf{Validade externa}: só Juliet e um repositório de negativos. Num teste pequeno com 16 \textit{commits} de correção do \textit{git/git}, duas regras anteriores às aprovadas não apontaram as correções melhor do que o acaso; as aprovadas não foram testadas em \textit{bugs} reais.
     \item \textbf{Reprodutibilidade}: reproduz-se ``a semente tem alguma dobra aprovada'', não ``esta dobra é aprovada''.
   \end{itemize}
-  \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seções 3.2.4 e 4.3.}
 \end{frame}
 
@@ -1094,7 +1099,6 @@
   \bottomrule
   \end{tabular}
   \end{table}
-  \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seção 4.1.}
 \end{frame}
 
@@ -1110,7 +1114,6 @@
     \item \textbf{Contribuições}: distinguir um limite da \textbf{busca} (o método que gera a regra) de um do \textbf{destino} (linguagem e motor do SemGrep); mostrar que poucas repetições enganam; o \textit{pipeline} completo, em \textit{hardware} local.
     \item \textbf{Próximos passos}: outros repositórios de negativos; motores sensíveis a caminho (CodeQL, Joern); refazer a síntese do CWE-415 com \texttt{only}; classificar os alertas do \textit{git/git}.
   \end{itemize}
-  \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Capítulo 4.}
 \end{frame}
 
@@ -1149,7 +1152,6 @@
   \end{tabular}}
   \end{table}
   \footnotesize No CWE-416, o \textit{recall} não é o gargalo: o que falha é conjugar zero FP com ruído baixo. Critérios medidos no lado de teste.
-  \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.7 (Tabela 12).}
 \end{frame}
 
@@ -1168,7 +1170,6 @@
   \end{tabular}
   \end{table}
   \footnotesize Os 41,9\% são as 19 variantes que cabem em uma função (100\% delas); nenhuma das que cruzam funções. As duas últimas linhas foram ajustadas lendo os alertas do \textit{git/git}.
-  \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.8 (Tabela 14).}
 \end{frame}
 
@@ -1187,7 +1188,6 @@
   \end{tabular}
   \end{table}
   \footnotesize Fração da variância explicada por nível, em 478 dobras com regra; entre parênteses, o esperado ao acaso. A semente explica menos que o acaso; a dobra, uma parte grande.
-  \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.7 (Tabela 13).}
 \end{frame}
 
@@ -1205,7 +1205,6 @@
   \bottomrule
   \end{tabular}
   \end{table}
-  \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.2.3 (Tabela 3).}
 \end{frame}
 
@@ -1221,7 +1220,6 @@
   \bottomrule
   \end{tabular}
   \end{table}
-  \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.5 (Tabela 10).}
 \end{frame}
 
@@ -1242,7 +1240,6 @@
   \end{tabular}
   \end{table}
   \footnotesize Detector inicial sempre Qwen2.5-Coder-3B (Q4\_K\_M). G, H e I: sondagens remotas por API, fora da tabela.
-  \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.2.5 (Tabela 4).}
 \end{frame}
 

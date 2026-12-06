@@ -179,6 +179,18 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "Na figura 7 mostra como o KNighter funciona em duas fases: sintetização de *checkers*, o projeto analisa o *patch* de entrada para identificar padrões de *bugs*, sintetiza, a partir do conteúdo identificado, um plano de detecção e implementa um CSA *checker*" (Seção 2.3.1, p. 34)
 > "Se ocorre qualquer erro de compilação, é encaminhado para um agente de sintaxe que automaticamente repara o *checker* a partir das mensagens de erro" (Seção 2.3.1, p. 35)
 > "no agente de triagem do KNighter, que descarta alarmes falsos produzidos pelos verificadores gerados" (Seção 2.2.3.2, p. 31)
+
+**Fala sugerida:**
+- O KNighter foi o primeiro sistema totalmente automático de geração de analisadores estáticos.
+- Recebe um commit de correção e gera um verificador para o Clang Static Analyzer, o analisador do compilador Clang.
+- Ele trabalha em duas fases com LLM. 
+  - Na síntese, analisa o patch para achar o padrão do bug, monta um plano de detecção e gera o verificador; 
+  - Se der erro de compilação, um agente de sintaxe repara o verificador a partir das mensagens de erro. 
+  - No refinamento, um agente de triagem lê os relatórios e descarta os alarmes falsos.
+
+
+### Slide: Trabalho 1: KNighter (~1 min)
+**No TCC:** Seção 2.3.1 (p. 34-36), Figura 7 (p. 34-35) e Seção 2.2.3.2 (p. 31).
 > "Dos 37 *checkers* plausíveis, o agente de triagem classificou 90 relatórios como *bug*; após verificação manual, 61 eram verdadeiros positivos, o que corresponde a uma taxa de falsos positivos de 32,2%." (Seção 2.3.1, p. 35)
 > "Em escala maior, os verificadores sintetizados identificaram 92 novos *bugs* no *kernel* do Linux, dos quais 77 foram confirmados, 57 corrigidos e 30 receberam identificadores CVE" (Seção 2.3.1, p. 35)
 > "Além disso, notaram limitações relacionadas a *Buffer Overflow* e *Use After Free*." (Seção 2.3.1, p. 35)
@@ -188,16 +200,11 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "KNighter utiliza somente *commits* para seu treinamento [...]; para contribuir na solução deste problema, este trabalho recorre ao *dataset* de NSA Center for Assured Software (2017)." (Seção 2.3.1, p. 36)
 
 **Fala sugerida:**
-- O KNighter foi o primeiro sistema totalmente automático de geração de analisadores estáticos.
-- Recebe um commit de correção e gera um verificador para o Clang Static Analyzer, o analisador do compilador Clang.
-- Ele trabalha em duas fases com LLM. 
-  - Na síntese, analisa o patch para achar o padrão do bug, monta um plano de detecção e gera o verificador; 
-  - Se der erro de compilação, um agente de sintaxe repara o verificador a partir das mensagens de erro. 
-  - No refinamento, um agente de triagem lê os relatórios e descarta os alarmes falsos.
 - Nos resultados, achou 92 bugs novos no kernel do Linux, 77 confirmados e 30 com CVE. 
   - Mas 32% dos relatórios que a triagem marcou como bug eram falsos positivos, em 36% dos commits não conseguiu gerar verificador, e teve dificuldade com estouro de buffer e justamente com uso após liberação.
 - Daqui eu herdo a automação com agentes de correção. 
   - As diferenças: uso o SemGrep no lugar do CSA, e além de commits uso os exemplos do Juliet.
+
 
 
 ### Slide: Trabalho 2: Hou et al. (~1,2 min)
@@ -213,10 +220,7 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "No estágio inicial de Geração, o método dos autores é reconhecimento de *patches* de código e gera descrições das regras, assim gera a regra a partir da descrição." (Seção 2.3.2, p. 36-37)
 > "Para o segundo estágio, seu método gera descrições de linguagens naturais e seus *snippets* de teste para a migração da regra, subsequentemente criando a regra." (Seção 2.3.2, p. 37)
 > "No último estágio, seu método lê a regra criada, independente se foi gerada ou não, e cria *snippets* para lidar com *corner-cases* [...]" (Seção 2.3.2, p. 37)
-> "**Validação Gramática**, regras com a gramática válida são aquelas que a regra gerada é reconhecida pela ferramenta de análise estática" (Seção 2.3.2, p. 37)
-> "**Validação Funcional**, uma regra é funcionalmente válida a partir que as regras geradas conseguem reportar *bugs* em uma amostra de teste." (Seção 2.3.2, p. 37)
-> "Como o trabalho de KNighter provê publicamente um *dataset* com 61 *commits* de *bugs fixes* no Kernel Linux, contendo o erro e sua correção [...]" (Seção 2.3.2, p. 37)
-> "apesar de exigir intervenção humana a cada iteração de otimização das regras." (Seção 2.3.2, p. 38)
+
 
 **Fala sugerida:**
 - Hou gera regras para o próprio SemGrep, escolhido pela extensibilidade e pelas mais de 30 linguagens.
@@ -225,7 +229,16 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
   - gera a regra a partir do patch, 
   - migra para outra linguagem e 
   - otimiza com testes de corner-cases.
-- A regra passa por duas validações: 
+
+
+### Slide: Trabalho 2: Hou et al. (~1,2 min)
+**No TCC:** Seção 2.3.2 (p. 36-38) e Tabela 2 (p. 41).
+> "**Validação Gramática**, regras com a gramática válida são aquelas que a regra gerada é reconhecida pela ferramenta de análise estática" (Seção 2.3.2, p. 37)
+> "**Validação Funcional**, uma regra é funcionalmente válida a partir que as regras geradas conseguem reportar *bugs* em uma amostra de teste." (Seção 2.3.2, p. 37)
+> "Como o trabalho de KNighter provê publicamente um *dataset* com 61 *commits* de *bugs fixes* no Kernel Linux, contendo o erro e sua correção [...]" (Seção 2.3.2, p. 37)
+> "apesar de exigir intervenção humana a cada iteração de otimização das regras." (Seção 2.3.2, p. 38)
+
+**Fala sugerida:- A regra passa por duas validações: 
   - a gramatical, o SemGrep aceita a regra, 
   - e a funcional, ela reporta bugs numa amostra de teste.
 - A comparação foi nos 61 commits do Linux.
@@ -256,9 +269,49 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 **Fala sugerida:**
 - O RepoAudit é um agente que audita o repositório inteiro, seguindo o dado por várias funções. Na avaliação, usa o Claude 3.5 Sonnet.
 - Ele enfrenta janela de contexto, alucinação e custo; e 19 das 25 categorias do CWE Top 25 exigem raciocínio global, sensível ao caminho.
-- Tem três componentes: um iniciador, que acha as fontes; um explorador, que segue o dado uma função por vez, com memória; e um validador, que descarta caminhos impossíveis.
-- Chegou a 78% de precisão em 15 projetos; sem os validadores, os falsos positivos subiam 245%, ideia por trás do gate.
-- Ele cobre três das minhas cinco CWEs, mas consulta o LLM a cada auditoria; aqui o LLM só gera a regra.
+- Tem três componentes: 
+  - um iniciador, que acha as fontes; 
+  - um explorador, que segue o dado uma função por vez, com memória; 
+  - um validador, que descarta caminhos impossíveis.
+- Chegou a 78% de precisão em 15 projetos; 
+  - sem os validadores, os falsos positivos subiam 245%, 
+  - ideia por trás do gate.
+- Ele cobre três das minhas cinco CWEs, mas consulta o LLM a cada auditoria; 
+
+
+
+### Slide: Trabalho 3: RepoAudit (~1,2 min)
+**No TCC:** Seção 2.3.3 (p. 38-40).
+> "**(ii) Explorador**, que percorre o repositório sob demanda, analisando uma função por vez." (Seção 2.3.3, p. 39)
+> "uma nova consulta ao modelo verifica se as condições de caminho entre funções diferentes não se contradizem, descartando o relatório caso se contradigam" (Seção 2.3.3, p. 39)
+> "O agente reproduziu todos os 21 *bugs* relatados em trabalhos anteriores e encontrou 19 novos, totalizando 40 verdadeiros positivos e 11 falsos positivos, uma precisão de 78,43% [...]" (Seção 2.3.3, p. 39)
+> "Sem os validadores, os falsos positivos aumentam 245,45%." (Seção 2.3.3, p. 39)
+> "Segundo, demonstra empiricamente que etapas de validação reduzem de forma expressiva os falsos positivos gerados por LLMs, o que fundamenta a etapa de validação do *pipeline* (o *gate* determinístico, Seção 3.2.2)." (Seção 2.3.3, p. 40)
+> "Primeiro, cobre três das cinco CWEs adotadas neste TCC, oferecendo uma referência direta de desempenho para as mesmas classes de falha." (Seção 2.3.3, p. 40)
+> "o RepoAudit consulta o modelo a cada auditoria, de modo que o custo se repete a cada execução e cresce com o tamanho do projeto, enquanto este trabalho utiliza a LLM apenas para gerar regras" (Seção 2.3.3, p. 40)
+> "O RepoAudit (ICML 2025) é um agente autônomo baseado em LLMs para auditoria de código em nível de repositório, isto é, a revisão de um projeto inteiro com o objetivo de identificar *bugs*." (Seção 2.3.3, p. 38)
+> "Na avaliação, o RepoAudit foi executado com o modelo Claude 3.5 Sonnet, com temperatura zero e análise limitada a cadeias de no máximo quatro funções, sobre três tipos de falha presentes na lista CWE Top 25: desreferenciamento de ponteiro nulo (CWE-476), vazamento de memória (CWE-401) e uso após liberação (CWE-416)." (Seção 2.3.3, p. 39)
+> "auditar um repositório com LLMs esbarra em três obstáculos: a janela de contexto limitada, as alucinações, que degradam a qualidade dos relatórios, e o alto custo de tempo e de *tokens* ao analisar projetos de larga escala" (Seção 2.3.3, p. 38)
+> "os autores concluem que 19 das 25 categorias (76%) exigem raciocínio global e sensível ao caminho sobre grafos de chamadas, de dependência de dados e de fluxo de controle" (Seção 2.3.3, p. 39)
+> "**(i) Iniciador**, que identifica os pontos de partida da análise (as fontes) [...]. Para isso, utiliza a biblioteca de *parsing* *tree-sitter* e um conjunto de casadores de padrões escritos uma única vez para cada tipo de falha" (Seção 2.3.3, p. 39)
+> "Os resultados são guardados em uma memória do agente, que também funciona como *cache* para evitar análises repetidas" (Seção 2.3.3, p. 39)
+> "um analisador baseado em *parsing* confirma que cada fato de fluxo de dados respeita a ordem do fluxo de controle antes de ser armazenado" (Seção 2.3.3, p. 39)
+> "Foram utilizados quinze projetos reais, com média de 251 mil linhas de código" (Seção 2.3.3, p. 39)
+> "com custo médio de 0,44 hora e US$ 2,54 por projeto" (Seção 2.3.3, p. 39)
+
+**Fala sugerida:**
+- O RepoAudit é um agente que audita o repositório inteiro, seguindo o dado por várias funções. Na avaliação, usa o Claude 3.5 Sonnet.
+- Ele enfrenta janela de contexto, alucinação e custo; e 19 das 25 categorias do CWE Top 25 exigem raciocínio global, sensível ao caminho.
+- Tem três componentes: 
+  - um iniciador, que acha as fontes; 
+  - um explorador, que segue o dado uma função por vez, com memória; 
+  - um validador, que descarta caminhos impossíveis.
+- Chegou a 78% de precisão em 15 projetos; 
+  - sem os validadores, os falsos positivos subiam 245%, 
+  - ideia por trás do gate.
+- Ele cobre três das minhas cinco CWEs, mas consulta o LLM a cada auditoria; 
+- Neste trabalho o LLM só gera a regra.- Neste trabalho o LLM só gera a regra.
+
 
 ### Slide: Síntese comparativa (~30s)
 **No TCC:** Seção 2.3.4, Tabela 2 (p. 40-41), Seções 2.3.1 a 2.3.3 (p. 35-40), Seção 3.2.2 (p. 42), Seção 4.1 (p. 73) e Seção 4.2 (p. 75).
