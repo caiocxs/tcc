@@ -419,21 +419,19 @@
   \fonte{Yang et al. (2025). TCC, Seção 2.3.1.}
 \end{frame}
 
-\begin{frame}{KNighter: visão geral}
-  \centering
-  \vfill
-  \includegraphics[width=\textwidth]{Images/Overview-KNighter.png}
-  \vfill
-  \raggedright
-  \fonte{Adaptado de Yang et al. (2025). TCC, Seção 2.3.1 (Figura 7).}
-\end{frame}
-
 \begin{frame}{Trabalho 2: Hou et al. \cit{2025}}
   \footnotesize
-  \begin{itemize}
-    \item Geram, migram entre linguagens e otimizam regras de análise estática com LLMs; o motor é o \textbf{SemGrep}, pela extensibilidade e pelas mais de 30 linguagens.
-    \item Aprendizado por poucos exemplos (\textit{few-shot}): regras de exemplo e a documentação de sintaxe do SemGrep vão no contexto do modelo.
-    \item Três estágios: \textbf{geração} (do \textit{patch} a uma descrição em linguagem natural, e dela à regra); \textbf{migração} para outra linguagem; \textbf{otimização}, com trechos de teste para \textit{corner-cases}.
+  \vfill
+  \begin{itemize}\setlength{\itemsep}{1pt}
+    \item O motor é o \textbf{SemGrep}, pela extensibilidade e pelas mais de 30 linguagens.
+    \item Aprendizado por poucos exemplos (\textit{few-shot}) e a documentação de sintaxe do SemGrep vão no contexto do modelo.
+    \item Dois estágios e ferramenta de migração: 
+    \begin{itemize}
+      \scriptsize\setlength{\itemsep}{0pt}
+      \item \textbf{Geração} de regra a partir de um \textit{patch} a uma descrição em linguagem natural, e dela à regra; 
+      \item \textbf{Otimização}, com trechos de teste para \textit{corner-cases};
+      \item \textbf{Migração} para outra linguagem; 
+    \end{itemize}
     \item Validação gramatical (o SemGrep aceita a regra) e funcional (a regra reporta \textit{bugs} em uma amostra de teste).
     \item Resultados: 41 regras válidas contra 37 do KNighter, nos 61 \textit{commits} do Linux; acharam \textit{bugs} que Smatch, CPPCheck, o \textit{ruleset} do SemGrep e TScanCode não acharam.
     \item Limitação: intervenção humana de 10 a 30 minutos por iteração. Aqui o ciclo é automático.
@@ -939,7 +937,7 @@
     \item O processo chegou à regra em \textbf{4 de 50 dobras}.
     \item Ela detecta os mesmos 72 casos que uma regra de desreferência escrita à mão: o valor está em chegar a ela automaticamente.
     \item A comparação mede só o Juliet, e não o ruído em código real.
-    \item CWE-415, sem regra aprovada: médias de 43,3 a 76,3\% de \textit{recall} contra 28,7\% do pacote inteiro (4,4\% da regra \texttt{double-free} isolada); a precisão, de 41,6 a 59,7\%, não supera os 50,0\% do pacote em todas as sementes.
+    \item CWE-415, sem regra aprovada: médias de 43,3 a 76,3\% de \textit{recall} contra 28,7\% do pacote inteiro (4,4\% da regra \texttt{double-free} isolada) e F1 de 0,50 a 0,63 contra 0,364; a precisão, de 41,6 a 59,7\%, não supera os 50,0\% do pacote em todas as sementes.
   \end{itemize}
   \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Seções 3.4.6 e 3.4.7.}
@@ -1009,7 +1007,7 @@
   Dois tipos de limite do SemGrep: da \textbf{linguagem} (dá para \textit{escrever} a condição?) e do \textbf{motor} (ele consegue \textit{calcular} a condição escrita?).
   \begin{itemize}
     \item \textbf{CWE-457} (motor): o \textit{taint} não parte de declaração sem valor; uma regra de busca escrita à mão chega a $\approx$31\%.
-    \item \textbf{CWE-415} (motor): as regras geradas usam \texttt{true}, que marca a própria ocorrência; a mesma regra escrita à mão com \texttt{true} marca todo \texttt{free}: 83,8\% de \textit{recall} e 6,42 alertas/KLOC, da ordem dos 6,7 das sintetizadas. Com \texttt{only}, a condição é \textbf{expressável} e precisa (95\%), mas o motor vê uma função por vez: 41,9\% de \textit{recall}. O gerador não conhecia a opção.
+    \item \textbf{CWE-415} (motor e gerador): as regras geradas usam \texttt{true}, que marca a própria ocorrência; a mesma regra escrita à mão com \texttt{true} marca todo \texttt{free}: 83,8\% de \textit{recall} e 6,42 alertas/KLOC, da ordem dos 6,7 das sintetizadas. Com \texttt{only}, a condição é \textbf{expressável} e precisa (95\%), mas o motor vê uma função por vez: 41,9\% de \textit{recall}. O gerador não conhecia a opção.
     \item \textbf{CWE-401} (linguagem): condição sobre todos os caminhos até a saída, não entre dois pontos.
     \item \textbf{CWE-476} (linguagem): ausência de teste de nulo ao longo de um caminho.
   \end{itemize}
@@ -1087,9 +1085,9 @@
   \midrule
   \multicolumn{3}{l}{\textit{Hipótese, parte 1: superioridade consistente}} \\
   Formulação ampla & Refutada & Não generalizou às cinco CWEs \\
-  CWE-416, o artefato & Não refutada & Regra aprovada supera em \textit{recall} e precisão; $p < 0{,}001$ \\
+  CWE-416, o artefato & Não refutada & Supera a regra isolada em \textit{recall} ($p < 0{,}001$) e em precisão \\
   CWE-416, o processo & Não sustentada & Chegou à regra em 4 de 50 dobras \\
-  CWE-415 & Só nas médias & Só o \textit{recall}, nas médias por semente \\
+  CWE-415 & Só nas médias & \textit{Recall} e F1-Score, nas médias por semente \\
   \midrule
   \multicolumn{3}{l}{\textit{Hipótese, parte 2}} \\
   \textit{Corner-cases} & Não testada & Delimitaram-se limites da ferramenta \\

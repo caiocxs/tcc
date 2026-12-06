@@ -199,14 +199,6 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - Daqui eu herdo a automação com agentes de correção. 
   - As diferenças: uso o SemGrep no lugar do CSA, e além de commits uso os exemplos do Juliet.
 
-### Slide: KNighter: visão geral (~25s)
-**No TCC:** Seção 2.3.1, Figura 7 (p. 34-35), e Seção 2.2.3.2 (p. 31).
-> "Na figura 7 mostra como o KNighter funciona em duas fases: sintetização de *checkers*, o projeto analisa o *patch* de entrada para identificar padrões de *bugs*, sintetiza, a partir do conteúdo identificado, um plano de detecção e implementa um CSA *checker*" (Seção 2.3.1, p. 34)
-> "Se ocorre qualquer erro de compilação, é encaminhado para um agente de sintaxe que automaticamente repara o *checker* a partir das mensagens de erro" (Seção 2.3.1, p. 35)
-> "no agente de triagem do KNighter, que descarta alarmes falsos produzidos pelos verificadores gerados" (Seção 2.2.3.2, p. 31)
-
-**Fala sugerida:**
-- Na figura: em cima, a síntese, com análise do padrão, plano, geração e reparo de erros de compilação; embaixo, o verificador roda na base de código e um LLM faz a triagem e o refinamento.
 
 ### Slide: Trabalho 2: Hou et al. (~1,2 min)
 **No TCC:** Seção 2.3.2 (p. 36-38) e Tabela 2 (p. 41).
@@ -228,10 +220,19 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 
 **Fala sugerida:**
 - Hou gera regras para o próprio SemGrep, escolhido pela extensibilidade e pelas mais de 30 linguagens.
-- O modelo recebe exemplos e a documentação do SemGrep, e trabalha em três estágios: gera a regra a partir do patch, migra para outra linguagem e otimiza com testes de corner-cases.
-- A regra passa por duas validações: a gramatical, o SemGrep aceita a regra, e a funcional, ela reporta bugs numa amostra de teste.
-- Superaram o KNighter em regras válidas, 41 contra 37, e acharam bugs que ferramentas comuns e o próprio ruleset do SemGrep não acharam. A comparação foi nos 61 commits do Linux.
-- A limitação é a intervenção humana, de 10 a 30 minutos por iteração. Aqui o ciclo é automático.
+- O modelo recebe exemplos e a documentação do SemGrep.
+- Trabalha em três estágios: 
+  - gera a regra a partir do patch, 
+  - migra para outra linguagem e 
+  - otimiza com testes de corner-cases.
+- A regra passa por duas validações: 
+  - a gramatical, o SemGrep aceita a regra, 
+  - e a funcional, ela reporta bugs numa amostra de teste.
+- A comparação foi nos 61 commits do Linux.
+- Superaram o KNighter em regras válidas, 41 contra 37;
+  - Acharam bugs que ferramentas comuns e o próprio ruleset do SemGrep não acharam. 
+- A limitação é a intervenção humana, de 10 a 30 minutos por iteração. 
+- Neste trabalho o ciclo é automático.
 
 ### Slide: Trabalho 3: RepoAudit (~1,2 min)
 **No TCC:** Seção 2.3.3 (p. 38-40).
@@ -607,7 +608,7 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "ela detecta exatamente os mesmos casos que uma regra escrita à mão que casa apenas desreferências do ponteiro liberado" (Seção 3.4.6, p. 66)
 > "O valor demonstrado é, portanto, o de chegar automaticamente, a partir de exemplos e sem intervenção humana, a uma regra que um especialista escreve em poucas linhas [...]" (Seção 4.1, p. 73)
 > "A comparação mede apenas o desempenho no Juliet, e não o ruído em código real exigido pelo *gate*" (Seção 3.4.6, p. 66)
-> "no CWE-415, que nunca foi aprovado, apoiada apenas pelas médias por semente, e apenas quanto a *recall*" (Seção 4.1, p. 74)
+> "no CWE-415, que nunca foi aprovado, apoiada apenas pelas médias por semente, e apenas quanto a *recall* e F1-Score" (Seção 4.1, p. 74)
 > "detectam exatamente os mesmos 72 dos 138 casos do Juliet (52,2%), sem falso positivo, o mesmo conjunto de uma regra escrita à mão que casa apenas desreferências do ponteiro liberado" (Seção 4.1, p. 73)
 > "o menor valor de *recall* obtido pela configuração sintetizada (43,3%, CWE-415) ainda supera o do pacote `r/c` inteiro para o mesmo CWE (28,7%; a regra `double-free` isolada detecta 4,4%)" (Seção 3.4.6, p. 64-65)
 > "Pacote `r/c` inteiro [...] 28,7% [...] 50,0% [...] Melhor regra sintetizada (média por semente) [...] 43,3%–76,3% [...] 41,6%–59,7%" (Tabela 11, p. 65)
@@ -618,7 +619,7 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - O processo chegou à regra em só 4 de 50 dobras.
 - E ela detecta os mesmos casos de uma regra de desreferência escrita à mão: o valor está em chegar a ela sem intervenção humana. São os mesmos 72 casos.
 - A comparação mede só o Juliet, não o ruído em código real.
-- No CWE-415, sem regra aprovada, as médias superam o pacote em recall, mas a precisão não supera em todas as sementes.
+- No CWE-415, sem regra aprovada, as médias superam o pacote em recall e em F1, mas a precisão não supera em todas as sementes.
 
 ### Slide: A lição metodológica das repetições (~1,1 min)
 **No TCC:** Seção 3.4.4 (p. 58-59), Figura 11 (p. 58) e Seção 3.4.7, Tabela 13 (p. 68-69).
@@ -707,7 +708,7 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "As configurações tratadas como as melhores de cada CWE foram escolhidas depois de examinar os resultados, inclusive os do lado de teste, de mais de cem execuções, sem um conjunto de validação separado e sem correção para comparações múltiplas." (Seção 4.3, p. 76)
 > "os limiares do *gate* [...] foram fixados pelo autor, sem calibração formal, e o critério de código real foi introduzido durante o trabalho, depois da primeira regra aprovada" (Seção 4.3, p. 76)
 > "como a variante funcional influencia a detecção [...], o desempenho de teste pode ser otimista em relação a casos de um tipo de dado nunca visto." (Seção 4.3, p. 77)
-> "Os resultados vêm de um único analisador (SemGrep *Community*), de um único repositório de negativos (*git/git*) [...]. No único teste com defeitos reais, duas regras sintetizadas do CWE-416, anteriores às regras aprovadas, não apontaram as correções melhor do que o acaso [...]; com 16 *commits*, o teste não tem poder para uma conclusão firme, e as regras aprovadas não foram avaliadas nele" (Seção 4.3, p. 77)
+> "Os resultados das regras vêm de um único analisador (SemGrep *Community*), de um único repositório de negativos (*git/git*) [...]. No único teste com defeitos reais, duas regras sintetizadas do CWE-416, anteriores às regras aprovadas, não apontaram as correções melhor do que o acaso [...]; com 16 *commits*, o teste não tem poder para uma conclusão firme, e as regras aprovadas não foram avaliadas nele" (Seção 4.3, p. 77)
 > "O que se reproduz, portanto, é “a semente tem alguma dobra aprovada”, e não “esta dobra é aprovada”." (Seção 3.4.4, p. 59)
 > "A extensão para cinco sementes atenua esse viés, e é possível separar o que foi observado antes e depois da escolha" (Seção 4.3, p. 76)
 > "Esse critério não verifica se o alerta aponta a linha exata do defeito" (Seção 2.2.4.4, p. 33)
@@ -719,22 +720,22 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - Os limiares do gate foram fixados por mim, sem calibração, e uma regra chegou a ser aprovada antes de o critério de código real existir.
 - A métrica conta acerto em qualquer linha da função vulnerável, e não na linha do defeito.
 - A variante funcional aparece em treino e teste, o que pode deixar o teste otimista.
-- Só usei o Juliet e um repositório de negativos. Fiz um teste pequeno com 16 commits de correção do git/git: duas regras anteriores às aprovadas não foram melhores do que o acaso, e as aprovadas não foram testadas em bugs reais.
+- As regras só foram medidas no Juliet e em um repositório de negativos. Fiz um teste pequeno com 16 commits de correção do git/git: duas regras anteriores às aprovadas não foram melhores do que o acaso, e as aprovadas não foram testadas em bugs reais.
 - E o que se reproduz é "a semente tem alguma dobra aprovada", não "esta dobra é aprovada".
 
 ### Slide: Avaliação do objetivo geral e da hipótese (~1 min)
 **No TCC:** Seção 4.1 (p. 73-74).
 > "sim, para o CWE-416, único em que alguma dobra foi aprovada pelo *gate*" (Seção 4.1, p. 73)
 > "O Objetivo Geral (Seção 1.3.1), generalizar essa superioridade a, no mínimo, cinco categorias de CWE, não foi plenamente alcançado [...]" (Seção 4.1, p. 73)
-> "não refutada no CWE-416 quanto ao artefato, pois a regra aprovada supera a tradicional em *recall* e precisão [...], mas não sustentada quanto à consistência do processo, que chegou a essa regra em 4 de 50 dobras" (Seção 4.1, p. 74)
-> "no CWE-415, que nunca foi aprovado, apoiada apenas pelas médias por semente, e apenas quanto a *recall*; e não testada quanto à identificação de *corner-cases*, que também fazia parte de sua formulação." (Seção 4.1, p. 74)
+> "não refutada no CWE-416 quanto ao artefato, pois a regra aprovada supera a tradicional isolada em *recall* [...] e em precisão, mas não sustentada quanto à consistência do processo, que chegou a essa regra em 4 de 50 dobras" (Seção 4.1, p. 74)
+> "no CWE-415, que nunca foi aprovado, apoiada apenas pelas médias por semente, e apenas quanto a *recall* e F1-Score; e não testada quanto à identificação de *corner-cases*, que também fazia parte de sua formulação." (Seção 4.1, p. 74)
 > "refutada em sua formulação ampla, generalizada a todas as categorias previstas" (Seção 4.1, p. 74)
-> "pois a regra aprovada supera a tradicional em *recall* e precisão (p < 0,001 no teste de McNemar exato)" (Seção 4.1, p. 74)
+> "pois a regra aprovada supera a tradicional isolada em *recall* (p < 0,001 no teste de McNemar exato) e em precisão" (Seção 4.1, p. 74)
 
 **Fala sugerida:**
 - Voltando ao objetivo geral e à hipótese.
 - O objetivo geral, cinco CWEs, não foi plenamente alcançado: só o 416 teve regra aprovada.
-- Na formulação ampla, a hipótese foi refutada. Na primeira parte, separo artefato e processo: a regra aprovada supera a tradicional com significância, mas o processo chegou a ela em 4 de 50 dobras, então a consistência não se sustenta. No 415, só as médias de recall superam.
+- Na formulação ampla, a hipótese foi refutada. Na primeira parte, separo artefato e processo: a regra aprovada supera a tradicional isolada em recall, com significância no McNemar, e também em precisão, mas o processo chegou a ela em 4 de 50 dobras, então a consistência não se sustenta. No 415, só as médias de recall e F1 superam.
 - A segunda parte, os corner-cases, não foi testada. Em vez disso, delimitei limites da ferramenta.
 
 ### Slide: Conclusão (~1,1 min)
@@ -812,7 +813,7 @@ Ordem de prioridade. Para cada pergunta, onde está a resposta no TCC e uma resp
 
 5. **"A hipótese diz 'consistentemente'. 4 de 50 dobras é consistente?"**
    - Onde: TCC 4.1 (p. 74); slide "Avaliação do objetivo geral e da hipótese".
-   - Resposta: "Não é, e digo isso na Seção 4.1. Separo o artefato do processo: a regra aprovada supera a tradicional com significância, mas o processo chegou a ela em 4 de 50 dobras, então a superioridade consistente não se sustenta."
+   - Resposta: "Não é, e digo isso na Seção 4.1. Separo o artefato do processo: a regra aprovada supera a tradicional isolada em recall, com significância no McNemar, e também em precisão, mas o processo chegou a ela em 4 de 50 dobras, então a superioridade consistente não se sustenta."
 
 6. **"Vale o custo? 1,2 milhão de tokens por uma regra que um especialista escreve em poucas linhas."**
    - Onde: TCC 3.4.9 (p. 72), 4.1 (p. 73-74); slide "Custo".
@@ -840,7 +841,7 @@ Ordem de prioridade. Para cada pergunta, onde está a resposta no TCC e uma resp
 
 12. **"Você diz que duas sementes enganam, mas conclui sobre 401, 476 e 457 com duas."**
     - Onde: TCC 3.4.7 (p. 69), 3.4.4 (p. 59).
-    - Resposta: "É justo. Para esses três, a conclusão é estrutural, não numérica: as médias ficam longe do piso, e as dobras acima de 50% têm mais de 100 falsos positivos ou mais de 110 alertas por mil linhas. Mais sementes dariam precisão à estimativa, mas dificilmente mudariam o diagnóstico."
+    - Resposta: "É justo. Para esses três, a conclusão é estrutural, não numérica: as médias ficam longe do piso, e as dobras acima de 50% têm mais de 100 falsos positivos ou pelo menos 110 alertas por mil linhas. Mais sementes dariam precisão à estimativa, mas dificilmente mudariam o diagnóstico."
 
 13. **"No CWE-401, duas dobras chegaram a 61% e 65% com ruído baixo. É mesmo limite da linguagem?"**
     - Onde: TCC 3.4.5 (vi) (p. 63), 3.4.7 (p. 68); slide "Um argumento, não uma prova".
@@ -872,7 +873,7 @@ Ordem de prioridade. Para cada pergunta, onde está a resposta no TCC e uma resp
 
 20. **"A pergunta fala em recall e precisão, a hipótese em recall e F1, e os corner-cases nunca foram testados."**
     - Onde: TCC 1.2 e 1.3 (p. 16-17), 4.1 (p. 74).
-    - Resposta: "Mantive a formulação original de propósito, porque critérios não se ajustam depois do resultado. A regra aprovada supera nas três medidas, então a diferença de métricas não muda a conclusão no 416. Os corner-cases ficaram não testados, e digo isso explicitamente."
+    - Resposta: "Mantive a formulação original de propósito, porque critérios não se ajustam depois do resultado. A regra aprovada supera a regra isolada nas três medidas, com a significância do McNemar medida só no recall, então a diferença de métricas não muda a conclusão no 416. Os corner-cases ficaram não testados, e digo isso explicitamente."
 
 Extra: **"Por que abrir com o Heartbleed, que não é uma das cinco CWEs?"** Resposta: "Ele motiva a classe de erros de memória em C, não uma CWE do escopo."
 
@@ -907,7 +908,7 @@ Estas entradas não são slides da apresentação principal: servem só como con
 
 ### CWE-415 sob `by-side-effect: only` (Seção 3.4.8)
 **No TCC:** Seção 3.4.8 "O CWE-415 sob a opção *by-side-effect: only*" (p. 69-72) + Tabela 14 (p. 70).
-> "O que mantém o CWE-415 reprovado é o *recall*, de 41,9% (114 dos 272 casos) no conjunto, porque a regra só acompanha o fluxo dentro de uma função" (3.4.8, p. 71)
+> "O que mantém a regra precisa reprovada é o *recall*, de 41,9% (114 dos 272 casos) no conjunto, porque a regra só acompanha o fluxo dentro de uma função" (3.4.8, p. 71)
 > "A leitura manual de 30 alertas sorteados entre os 266 não encontrou nenhuma liberação dupla." (3.4.8, p. 70)
 > "o texto de documentação fornecido ao modelo descreve apenas `by-side-effect: true`, e a gramática do formato `form` força essa opção na fonte e no desinfetante." (3.4.8, p. 71)
 
@@ -918,7 +919,7 @@ Estas entradas não são slides da apresentação principal: servem só como con
 - No git/git, a regra com `only` deu 266 alertas, 0,67/KLOC. Mas o ruído é da forma da regra: restrita a identificadores simples, 0,043/KLOC; tratando também reatribuições e passagem por endereço, 0,015/KLOC, sem mudar nada no Juliet. Essas duas versões foram escritas depois de ler os alertas do git, então estão ajustadas a ele.
 - Mesmo sem ruído, nenhuma das 25 dobras passa: as duas com recall ≥ 50% têm no treino o falso positivo da variante 17 (um laço que roda uma vez só), e as cinco sem falso positivo têm recall de 33% a 43%.
 - Dos 30 alertas sorteados, nenhum é liberação dupla: 12 liberam um campo e depois o objeto, 15 liberam um elemento por iteração de um laço, 3 reatribuem o ponteiro por parâmetro de saída.
-- Conclusão: o CWE-415 é limite do motor da edição Community (uma função só, o que segura o recall), não da linguagem; o ruído era da forma da regra. E o gerador não podia achar a opção: o texto de documentação e a gramática do formato `form` só conhecem `by-side-effect: true`.
+- Conclusão: no CWE-415, o limite é misto, e não da linguagem: o motor da edição Community (uma função só) segura o recall da regra precisa; o ruído era da forma da regra. E o gerador não podia achar a opção: o texto de documentação e a gramática do formato `form` só conhecem `by-side-effect: true`.
 - Ressalvas: as regras foram escritas depois de conhecidos os resultados, e as duas versões com pouco ruído foram ajustadas lendo os alertas do git/git. Não testei a edição Pro nem refiz a síntese do CWE-415 com a opção no contexto do gerador; ficam como trabalho futuro.
 
 ### O analisador de grafos de eventos
@@ -998,7 +999,7 @@ Estas entradas não são slides da apresentação principal: servem só como con
 - O **limite do motor** pergunta outra coisa: a regra *foi escrita*, mas o motor consegue *calcular* o que ela diz?
     - Os limites documentados do motor: a análise fica restrita a uma função, não tem sensibilidade a caminho e não tem análise de ponteiros.
     - E há comportamentos que a documentação não descreve, como o do CWE-457: a mesma declaração de variável que o modo de busca encontra não inicia o rastreamento em modo *taint*.
-    - O CWE-415 também cai aqui: a condição pode ser escrita, mas o motor não acompanha o fluxo entre funções, e isso segura o recall.
+    - O CWE-415 também cai aqui: a condição pode ser escrita, mas o motor não acompanha o fluxo entre funções, e isso segura o recall da regra precisa.
 - As saídas são diferentes. No limite do motor dá para trocar o modo (busca no lugar de *taint*) ou a edição do analisador. No limite da linguagem, só trocando de formalismo: CodeQL, Joern, ou as consultas do grafo de eventos.
 - A fronteira nem sempre é nítida: sem sensibilidade a caminho, uma condição sobre caminhos fica inexprimível na prática.
 
@@ -1018,7 +1019,7 @@ Estas entradas não são slides da apresentação principal: servem só como con
 - Nenhuma escapou. As três erram pela mesma causa, específica de cada CWE. 
 
 - A única coisa que elas têm em comum é que todas precisam terminar numa regra SemGrep, e é aí, na linguagem de padrões em si, que tudo indica que mora o limite, não na busca que leva até ela.
-    - É um argumento, não uma prova: o próprio CWE-415 eu tinha atribuído à linguagem, e depois achei uma opção do SemGrep que escrevia a condição.
+    - É um argumento, não uma prova: o próprio CWE-415 eu tinha atribuído à linguagem, e depois achei uma opção do SemGrep que escrevia a condição, e que o gerador não conhecia.
 
 ---
 
@@ -1026,7 +1027,7 @@ Estas entradas não são slides da apresentação principal: servem só como con
 **No TCC:** Seção 3.4.8 (p. 69-72).
 
 **Fala sugerida:**
-- No CWE-415, o limite é do motor, não da linguagem, e isso eu só confirmei depois, com uma medição adicional.
+- No CWE-415, o limite é misto, do motor e do que o gerador conhecia, e não da linguagem, e isso eu só confirmei depois, com uma medição adicional.
     - A liberação dupla *pode* ser escrita: o SemGrep tem a opção `by-side-effect: only`, que faz a fonte não contaminar a própria ocorrência. Com ela, uma regra de poucas linhas distingue a primeira liberação da segunda.
     - Medi essa regra: no Juliet, 95% de precisão, mas recall de 41,9%, porque ela só enxerga o que acontece dentro de uma função. No código real do git, essa versão deu 0,67 alerta por KLOC, mas restringindo a regra a identificadores simples e tratando reatribuições cai para 0,015, bem abaixo do limite. O ruído era da regra, não do motor.
     - O que sobra é o recall: a edição Community não vê além de uma função, e por isso a regra fica em 41,9%, abaixo do piso de 50%.
