@@ -308,20 +308,24 @@
 % ---------------------------------------------------------------
 \section{Objetivos}
 % ---------------------------------------------------------------
-\begin{frame}{Objetivos}
-  \footnotesize
-  \textbf{Objetivo geral:} demonstrar que um \textit{framework} de síntese automatizada de regras, baseado em LLMs e integrado ao SemGrep, apresenta precisão e \textit{recall} consistentemente superiores às abordagens estáticas tradicionais, em no mínimo cinco categorias de CWE.
-  \vspace{0.2cm}
+\begin{frame}{Objetivo geral}
+  \begin{quote}
+  Demonstrar que um \textit{framework} de síntese automatizada de regras, baseando-se em Modelos de Linguagem de Larga Escala e integrado à ferramenta SemGrep, apresenta precisão e \textit{recall} consistentemente superiores às abordagens estáticas tradicionais na detecção de vulnerabilidades críticas em linguagem C. Busca-se demonstrar que este modelo supera abordagens estáticas tradicionais na identificação precisa de, no mínimo, cinco categorias de vulnerabilidades de software da CWE.
+  \end{quote}
+  \vfill
+  \fonte{TCC, Seção 1.3.1 (texto literal).}
+\end{frame}
 
-  \textbf{Objetivos específicos:}
+\begin{frame}{Objetivos específicos}
+  \footnotesize
   \begin{enumerate}
     \item Determinar os limites de detecção semântica (\textit{corner-cases}: casos extremos que regras escritas à mão não preveem) que podem ser superados pela abordagem gerativa de LLMs em relação aos conjuntos de regras predefinidas (\textit{ruleset}) estáticos.
     \item Avaliar o ganho quantitativo de desempenho (\textit{recall}, precisão e F1-Score) de regras sintetizadas dinamicamente frente aos analisadores tradicionais do estado da arte.
-    \item Determinar a viabilidade técnica e a escalabilidade de inferência da arquitetura com modelos de linguagem de menor escala, em infraestrutura local.
+    \item Determinar a viabilidade técnica e a escalabilidade de inferência da arquitetura proposta utilizando modelos de linguagem de menor escala (com contagem reduzida de parâmetros), visando garantir a viabilidade técnica da execução do \textit{framework} em infraestruturas locais com restrições de custo e \textit{hardware}.
   \end{enumerate}
   \vfill
   {\scriptsize\textbf{F1-Score}: média harmônica entre precisão ($P$) e \textit{recall} ($R$), $F_1 = 2\cdot\frac{P \cdot R}{P + R}$. Mede o equilíbrio entre as duas: só é alto quando ambas são altas. Ex.: uma regra ampla com \textit{recall} de 100\% e precisão de 10\% tem F1 de apenas 0,18.\par}
-  \fonte{TCC, Seções 1.3.1 e 1.3.2 (texto literal, resumido só no objetivo geral).}
+  \fonte{TCC, Seção 1.3.2 (texto literal) e Seção 2.2.4.4.}
 \end{frame}
 
 \begin{frame}{Hipótese}

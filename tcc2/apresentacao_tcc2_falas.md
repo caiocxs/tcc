@@ -1,6 +1,6 @@
 # Roteiro de falas: defesa do TCC2 (limite de 30 minutos)
 
-Tempos entre parênteses são estimativas por slide. Lidas a 130 palavras por minuto, as falas somam cerca de 25 minutos; a 110 palavras por minuto, cerca de 29,5, sem contar as transições entre os 44 slides principais. A folga é pequena: cronometre um ensaio completo e, se passar de 28 minutos, reduza a uma frase as falas dos slides de figura que repetem a tabela anterior (KNighter: visão geral; CWE-416: falsos positivos por configuração; Regra tradicional e regras sintetizadas). Os seis slides depois do "Obrigado" são de reserva, só para a arguição.
+Tempos entre parênteses são estimativas por slide. Lidas a 130 palavras por minuto, as falas somam cerca de 25 minutos; a 110 palavras por minuto, cerca de 29,5, sem contar as transições entre os 45 slides principais. A folga é pequena: cronometre um ensaio completo e, se passar de 28 minutos, reduza a uma frase as falas dos slides de figura que repetem a tabela anterior (KNighter: visão geral; CWE-416: falsos positivos por configuração; Regra tradicional e regras sintetizadas). Os seis slides depois do "Obrigado" são de reserva, só para a arguição.
 
 Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no slide e na fala.
 
@@ -114,21 +114,25 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 
 ## 2. Objetivos
 
-### Slide: Objetivos (~50s)
-**No TCC:** Seções 1.3.1 e 1.3.2 (p. 16-17) e Seção 2.2.4.4 (p. 33).
+### Slide: Objetivo geral (~25s)
+**No TCC:** Seção 1.3.1 (p. 16-17).
 > "Como os critérios de sucesso de um objetivo de pesquisa devem ser definidos antes da execução, e não ajustados depois para se adequar ao resultado [...], o objetivo geral é mantido em sua forma original" (Seção 1.3.1, p. 16-17)
 > "O objetivo geral deste trabalho é demonstrar que um *framework* de síntese automatizada de regras [...] apresenta precisão e *recall* consistentemente superiores às abordagens estáticas tradicionais na detecção de vulnerabilidades críticas em linguagem C." (Seção 1.3.1, p. 16)
 > "Busca-se demonstrar que este modelo supera abordagens estáticas tradicionais na identificação precisa de, no mínimo, cinco categorias de vulnerabilidades de software [...]" (Seção 1.3.1, p. 16)
+
+**Fala sugerida:**
+- O objetivo geral sendo [ler slide].
+
+### Slide: Objetivos específicos (~30s)
+**No TCC:** Seção 1.3.2 (p. 17) e Seção 2.2.4.4 (p. 33).
 > "Determinar os limites de detecção semântica (*corner-cases*) que podem ser superados pela abordagem gerativa de LLMs em relação aos conjuntos de regras predefinidas (*ruleset*) estáticos." (Seção 1.3.2, p. 17)
 > "Avaliar o ganho quantitativo de desempenho (*Recall*, Precisão e F1-Score) de regras sintetizadas dinamicamente frente aos analisadores tradicionais do estado da arte." (Seção 1.3.2, p. 17)
 > "Determinar a viabilidade técnica e a escalabilidade de inferência da arquitetura proposta utilizando modelos de linguagem de menor escala [...]" (Seção 1.3.2, p. 17)
 > "A métrica **F1-Score** representa a média harmônica entre a Precisão e Revocação [...]" (Seção 2.2.4.4, p. 33)
 
 **Fala sugerida:**
-- Os objetivos estão como no texto: critérios não se ajustam depois do resultado.
-- O geral: superioridade consistente em recall e precisão em pelo menos cinco CWEs.
-- Os específicos: determinar os corner-cases, os casos extremos que mencionei, superados pela abordagem gerativa; avaliar o ganho quantitativo, em recall, precisão e F1; e determinar a viabilidade e a escalabilidade com modelos menores, em hardware local.
-- O F1 é a média harmônica entre precisão e recall: ele mede o equilíbrio entre as duas e só fica alto quando as duas são altas. Uma regra ampla, que marca tudo, pode ter recall de 100%, mas com precisão de 10% o F1 cai para 0,18.
+- Os específicos [ler slide].
+- O F1 é a média harmônica entre precisão e recall: ele mede o equilíbrio entre as duas e só fica alto quando as duas são altas.
 
 ### Slide: Hipótese (~30s)
 **No TCC:** Seção 1.3.3 (p. 17) e Seção 1.1 (p. 15).
@@ -137,6 +141,7 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "A hipótese é avaliada diante dos resultados nas Seções 3.4.6 e 4.1." (Seção 1.3.3, p. 17)
 
 **Fala sugerida:**
+- [Ler hipotese].
 - Os conjuntos de regras predefinidas da hipótese são os dos analisadores estáticos tradicionais, como o ruleset tradicional do SemGrep.
 - A hipótese tem duas partes, e vou avaliar cada uma no fim, junto com o objetivo geral de cinco CWEs: superioridade consistente nas taxas de detecção, e maior identificação de corner-cases.
 
