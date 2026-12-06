@@ -347,12 +347,26 @@
 % ---------------------------------------------------------------
 \begin{frame}{Trabalho 1: KNighter \cit{Yang et al., 2025}}
   \footnotesize
-  \begin{itemize}
+  \vfill
+  \begin{itemize}\setlength{\itemsep}{1pt}
     \item Primeiro sistema totalmente automático de geração de analisadores estáticos.
     \item Entrada: um \textit{commit} de correção. Saída: um verificador para o Clang Static Analyzer (CSA).
-    \item Duas fases com LLM: síntese (análise do padrão, plano, geração e reparo de erros de compilação) e refinamento (triagem dos relatórios).
-    \item Resultados: 92 \textit{bugs} novos no \textit{kernel} do Linux (77 confirmados, 30 com CVE); 32,2\% de falsos positivos na triagem; 36\% dos \textit{commits} sem \textit{checker} gerado; dificuldade com estouro de \textit{buffer} e uso após liberação.
-    \item Para este trabalho: a automação com agentes de correção. Diferenças: o SemGrep no lugar do CSA, e exemplos do Juliet além de \textit{commits}.
+    \item Duas fases com LLM: 
+    \begin{itemize}
+      \footnotesize\setlength{\itemsep}{0pt}
+      \item Síntese: análise de \textit{patch}, plano de detecção, geração do verificador.
+      \item Em reparo de erros de compilação, repara o \textit{checker}.
+      \item Em refinamento, um agente de triagem dos relatórios analisa falsos positivos.
+    \end{itemize}
+    \item Resultados: 92 \textit{bugs} novos no \textit{kernel} do Linux (77 confirmados, 30 com CVE); 
+    \begin{itemize}
+      \footnotesize\setlength{\itemsep}{0pt}
+      \item 32,2\% de falsos positivos na triagem; 
+      \item 36\% dos \textit{commits} sem \textit{checker} gerado; 
+      \item Dificuldade com estouro de \textit{buffer} e uso após liberação.
+    \end{itemize}
+    \item Para este trabalho: a automação com agentes de correção. 
+    \item Diferenças: o SemGrep no lugar do CSA, e exemplos do Juliet além de \textit{commits}.
   \end{itemize}
   \vfill
   \fonte{Yang et al. (2025). TCC, Seção 2.3.1.}
