@@ -208,7 +208,7 @@
     \begin{itemize}
       \item Entre elas: Yahoo \cit{Wilhelm, 2014} e a agência de receita do Canadá (CRA) \cit{Williams, 2014}.
     \end{itemize}
-    \item Cerca de 70\% das vulnerabilidades com CVE da Microsoft e das falhas graves do Chromium são erros de segurança de memória. \cit{Thomas, 2019; Chromium, 2020}
+    \item Cerca de 70\% das vulnerabilidades com CVE (Vulnerabilidades e Exposições Comuns, o catálogo público de vulnerabilidades) da Microsoft e das falhas graves do Chromium são erros de segurança de memória. \cit{Thomas, 2019; Chromium, 2020}
   \end{itemize}
   \vfill
   \fonte{Durumeric et al. (2014); Wilhelm (2014); Williams (2014); Thomas (2019); Chromium Projects (2020). TCC, Capítulo 1.}
@@ -286,7 +286,7 @@
   \end{center}
   \vspace{0.1cm}
   {\scriptsize
-  \textbf{CWE}: catálogo público que classifica tipos de fraqueza de \textit{software}.
+  \textbf{CWE} (Enumeração de Fraquezas Comuns): catálogo público que classifica tipos de fraqueza de \textit{software}.
   \textbf{\textit{Ruleset}}: conjunto de regras distribuído com a ferramenta.
   \textbf{\textit{Recall}}: fração dos casos vulneráveis que a regra detecta.
   \textbf{Precisão}: fração dos alertas que são corretos.
@@ -373,7 +373,7 @@
   \begin{itemize}
     \item Agente LLM autônomo que audita um repositório inteiro (Claude 3.5 Sonnet).
     \item Problemas: janela de contexto, alucinação e custo; 19 das 25 categorias do CWE Top 25 exigem raciocínio global e sensível ao caminho.
-    \item Três componentes: \textbf{iniciador}, que acha as fontes com casadores escritos à mão sobre o \textit{tree-sitter} (biblioteca que constrói a árvore sintática); \textbf{explorador}, que segue o dado uma função por vez, com memória; \textbf{validador}, que confere a ordem do fluxo e as condições de caminho.
+    \item Três componentes: \textbf{iniciador}, que acha as fontes com casadores escritos à mão sobre o \textit{tree-sitter} (biblioteca que constrói a árvore de sintaxe); \textbf{explorador}, que segue o dado uma função por vez, com memória; \textbf{validador}, que confere a ordem do fluxo e as condições de caminho.
     \item Resultados: em 15 projetos, 40 verdadeiros e 11 falsos positivos (precisão de 78\%), a 0,44 h e US\$ 2,54 por projeto; sem os validadores, 245\% mais falsos positivos.
     \item Cobre três das cinco CWEs deste trabalho (476, 401 e 416) e mostra que validar reduz falsos positivos, ideia por trás do \textit{gate}.
     \item Contraste: consulta o LLM a cada auditoria; aqui o LLM só gera a regra.
@@ -398,7 +398,7 @@
   \bottomrule
   \end{tabular}
   \end{table}
-  {\tiny Clang Static Analyzer: analisador estático do compilador Clang. \textit{tree-sitter}: biblioteca que constrói a árvore sintática do código. \textit{Commit}: uma alteração registrada no histórico de um repositório.\par}
+  {\tiny Clang Static Analyzer: analisador estático do compilador Clang. \textit{tree-sitter}: biblioteca que constrói a árvore de sintaxe do código. \textit{Commit}: uma alteração registrada no histórico de um repositório.\par}
   \vfill
   \fonte{Yang et al. (2025); Hou et al. (2025); Guo et al. (2025). TCC, Seção 2.3.4 (Tabela 2).}
 \end{frame}

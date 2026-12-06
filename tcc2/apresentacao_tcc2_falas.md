@@ -38,7 +38,7 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - Entre 24% e 55% dos servidores HTTPS mais acessados ficaram vulneráveis;
   - Entre eles o Yahoo e a agência de receita do Canadá.
 - A agência confirmou publicamente o roubo dos números de seguro social de cerca de 900 contribuintes através dessa falha.
-- Cerca de 70% das vulnerabilidades com CVE, o **identificador público de vulnerabilidades**, da Microsoft e das falhas graves do Chromium são erros de segurança de memória.
+- Cerca de 70% das vulnerabilidades com CVE, o **identificador do catálogo de Vulnerabilidades e Exposições Comuns**, da Microsoft e das falhas graves do Chromium são erros de segurança de memória.
 
 ### Slide: Limitações da análise estática tradicional (~40s)
 **No TCC:** Capítulo 1, Tabela 1 (p. 12).
@@ -88,14 +88,14 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 ### Slide: Pergunta de pesquisa (~45s)
 **No TCC:** Seção 1.2 "Formulação do problema" (p. 16); termos no Capítulo 1 (p. 11) e na Seção 2.2.4.4 (p. 32).
 > "Um *framework* multi-agente baseado em LLMs é capaz de sintetizar regras para o SemGrep que detectem vulnerabilidades em código C com *recall* e precisão consistentemente superiores aos do *ruleset* tradicional da ferramenta?" (Seção 1.2, p. 16)
-> "Esses tipos de erro são catalogados pela CWE (*Common Weakness Enumeration*), uma lista mantida pela comunidade que descreve fraquezas comuns de *software* [...]" (Cap. 1, p. 11)
+> "Esses tipos de erro são catalogados pela Enumeração de Fraquezas Comuns, do inglês *Common Weakness Enumeration* (CWE), uma lista mantida pela comunidade que descreve fraquezas comuns de *software* [...]" (Cap. 1, p. 11)
 > "No contexto desse trabalho, representa a proporção de trechos de códigos classificados que realmente eram *bugs*." (Seção 2.2.4.4, p. 32)
 > "Neste caso, indica quantas das vulnerabilidades foram realmente identificadas pelo modelo." (Seção 2.2.4.4, p. 32)
 > "O escopo restringe-se à linguagem C, a cinco categorias de CWE (Seção 2.2.2.2) e ao SemGrep como motor de execução das regras." (Seção 1.2, p. 16)
 
 **Fala sugerida:**
 - A pergunta central é esta [ler o slide].
-- Os termos: CWE é um catálogo público de tipos de fraqueza; ruleset, o conjunto de regras da ferramenta; recall, a fração dos casos vulneráveis detectados; precisão, a fração dos alertas corretos. Multi-agente eu defino no método.
+- Os termos: CWE, a Enumeração de Fraquezas Comuns, é um catálogo público de tipos de fraqueza; ruleset, o conjunto de regras da ferramenta; recall, a fração dos casos vulneráveis detectados; precisão, a fração dos alertas corretos. Multi-agente eu defino no método.
 - O escopo é a linguagem C, o SemGrep como motor, e cinco CWEs de memória: vazamento de memória, liberação dupla, uso após liberação, uso de variável não inicializada e desreferenciamento de ponteiro nulo.
 
 ---
@@ -203,7 +203,7 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 ### Slide: Ferramenta: SemGrep (~1 min)
 **No TCC:** Seções 2.2.1.6 e 2.2.1.7 (p. 21-23), Seção 1.1 (p. 15) e Seção 3.4.6 (p. 64).
 > "Sua gramática baseada em YAML mimetiza a sintaxe da linguagem alvo [...]" (Seção 2.2.1.6, p. 21)
-> "SemGrep converte código em uma árvore de sintaxe abstrata universal (UAST), aplicando um *pattern-matching* uniforme em mais de 30 linguagens" (Seção 2.2.1.6, p. 21)
+> "SemGrep converte código em uma árvore de sintaxe abstrata universal, do inglês *Universal Abstract Syntax Tree* (UAST), aplicando um *pattern-matching* uniforme em mais de 30 linguagens" (Seção 2.2.1.6, p. 21)
 > "se a metavariável é reutilizada na mesma regra, o SemGrep exigirá que o valor capturado seja exatamente o mesmo" (Seção 2.2.1.6, p. 21)
 > "é possível omitir detalhes não importantes com (...)" (Seção 2.2.1.6, p. 22)
 > "Além do modo de busca (*search*), que casa formas sintáticas de código, o SemGrep possui um modo de rastreamento de contaminação (*taint*), habilitado por `mode: taint`, que pergunta se um dado que nasce em um ponto do código alcança outro" (Seção 2.2.1.7, p. 23)
