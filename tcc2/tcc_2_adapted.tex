@@ -211,7 +211,8 @@
 API  & \textit{Application Programming Interface} (Interface de Programação de Aplicações) \\
 AST  & \textit{Abstract Syntax Tree} (Árvore de Sintaxe Abstrata) \\
 BNF  & \textit{Backus-Naur Form} (Forma de Backus-Naur) \\
-CFG  & \textit{Control Flow Graphs} (Grafos de Fluxo de Controle) \\
+CFG  & \textit{Control Flow Graph} (Grafo de Fluxo de Controle) \\
+CRA  & \textit{Canada Revenue Agency} (Agência de Receita do Canadá) \\
 CSA  & \textit{Clang Static Analyzer} \\
 CVE  & \textit{Common Vulnerabilities and Exposures} (Vulnerabilidades e Exposições Comuns)  \\
 CWE  & \textit{Common Weakness Enumeration} (Enumeração de Fraquezas Comuns) \\
@@ -220,7 +221,10 @@ DoS  & \textit{Denial of Service} (Negação de Serviço) \\
 DSR  & \textit{Design Science Research} \\
 FN   & \textit{False Negative} (Falsos Negativos) \\
 FP   & \textit{False Positive} (Falsos Positivos) \\
+GGUF & \textit{GPT-Generated Unified Format} \\
+GPT  & \textit{Generative Pre-trained Transformer} \\
 GPU  & \textit{Graphics Processing Unit} (Unidade de Processamento Gráfico) \\
+HTTPS & \textit{Hypertext Transfer Protocol Secure} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -230,17 +234,20 @@ GPU  & \textit{Graphics Processing Unit} (Unidade de Processamento Gráfico) \\
 \toprule
 \textbf{Abreviatura} & \textbf{Significado} \\
 \midrule
-IA   & Inteligência Artificial \\
 JSON & \textit{JavaScript Object Notation} \\
 KLOC & \textit{Thousand Lines of Code} (Mil Linhas de Código) \\
 LLM  & \textit{Large Language Models} (Modelos de Linguagem de Larga Escala) \\
 NLP  & \textit{Natural Language Processing} (Processamento de Linguagem Natural) \\
 OSCI & \textit{Operating System Command Injection} (Injeção de Comandos no Sistema Operacional) \\
-SAST & \textit{Static Application Security Testing} \\
+RAM  & \textit{Random Access Memory} (Memória de Acesso Aleatório) \\
+SAST & \textit{Static Application Security Testing} (Teste Estático de Segurança de Aplicações) \\
+SQL  & \textit{Structured Query Language} \\
 % SFDR & \textit{Sampled False Discovery Rate} (Taxa de Falsas Descobertas Amostradas) \\ % REMOVIDO 2026-11-27
-TN  & \textit{True Negative} (Verdadeiros Negativos) \\
+TCC  & Trabalho de Conclusão de Curso \\
+TN   & \textit{True Negative} (Verdadeiros Negativos) \\
 TP   & \textit{True Positive} (Verdadeiros Positivos) \\
 UAF  & \textit{Use After Free} (Uso Após Liberação) \\
+UAST & \textit{Universal Abstract Syntax Tree} (Árvore de Sintaxe Abstrata Universal) \\
 YAML & \textit{YAML Ain't Markup Language} \\
 \bottomrule
 \end{tabular}
@@ -285,7 +292,7 @@ A equipe do navegador Chromium, do Google, chegou a uma proporção semelhante a
 Em linguagens como C, o programador é responsável por reservar e devolver manualmente a memória utilizada.
 Esquecer de liberá-la (vazamento de memória), liberá-la duas vezes ou continuar usando um endereço já liberado são erros simples de cometer e difíceis de perceber, mas que podem travar sistemas inteiros ou permitir que um invasor execute código malicioso.
 \par
-Esses tipos de erro são catalogados pela CWE (\textit{Common Weakness Enumeration}), uma lista mantida pela comunidade que descreve fraquezas comuns de \textit{software}, isto é, condições no código que, sob determinadas circunstâncias, podem dar origem a vulnerabilidades \cite{mitrecwe}.
+Esses tipos de erro são catalogados pela Enumeração de Fraquezas Comuns, do inglês \textit{Common Weakness Enumeration} (CWE), uma lista mantida pela comunidade que descreve fraquezas comuns de \textit{software}, isto é, condições no código que, sob determinadas circunstâncias, podem dar origem a vulnerabilidades \cite{mitrecwe}.
 \par
 Enquanto um CVE identifica uma vulnerabilidade concreta em um produto, uma CWE descreve o tipo de erro que a causou: o uso de memória já liberada, por exemplo, corresponde à CWE-416.
 Este trabalho se concentra em cinco dessas categorias, todas relacionadas a erros de memória em C, apresentadas na Seção~\ref{sec:cwes}.
@@ -348,7 +355,7 @@ Um alarme falso, ou falso positivo, ocorre quando a ferramenta aponta como defei
 Ambos são prejudiciais: se a maior parte dos avisos for falsa, os desenvolvedores deixam de confiar na ferramenta e passam a ignorá-la \cite{aho2007compilers}, enquanto os falsos negativos permitem que vulnerabilidades cheguem ao usuário final.
 \par
 Nos últimos anos, muitas técnicas foram desenvolvidas para minimizar alarmes falsos em analisadores estáticos \cite{jiang2025factaligned}.
-Recentemente, Modelos de Linguagem de Grande Porte (LLMs) passaram a ser incorporados ao domínio da análise estática.
+Recentemente, Modelos de Linguagem de Larga Escala (LLMs) passaram a ser incorporados ao domínio da análise estática.
 \par
 Eles não substituem as ferramentas tradicionais, que continuam em uso por serem determinísticas e capazes de percorrer bases de código com milhões de linhas \cite{yang2025knighter}; em vez disso, atuam em conjunto com elas, de duas formas.
 \par
@@ -419,7 +426,7 @@ Os objetivos desta pesquisa estruturam-se em duas frentes: o objetivo geral, foc
 \par
 O objetivo geral deste trabalho é demonstrar que um \textit{framework} de síntese automatizada de regras, baseando-se em Modelos de Linguagem de Larga Escala e integrado à ferramenta SemGrep, apresenta precisão e \textit{recall} consistentemente superiores às abordagens estáticas tradicionais na detecção de vulnerabilidades críticas em linguagem C.
 \par
-Busca-se demonstrar que este modelo supera abordagens estáticas tradicionais na identificação precisa de, no mínimo, cinco categorias de vulnerabilidades de software, em inglês \textit{Common Weakness Enumeration} (CWE).
+Busca-se demonstrar que este modelo supera abordagens estáticas tradicionais na identificação precisa de, no mínimo, cinco categorias de vulnerabilidades de software da CWE.
 \par
 Como os critérios de sucesso de um objetivo de pesquisa devem ser definidos antes da execução, e não ajustados depois para se adequar ao resultado \cite{Wazlawick2020}, o objetivo geral é mantido em sua forma original; o quanto dele foi alcançado é discutido na Seção \ref{sec:retomada}.
 
@@ -511,10 +518,10 @@ Adicionalmente, foram incorporados 5 trabalhos seminais anteriores a 2021, essen
 \par
 Verificações estáticas são checagens de consistência feitas sem executar o programa, o que permite capturar erros cedo \cite{aho2007compilers}. As mesmas técnicas usadas na otimização de compiladores servem para procurar padrões comuns de erro em \textit{software} existente, por exemplo rastreando entradas do usuário ao longo de vários procedimentos para prevenir \textit{SQL Injection} e \textit{buffer overflows} \cite{aho2007compilers}.
 
-\subsubsection{Árvore Sintática Abstrata}
+\subsubsection{Árvore de Sintaxe Abstrata}
 \label{sec:ast}
 \par
-A Árvore Sintática Abstrata, do inglês \textit{Abstract Syntax Tree} (AST), é uma representação intermediária em que cada nó interno é um operador ou construção do programa e os filhos são seus operandos; os nós exigidos apenas pela gramática, como parênteses, são descartados \cite{aho2007compilers}.
+A Árvore de Sintaxe Abstrata, do inglês \textit{Abstract Syntax Tree} (AST), é uma representação intermediária em que cada nó interno é um operador ou construção do programa e os filhos são seus operandos; os nós exigidos apenas pela gramática, como parênteses, são descartados \cite{aho2007compilers}.
 Operar sobre a AST permite procurar composições perigosas de nós, em vez de fazer buscas textuais, e é sobre uma árvore desse tipo que o SemGrep casa seus padrões (Seção \ref{sec:analiseestaticaregras}).
 
 \subsubsection{Grafos de Fluxo de Controle}
@@ -553,7 +560,7 @@ Formalmente, SemGrep é uma ferramenta de análise estática que suporta estrutu
 \par
 Sua gramática baseada em YAML mimetiza a sintaxe da linguagem alvo, reduzindo sua curva de aprendizado ao contrário de seu concorrente CodeQL \cite{hou2025generation}, que possui sua própria gramática lógica, tratando o código como um banco de dados relacional, sendo possível realizar análises profundas porém custosa em tempo de aprendizado.
 \par
-SemGrep converte código em uma árvore de sintaxe abstrata universal (UAST), aplicando um \textit{pattern-matching} uniforme em mais de 30 linguagens \cite{hou2025generation}.
+SemGrep converte código em uma árvore de sintaxe abstrata universal, do inglês \textit{Universal Abstract Syntax Tree} (UAST), aplicando um \textit{pattern-matching} uniforme em mais de 30 linguagens \cite{hou2025generation}.
 Por ser um projeto mantido ativamente e contar com uma plataforma pública na qual a comunidade compartilha regras prontas, o SemGrep facilita a adaptação de regras existentes e o desenvolvimento colaborativo.
 
 \begin{figure}[h]
@@ -762,10 +769,10 @@ Além do tempo, a matriz $n \times n$ precisa ser mantida em memória, o que tor
 \par
 No final da pilha, o vetor de representação contínua é passado por uma transformação linear (\textit{unembedding matrix}) e, em seguida, por uma função \textit{softmax} para converter as pontuações (\textit{logits}) em probabilidades normalizadas sobre o vocabulário, gerando a previsão do próximo \textit{token} \cite{vaswani2017attention}.
 
-\subsubsection{Modelos de Linguagens de Grande Escala}
+\subsubsection{Modelos de Linguagem de Larga Escala}
 \label{subsec:llm}
 \par
-Os Modelos de Linguagem de Grande Escala, do inglês \textit{Large Language Models} (LLMs), são sistemas computacionais baseados em redes neurais profundas, quase exclusivamente utilizando a arquitetura \textit{Transformer}, projetados para prever, gerar e interagir utilizando linguagem natural \cite{jurafsky2026speech}. O Processamento de Linguagem Natural reúne tarefas de compreensão e de geração de texto \cite{tunstall2022natural}; os LLMs generativos resolvem tarefas de compreensão de forma indireta, gerando texto a partir de instruções e exemplos no \textit{prompt} \cite{jurafsky2026speech}.
+Os Modelos de Linguagem de Larga Escala, do inglês \textit{Large Language Models} (LLMs), são sistemas computacionais baseados em redes neurais profundas, quase exclusivamente utilizando a arquitetura \textit{Transformer}, projetados para prever, gerar e interagir utilizando linguagem natural \cite{jurafsky2026speech}. O Processamento de Linguagem Natural, do inglês \textit{Natural Language Processing} (NLP), reúne tarefas de compreensão e de geração de texto \cite{tunstall2022natural}; os LLMs generativos resolvem tarefas de compreensão de forma indireta, gerando texto a partir de instruções e exemplos no \textit{prompt} \cite{jurafsky2026speech}.
 \par
 Segundo \citeonline{jurafsky2026speech}, uma LLM é um sistema probabilístico que, dado um contexto ou prefixo de palavras, atribui uma distribuição de probabilidade aos possíveis próximos símbolos (\textit{tokens}) do vocabulário.
 \par
@@ -979,11 +986,11 @@ Para validar seu experimento, \citeonline{hou2025generation} utilizam três vali
 \textbf{Validação Gramática}, regras com a gramática válida são aquelas que a regra gerada é reconhecida pela ferramenta de análise estática, para essa avaliação, foi aplicado cada regra com uma amostra de código aplicado na ferramenta, e examinado se SemGrep relata algum erro de gramática para a regra \cite{hou2025generation};
 \par 
 \textbf{Validação Funcional}, uma regra é funcionalmente válida a partir que as regras geradas conseguem reportar \textit{bugs} em uma amostra de teste.
-Para cada amostra de teste, contendo N \textit{bugs} que se encaixam na respectiva regra, se a regra produzida retorna $B_{\text{VP}}$ verdadeiros positivos e $B_{\text{FP}}$ falsos positivos, é definido dois indicativos para avaliar a validade da regra: \cite{hou2025generation}
+Para cada amostra de teste, contendo N \textit{bugs} que se encaixam na respectiva regra, se a regra produzida retorna $B_{\text{TP}}$ verdadeiros positivos e $B_{\text{FP}}$ falsos positivos, é definido dois indicativos para avaliar a validade da regra: \cite{hou2025generation}
 
 \begin{align}
-    Taxa\ de\ Falsos\ Positivos : FP &= \frac{B_{FP}}{N} \\
-    Taxa\ de\ Verdadeiros\ Positivos : TP &= \frac{B_{VP}}{N}
+    Taxa\ de\ Falsos\ Positivos : T_{FP} &= \frac{B_{FP}}{N} \\
+    Taxa\ de\ Verdadeiros\ Positivos : T_{TP} &= \frac{B_{TP}}{N}
 \end{align}
 
 \par
