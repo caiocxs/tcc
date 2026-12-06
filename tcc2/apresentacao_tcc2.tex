@@ -84,7 +84,6 @@
 \setbeamercolor{itemize item}{fg=senacorange}
 \setbeamercolor{itemize subitem}{fg=senacorange}
 \setbeamerfont{frametitle}{series=\bfseries}
-\setbeamertemplate{frametitle}[default][left]
 
 \setbeamertemplate{footline}{%
   \leavevmode%
@@ -129,15 +128,63 @@
   }%
 }
 
-% Logo pequena no canto superior direito dos slides com título (chip
-% branco para a logo preta ficar visível sobre a barra azul). Frames
-% "plain" (capa/encerramento) não têm frametitle e ficam sem a logo.
+% Barra de título: cópia do modelo "default" do Beamer, com duas
+% diferenças. (1) O texto do título é composto numa largura reduzida,
+% que reserva à direita o espaço da logo (chip + afastamento da borda +
+% folga), de modo que o título quebra antes de alcançar a logo.
+% (2) A altura extra do título em relação a uma linha (0pt para títulos
+% de uma linha) fica em \senac@ftextra, usada para descer a logo.
+\makeatletter
+\newdimen\senac@logoreserve
+\newdimen\senac@ftextra
+\newbox\senac@ftbox
+\defbeamertemplate{frametitle}{senac}[1][left]
+{%
+  \ifbeamercolorempty[bg]{frametitle}{}{\nointerlineskip}%
+  \@tempdima=\textwidth%
+  \advance\@tempdima by\beamer@leftmargin%
+  \advance\@tempdima by\beamer@rightmargin%
+  % reserva = largura da logo + 2x3pt (inner sep do chip) + 6pt (afastamento
+  % da borda) + 8pt (folga) - 0.3cm (sep da barra, já descontado da largura)
+  \settowidth{\senac@logoreserve}{\logosenacpequena}%
+  \advance\senac@logoreserve by 20pt%
+  \advance\senac@logoreserve by -0.3cm%
+  \begin{beamercolorbox}[sep=0.3cm,#1,wd=\the\@tempdima]{frametitle}
+    \usebeamerfont{frametitle}%
+    \vbox{}\vskip-1ex%
+    \if@tempswa\else\csname beamer@fte#1\endcsname\fi%
+    \setbox\senac@ftbox=\vbox{\advance\hsize by -\senac@logoreserve
+      \strut\insertframetitle\strut\par}%
+    \global\senac@ftextra=\ht\senac@ftbox
+    \global\advance\senac@ftextra by \dp\senac@ftbox
+    \global\advance\senac@ftextra by -\ht\strutbox
+    \global\advance\senac@ftextra by -\dp\strutbox
+    \box\senac@ftbox
+    {%
+      \ifx\insertframesubtitle\@empty%
+      \else%
+      {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\strut\insertframesubtitle\strut\par}%
+      \fi
+    }%
+    \vskip-1ex%
+    \if@tempswa\else\vskip-.3cm\fi%
+  \end{beamercolorbox}%
+}
+\setbeamertemplate{frametitle}[senac][left]
+
+% Logo pequena no canto direito da barra de título (chip branco para a
+% logo preta ficar visível sobre a barra azul). Em títulos de uma linha
+% fica no canto superior direito; em títulos de várias linhas desce junto
+% com a barra (\senac@ftextra), mantendo a mesma distância da base da
+% barra. Frames "plain" (capa/encerramento) não têm frametitle e ficam
+% sem a logo.
 \addtobeamertemplate{frametitle}{}{%
   \begin{tikzpicture}[remember picture,overlay]
     \node[anchor=north east,fill=white,rounded corners=2pt,inner sep=3pt]
-      at ([xshift=-6pt,yshift=-5pt]current page.north east) {\logosenacpequena};
+      at ([xshift=-6pt,yshift={-5pt-\senac@ftextra}]current page.north east) {\logosenacpequena};
   \end{tikzpicture}%
 }
+\makeatother
 
 % ---------------------------------------------------------------
 % DADOS DA APRESENTAÇÃO (preencha)

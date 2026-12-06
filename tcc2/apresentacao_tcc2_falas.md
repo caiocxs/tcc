@@ -227,7 +227,7 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "apesar de exigir intervenção humana a cada iteração de otimização das regras." (Seção 2.3.2, p. 38)
 
 **Fala sugerida:**
-- Hou e colegas geram regras para o próprio SemGrep, escolhido pela extensibilidade e pelas mais de 30 linguagens.
+- Hou gera regras para o próprio SemGrep, escolhido pela extensibilidade e pelas mais de 30 linguagens.
 - O modelo recebe exemplos e a documentação do SemGrep, e trabalha em três estágios: gera a regra a partir do patch, migra para outra linguagem e otimiza com testes de corner-cases.
 - A regra passa por duas validações: a gramatical, o SemGrep aceita a regra, e a funcional, ela reporta bugs numa amostra de teste.
 - Superaram o KNighter em regras válidas, 41 contra 37, e acharam bugs que ferramentas comuns e o próprio ruleset do SemGrep não acharam. A comparação foi nos 61 commits do Linux.
