@@ -349,7 +349,7 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 
 **Fala sugerida:**
 - O Juliet é uma coleção de domínio público desenvolvida pelo NSA Center for Assured Software, com milhares de casos sintéticos, rotulados por CWE, cada um em duas versões: a vulnerável e a corrigida.
-- O mesmo defeito aparece em várias variantes de fluxo: dentro de uma função, atravessando funções ou arquivos, em laços, com ponteiros intermediários. E em variantes funcionais, que mudam o tipo de dado envolvido.
+- O mesmo defeito aparece em várias variantes de fluxo: dentro de uma função, atravessando funções ou arquivos, em laços, com ponteiros para ponteiros. E em variantes funcionais, que mudam o tipo de dado envolvido.
 - Aqui ele fornece treino e teste, as versões corrigidas medem os falsos positivos, e o par pode servir de exemplo ao modelo.
 
 ---
@@ -370,7 +370,7 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 
 **Fala sugerida:**
 - O método é o Design Science Research: construir um artefato e avaliá-lo, com quatro tipos de artefato: constructo, modelo, método e instanciação.
-- O ciclo tem quatro fases: dataset, pipeline de geração, avaliação de resultados no Juliet e aplicação no mundo real, no git/git, o código-fonte do próprio Git, em C.
+- O ciclo tem quatro fases: dataset, pipeline de geração, avaliação de resultados no Juliet e aplicação no mundo real, no repositório open-source git/git, em C.
 - A implementação tem dois papéis de LLM, o gerador e o corretor, e um gate determinístico: um filtro, sem LLM, que mede a regra e decide se ela é aprovada.
 - Por isso "multi-agente" vale aqui num sentido restrito: são papéis distintos, com instruções próprias, que trocam artefatos num ciclo com retorno. O detector é uma etapa prévia; crítico e fusor são opcionais. Não há negociação, e a ordem é fixa.
 
@@ -866,7 +866,7 @@ Estas entradas não são slides da apresentação principal: servem só como con
 **No TCC:** Seção 2.3 "Trabalhos correlatos" (p. 33-42): 2.3.1 KNighter (p. 34-36), 2.3.2 Hou et al. (p. 36-38), 2.3.3 RepoAudit (p. 38-40), 2.3.4 "Síntese comparativa" + Tabela 2 (p. 41).
 > "Dos 37 *checkers* plausíveis, o agente de triagem classificou 90 relatórios como *bug*; após verificação manual, 61 eram verdadeiros positivos, o que corresponde a uma taxa de falsos positivos de 32,2%." (2.3.1, p. 35)
 > "[...] criaram 41 regras válidas comparadas com as 37 geradas por [...]" (2.3.2, p. 38)
-> "O agente [RepoAudit] [...] totalizando 40 verdadeiros positivos e 11 falsos positivos, uma precisão de 78,43%." (2.3.3, p. 39)
+> "O agente reproduziu todos os 21 *bugs* relatados em trabalhos anteriores e encontrou 19 novos, totalizando 40 verdadeiros positivos e 11 falsos positivos, uma precisão de 78,43%" (2.3.3, p. 39)
 
 **Fala sugerida:**
 "Se a banca perguntar como isso se compara com a literatura: o KNighter foi pioneiro, gerando checkers para o Clang Static Analyzer a partir de commits, mas 32% dos relatórios de bug dos checkers plausíveis eram falsos positivos. O Hou et al. também sintetiza regras SemGrep e superou o KNighter em número de regras válidas. O RepoAudit é o mais sofisticado, um agente com memória, mas ele reconsulta o LLM a cada auditoria, o que tem custo recorrente. A diferença central do meu trabalho é que o LLM só atua na geração da regra; a execução final no SemGrep não tem custo de inferência nenhum."
@@ -917,8 +917,11 @@ Estas entradas não são slides da apresentação principal: servem só como con
 "Testei cinco formatos de saída, do mais livre (YAML puro) ao mais restrito (formsearch, com gramática formal). E testei seis combinações locais de modelo, de 3 a 30 bilhões de parâmetros, além de três sondagens remotas. O ponto principal: um modelo de 4 bilhões roda localmente, e o ganho do field_correct apareceu no de 30 bilhões, num único caso e com muito ruído."
 
 ### Contribuições (Design Science Research)
-**No TCC:** Seção 4.2 "Contribuições para a Computação" (p. 74-76), itens (1)-(4).
-> "(1) **Constructo**: a caracterização, em formatos de saída de regra progressivamente mais restritos [...]. (2) **Método**: o mecanismo de correção por campo [...]. (3) **Modelo**: a demonstração empírica [...] de que a variação entre repetições da mesma configuração pode ser comparável, em casos específicos, ao efeito de mecanismos experimentais isolados, e de que essa variação vem das dobras [...] e do caminho da geração, não da semente em si [...]. (4) **Instanciação**: o *pipeline* completo e executável." (4.2, p. 75)
+**No TCC:** Seção 4.2 "Contribuições para a Computação" (p. 74-76), itens 1 a 4.
+> "**Constructo**: a caracterização, em formatos de saída de regra progressivamente mais restritos [...]" (4.2, p. 74)
+> "**Método**: o mecanismo de correção por campo [...]" (4.2, p. 75)
+> "**Modelo**: a demonstração empírica [...] de que a variação entre repetições da mesma configuração pode ser comparável, em casos específicos, ao efeito de mecanismos experimentais isolados, e de que essa variação vem das dobras [...] e do caminho da geração, não da semente em si [...]" (4.2, p. 75)
+> "**Instanciação**: o *pipeline* completo e executável [...]" (4.2, p. 75)
 
 **Fala sugerida:**
 "Organizei as contribuições nos quatro tipos de artefato do DSR: um constructo (a caracterização dos cinco formatos de regra), um método (a caracterização do field_correct como ganho condicional), um modelo (a evidência de que a variação entre repetições pode ser comparável, em casos específicos, ao efeito de um mecanismo, e de que ela vem das dobras e do caminho da geração, não da semente em si) e uma instanciação (o pipeline completo, que roda em hardware de consumo)."
