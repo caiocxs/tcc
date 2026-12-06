@@ -469,8 +469,21 @@
   \footnotesize
   \begin{itemize}
     \item Agente LLM autônomo que audita um repositório inteiro (Claude 3.5 Sonnet).
-    \item Problemas: janela de contexto, alucinação e custo; 19 das 25 categorias do CWE Top 25 exigem raciocínio global e sensível ao caminho.
-    \item Três componentes: \textbf{iniciador}, que acha as fontes com casadores escritos uma única vez para cada tipo de falha sobre o \textit{tree-sitter} (biblioteca que constrói a árvore de sintaxe); \textbf{explorador}, que segue o dado uma função por vez, com memória; \textbf{validador}, que confere a ordem do fluxo e as condições de caminho.
+    \item Problemas:
+    \begin{itemize}
+      \footnotesize
+      \item Janela de contexto;
+      \item Alucinação;
+      \item Custo.
+    \end{itemize}
+    \item 19 das 25 categorias do CWE Top 25 exigem raciocínio global e sensível ao caminho.
+    \item Três componentes:
+    \begin{itemize}
+      \footnotesize
+      \item \textbf{Iniciador}, que acha as fontes com possíveis casos perigosos para cada tipo de CWE pela árvore de sintaxe abstrata; 
+      \item \textbf{Explorador}, que segue o dado uma função por vez, com memória; 
+      \item \textbf{Validador}, que confere a ordem do fluxo e as condições de caminho.
+    \end{itemize}
   \end{itemize}
   \fonte{Guo et al. (2025). TCC, Seção 2.3.3.}
 \end{frame}
@@ -624,12 +637,12 @@
     \node[desc, text width=2.6cm] (in) at (0,0) {\textbf{Entrada}\\Juliet: treino e teste por variante de fluxo (5 dobras)\\\textit{git/git}: treino 70\%, teste 30\%\\Exemplos ao gerador};
     \node[llm] (ger) at (3.0,0) {Gerador\\(LLM)};
     \node[decisao] (gate) at (5.9,0) {\textit{Gate}\\determinístico};
-    \node[desc, text width=1.9cm] (teste) at (9.5,0) {\textbf{Avaliação no teste}\\variantes e arquivos retidos};
-    \node[fim] (final) at (12.0,0) {Conjunto final de regras};
+    \node[desc, text width=1.9cm] (teste) at (10.2,0) {\textbf{Avaliação no teste}\\variantes e arquivos retidos};
+    \node[fim] (final) at (12.7,0) {Conjunto final de regras};
     \node[desc, text width=2.6cm, below=0.25cm of ger] {Regra no formato configurado (\texttt{yaml}, \texttt{spec}, \texttt{template}, \texttt{form}, \texttt{formsearch})};
     \node[desc, text width=3.4cm, above=0.25cm of gate] {\textbf{Avaliação no treino}\\\textit{recall} $\geq$ 50\%; 0 FP no Juliet; $\leq$ 0,1 alerta/KLOC no \textit{git/git}};
     \node[llm, dashed] (cri) at (5.9,-2.6) {Crítico (LLM)\\{\scriptsize opcional}};
-    \node[llm] (cor) at (9.5,-2.6) {Corretor\\(LLM)};
+    \node[llm] (cor) at (10.2,-2.6) {Corretor\\(LLM)};
     \node[desc, text width=2.8cm, right=0.3cm of cor] {Relatório do \textit{gate}; \texttt{guard} e \texttt{field\_correct}; até seis correções; fusor opcional. Sem aprovação, a melhor tentativa só é avaliada no teste.};
 
     \draw[seta] (in) -- (ger);
