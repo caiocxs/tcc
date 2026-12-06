@@ -310,10 +310,10 @@
 % ---------------------------------------------------------------
 \begin{frame}{Objetivo geral}
   \begin{quote}
-  Demonstrar que um \textit{framework} de síntese automatizada de regras, baseando-se em Modelos de Linguagem de Larga Escala e integrado à ferramenta SemGrep, apresenta precisão e \textit{recall} consistentemente superiores às abordagens estáticas tradicionais na detecção de vulnerabilidades críticas em linguagem C. Busca-se demonstrar que este modelo supera abordagens estáticas tradicionais na identificação precisa de, no mínimo, cinco categorias de vulnerabilidades de software da CWE.
+  Demonstrar que um \textit{framework} de síntese automatizada de regras, baseando-se em Modelos de Linguagem de Larga Escala e integrado à ferramenta SemGrep, apresenta precisão e \textit{recall} consistentemente superiores às abordagens estáticas tradicionais na detecção de vulnerabilidades críticas em linguagem C.
   \end{quote}
   \vfill
-  \fonte{TCC, Seção 1.3.1 (texto literal).}
+  \fonte{TCC, Seção 1.3.1.}
 \end{frame}
 
 \begin{frame}{Objetivos específicos}
@@ -325,7 +325,7 @@
   \end{enumerate}
   \vfill
   {\scriptsize\textbf{F1-Score}: média harmônica entre precisão ($P$) e \textit{recall} ($R$), $F_1 = 2\cdot\frac{P \cdot R}{P + R}$. Mede o equilíbrio entre as duas: só é alto quando ambas são altas. Ex.: uma regra ampla com \textit{recall} de 100\% e precisão de 10\% tem F1 de apenas 0,18.\par}
-  \fonte{TCC, Seção 1.3.2 (texto literal) e Seção 2.2.4.4.}
+  \fonte{TCC, Seções 1.3.2 e 2.2.4.4.}
 \end{frame}
 
 \begin{frame}{Hipótese}
@@ -349,8 +349,7 @@
   \footnotesize
   \begin{itemize}
     \item Primeiro sistema totalmente automático de geração de analisadores estáticos.
-    \item Entrada: um \textit{commit} de correção. Saída: um \textit{checker} (verificador) para o Clang Static Analyzer (CSA), o analisador do compilador Clang, que faz execução simbólica sensível ao caminho.
-    \item \textit{Checker} válido: aponta o código anterior à correção como \textit{bug} e o código corrigido como correto.
+    \item Entrada: um \textit{commit} de correção. Saída: um verificador para o Clang Static Analyzer (CSA), que faz execução simbólica sensível ao caminho.
     \item Duas fases com LLM: síntese (análise do padrão, plano, geração e reparo de erros de compilação) e refinamento (triagem dos relatórios).
     \item Resultados: 92 \textit{bugs} novos no \textit{kernel} do Linux (77 confirmados, 30 com CVE); 32,2\% de falsos positivos na triagem; 36\% dos \textit{commits} sem \textit{checker} gerado; dificuldade com estouro de \textit{buffer} e uso após liberação.
     \item Para este trabalho: a automação com agentes de correção. Diferenças: o SemGrep no lugar do CSA, e exemplos do Juliet além de \textit{commits}.
