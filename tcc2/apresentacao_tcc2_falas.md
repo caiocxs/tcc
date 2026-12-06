@@ -261,10 +261,6 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "auditar um repositório com LLMs esbarra em três obstáculos: a janela de contexto limitada, as alucinações, que degradam a qualidade dos relatórios, e o alto custo de tempo e de *tokens* ao analisar projetos de larga escala" (Seção 2.3.3, p. 38)
 > "os autores concluem que 19 das 25 categorias (76%) exigem raciocínio global e sensível ao caminho sobre grafos de chamadas, de dependência de dados e de fluxo de controle" (Seção 2.3.3, p. 39)
 > "**(i) Iniciador**, que identifica os pontos de partida da análise (as fontes) [...]. Para isso, utiliza a biblioteca de *parsing* *tree-sitter* e um conjunto de casadores de padrões escritos uma única vez para cada tipo de falha" (Seção 2.3.3, p. 39)
-> "Os resultados são guardados em uma memória do agente, que também funciona como *cache* para evitar análises repetidas" (Seção 2.3.3, p. 39)
-> "um analisador baseado em *parsing* confirma que cada fato de fluxo de dados respeita a ordem do fluxo de controle antes de ser armazenado" (Seção 2.3.3, p. 39)
-> "Foram utilizados quinze projetos reais, com média de 251 mil linhas de código" (Seção 2.3.3, p. 39)
-> "com custo médio de 0,44 hora e US$ 2,54 por projeto" (Seção 2.3.3, p. 39)
 
 **Fala sugerida:**
 - O RepoAudit é um agente que audita o repositório inteiro, seguindo o dado por várias funções. Na avaliação, usa o Claude 3.5 Sonnet.
@@ -273,39 +269,17 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
   - um iniciador, que acha as fontes; 
   - um explorador, que segue o dado uma função por vez, com memória; 
   - um validador, que descarta caminhos impossíveis.
-- Chegou a 78% de precisão em 15 projetos; 
-  - sem os validadores, os falsos positivos subiam 245%, 
-  - ideia por trás do gate.
-- Ele cobre três das minhas cinco CWEs, mas consulta o LLM a cada auditoria; 
 
 
 
 ### Slide: Trabalho 3: RepoAudit (~1,2 min)
 **No TCC:** Seção 2.3.3 (p. 38-40).
-> "**(ii) Explorador**, que percorre o repositório sob demanda, analisando uma função por vez." (Seção 2.3.3, p. 39)
-> "uma nova consulta ao modelo verifica se as condições de caminho entre funções diferentes não se contradizem, descartando o relatório caso se contradigam" (Seção 2.3.3, p. 39)
-> "O agente reproduziu todos os 21 *bugs* relatados em trabalhos anteriores e encontrou 19 novos, totalizando 40 verdadeiros positivos e 11 falsos positivos, uma precisão de 78,43% [...]" (Seção 2.3.3, p. 39)
-> "Sem os validadores, os falsos positivos aumentam 245,45%." (Seção 2.3.3, p. 39)
-> "Segundo, demonstra empiricamente que etapas de validação reduzem de forma expressiva os falsos positivos gerados por LLMs, o que fundamenta a etapa de validação do *pipeline* (o *gate* determinístico, Seção 3.2.2)." (Seção 2.3.3, p. 40)
-> "Primeiro, cobre três das cinco CWEs adotadas neste TCC, oferecendo uma referência direta de desempenho para as mesmas classes de falha." (Seção 2.3.3, p. 40)
-> "o RepoAudit consulta o modelo a cada auditoria, de modo que o custo se repete a cada execução e cresce com o tamanho do projeto, enquanto este trabalho utiliza a LLM apenas para gerar regras" (Seção 2.3.3, p. 40)
-> "O RepoAudit (ICML 2025) é um agente autônomo baseado em LLMs para auditoria de código em nível de repositório, isto é, a revisão de um projeto inteiro com o objetivo de identificar *bugs*." (Seção 2.3.3, p. 38)
-> "Na avaliação, o RepoAudit foi executado com o modelo Claude 3.5 Sonnet, com temperatura zero e análise limitada a cadeias de no máximo quatro funções, sobre três tipos de falha presentes na lista CWE Top 25: desreferenciamento de ponteiro nulo (CWE-476), vazamento de memória (CWE-401) e uso após liberação (CWE-416)." (Seção 2.3.3, p. 39)
-> "auditar um repositório com LLMs esbarra em três obstáculos: a janela de contexto limitada, as alucinações, que degradam a qualidade dos relatórios, e o alto custo de tempo e de *tokens* ao analisar projetos de larga escala" (Seção 2.3.3, p. 38)
-> "os autores concluem que 19 das 25 categorias (76%) exigem raciocínio global e sensível ao caminho sobre grafos de chamadas, de dependência de dados e de fluxo de controle" (Seção 2.3.3, p. 39)
-> "**(i) Iniciador**, que identifica os pontos de partida da análise (as fontes) [...]. Para isso, utiliza a biblioteca de *parsing* *tree-sitter* e um conjunto de casadores de padrões escritos uma única vez para cada tipo de falha" (Seção 2.3.3, p. 39)
 > "Os resultados são guardados em uma memória do agente, que também funciona como *cache* para evitar análises repetidas" (Seção 2.3.3, p. 39)
 > "um analisador baseado em *parsing* confirma que cada fato de fluxo de dados respeita a ordem do fluxo de controle antes de ser armazenado" (Seção 2.3.3, p. 39)
 > "Foram utilizados quinze projetos reais, com média de 251 mil linhas de código" (Seção 2.3.3, p. 39)
 > "com custo médio de 0,44 hora e US$ 2,54 por projeto" (Seção 2.3.3, p. 39)
 
-**Fala sugerida:**
-- O RepoAudit é um agente que audita o repositório inteiro, seguindo o dado por várias funções. Na avaliação, usa o Claude 3.5 Sonnet.
-- Ele enfrenta janela de contexto, alucinação e custo; e 19 das 25 categorias do CWE Top 25 exigem raciocínio global, sensível ao caminho.
-- Tem três componentes: 
-  - um iniciador, que acha as fontes; 
-  - um explorador, que segue o dado uma função por vez, com memória; 
-  - um validador, que descarta caminhos impossíveis.
+**Fala sugerida:
 - Chegou a 78% de precisão em 15 projetos; 
   - sem os validadores, os falsos positivos subiam 245%, 
   - ideia por trás do gate.
@@ -336,7 +310,9 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "O valor demonstrado é, portanto, o de chegar automaticamente, a partir de exemplos e sem intervenção humana, a uma regra [...]" (Seção 4.1, p. 73)
 
 **Fala sugerida:**
-- A tabela resume: o KNighter usa o Clang Static Analyzer, Hou e colegas dependem de intervenção humana, e o RepoAudit paga o LLM a cada auditoria. Aqui o ciclo é automático, roda em modelos locais e mede os alertas em código real. Os exemplos vêm de um conjunto de testes, o Juliet, que apresento a seguir.
+- A tabela resume: o KNighter usa o Clang Static Analyzer, Hou depende de intervenção humana, e o RepoAudit paga o LLM a cada auditoria. 
+- Neste trabalho o ciclo é automático, roda em modelos locais e mede os alertas em código real. 
+- Os exemplos vêm de um conjunto de testes, o Juliet, que apresento a seguir.
 
 ---
 

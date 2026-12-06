@@ -480,7 +480,7 @@
     \item Três componentes:
     \begin{itemize}
       \footnotesize
-      \item \textbf{Iniciador}, que acha as fontes com possíveis casos perigosos para cada tipo de CWE pela árvore de sintaxe abstrata; 
+      \item \textbf{Iniciador}, que acha as fontes com possíveis casos perigosos para cada tipo de CWE pela árvore de sintaxe abstrata (como um \texttt{p = NULL}); 
       \item \textbf{Explorador}, que segue o dado uma função por vez, com memória; 
       \item \textbf{Validador}, que confere a ordem do fluxo e as condições de caminho.
     \end{itemize}
@@ -491,9 +491,13 @@
 \begin{frame}{Trabalho 3: RepoAudit \cit{Guo et al., 2025}}
   \footnotesize
   \begin{itemize}
-    \item Resultados: em 15 projetos, 40 verdadeiros e 11 falsos positivos (precisão de 78\%), a 0,44 h e US\$ 2,54 por projeto; sem os validadores, 245\% mais falsos positivos.
-    \item Cobre três das cinco CWEs deste trabalho (476, 401 e 416) e mostra que validar reduz falsos positivos, ideia por trás do \textit{gate}.
-    \item Contraste: consulta o LLM a cada auditoria; aqui o LLM só gera a regra.
+    \item \textbf{Resultados}: 
+    \item Em 15 projetos, 40 verdadeiros e 11 falsos positivos (precisão de 78\%);
+    \item 0,44 h e US\$ 2,54 por projeto; 
+    \item Sem os validadores, 245\% mais falsos positivos.
+    \item Cobre três das cinco CWEs deste trabalho (476, 401 e 416) e mostra que validar reduz falsos positivos.
+    \item Contraste: Consulta o LLM a cada auditoria; 
+    \item Neste trabalho o LLM só gera a regra.
   \end{itemize}
   \fonte{Guo et al. (2025). TCC, Seção 2.3.3.}
 \end{frame}
@@ -510,11 +514,10 @@
   Hou et al. & Gera, otimiza e migra regras & SemGrep & 41 regras válidas (37 do KNighter); intervenção humana por iteração \\
   RepoAudit & Audita o repositório (agente com memória e validadores) & Claude 3.5 Sonnet + \textit{tree-sitter} & Precisão de 78\%; o LLM é consultado a cada auditoria \\
   \midrule
-  \textbf{Este trabalho} & Gera e corrige a regra, com exemplos de um conjunto de testes (Juliet, adiante) & SemGrep & Ciclo automático, modelos locais, alertas medidos em código real \\
+  \textbf{Este trabalho} & Gera e corrige a regra, com exemplos de um conjunto de testes (Juliet) & SemGrep & Ciclo automático, modelos locais, alertas medidos em código real \\
   \bottomrule
   \end{tabular}
   \end{table}
-  {\tiny Clang Static Analyzer: analisador estático do compilador Clang. \textit{tree-sitter}: biblioteca que constrói a árvore de sintaxe do código. \textit{Commit}: uma alteração registrada no histórico de um repositório.\par}
   \fonte{Yang et al. (2025); Hou et al. (2025); Guo et al. (2025). TCC, Seção 2.3.4 (Tabela 2).}
 \end{frame}
 
