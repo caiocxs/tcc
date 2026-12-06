@@ -87,28 +87,28 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
   - O terceiro caminho, o LLM aprender o padrão e desenhar a regra, que depois roda sozinha, sendo adaptável e escalável.
 - É o caminho deste trabalho, com o SemGrep executando as regras.
 
-### Slide: Pergunta de pesquisa (~15s)
-**No TCC:** Seção 1.2 "Formulação do problema" (p. 16).
+### Slide: Pergunta de pesquisa (~35s)
+**No TCC:** Seção 1.2 "Formulação do problema" (p. 16) e Seção 2.2.4.4 (p. 32).
 > "Um *framework* multi-agente baseado em LLMs é capaz de sintetizar regras para o SemGrep que detectem vulnerabilidades em código C com *recall* e precisão consistentemente superiores aos do *ruleset* tradicional da ferramenta?" (Seção 1.2, p. 16)
+> "No contexto desse trabalho, representa a proporção de trechos de códigos classificados que realmente eram *bugs*." (Seção 2.2.4.4, p. 32)
+> "Neste caso, indica quantas das vulnerabilidades foram realmente identificadas pelo modelo." (Seção 2.2.4.4, p. 32)
 
 **Fala sugerida:**
 - A pergunta central é esta [ler o slide].
+- Os termos:
+  - Multi-agente vários papeis de LLM que trocam resultados, eu defino no método.
+  - Recall, a fração dos casos vulneráveis detectados sobre o total de casos vulneráveis;
+  - Precisão, a fração dos alertas corretos sobre o total de detecções.
+  - Ruleset, o conjunto de regras da ferramenta;
 
-### Slide: Escopo e termos (~30s)
-**No TCC:** Seção 1.2 (p. 16); termos no Capítulo 1 (p. 11) e na Seção 2.2.4.4 (p. 32).
-> "Esses tipos de erro são catalogados pela Enumeração de Fraquezas Comuns, do inglês *Common Weakness Enumeration* (CWE), uma lista mantida pela comunidade que descreve fraquezas comuns de *software* [...]" (Cap. 1, p. 11)
-> "No contexto desse trabalho, representa a proporção de trechos de códigos classificados que realmente eram *bugs*." (Seção 2.2.4.4, p. 32)
-> "Neste caso, indica quantas das vulnerabilidades foram realmente identificadas pelo modelo." (Seção 2.2.4.4, p. 32)
+### Slide: Escopo (~15s)
+**No TCC:** Seção 1.2 (p. 16) e Capítulo 1 (p. 11).
 > "O escopo restringe-se à linguagem C, a cinco categorias de CWE (Seção 2.2.2.2) e ao SemGrep como motor de execução das regras." (Seção 1.2, p. 16)
+> "Esses tipos de erro são catalogados pela Enumeração de Fraquezas Comuns, do inglês *Common Weakness Enumeration* (CWE), uma lista mantida pela comunidade que descreve fraquezas comuns de *software* [...]" (Cap. 1, p. 11)
 
 **Fala sugerida:**
-- Os termos: 
-  - CWE, a Enumeração de Fraquezas Comuns, é um catálogo público de tipos de fraqueza; 
-  - Ruleset, o conjunto de regras da ferramenta; 
-  - Recall, a fração dos casos vulneráveis detectados sobre o total de casos vulneráveis; 
-  - Precisão, a fração dos alertas corretos sobre o total de detecções. 
-  - Multi-agente vários papeis de LLM que trocam resultados, eu defino no método.
 - O escopo é [ler slide].
+- CWE, a Enumeração de Fraquezas Comuns, é um catálogo público de tipos de fraqueza.
 
 ---
 

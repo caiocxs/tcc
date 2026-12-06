@@ -278,11 +278,19 @@
   \begin{quote}
     \large\itshape Um \textit{framework} multi-agente baseado em LLMs é capaz de sintetizar regras para o SemGrep que detectem vulnerabilidades em código C com \textit{recall} e precisão consistentemente superiores aos do \textit{ruleset} tradicional da ferramenta?
   \end{quote}
+  \vspace{0.3cm}
+  {\footnotesize
+  \begin{itemize}
+  \item \textbf{Multi-agente}: vários papéis de LLM que trocam resultados (detalhado no método).
+  \item \textbf{\textit{Recall}}: casos vulneráveis detectados sobre o total de casos vulneráveis.
+  \item \textbf{Precisão}: alertas corretos sobre o total de alertas (detecções).
+  \item \textbf{\textit{Ruleset}}: conjunto de regras distribuído com a ferramenta.
+  \end{itemize}\par}
   \vfill
-  \fonte{TCC, Seção 1.2 (Formulação do problema).}
+  \fonte{TCC, Seção 1.2 (Formulação do problema) e Seção 2.2.4.4.}
 \end{frame}
 
-\begin{frame}{Escopo e termos}
+\begin{frame}{Escopo}
   \textbf{Escopo:} linguagem C, SemGrep como motor de execução, cinco CWEs de memória:
   \begin{center}
   \footnotesize CWE-401 (vazamento de memória) \quad CWE-416 (uso após liberação)\\ \quad CWE-415 (liberação dupla) \\
@@ -292,13 +300,9 @@
   {\footnotesize
   \begin{itemize}
   \item \textbf{CWE} (Enumeração de Fraquezas Comuns): catálogo público que classifica tipos de fraqueza de \textit{software}.
-  \item \textbf{\textit{Ruleset}}: conjunto de regras distribuído com a ferramenta.
-  \item \textbf{\textit{Recall}}: casos vulneráveis detectados sobre o total de casos vulneráveis.
-  \item \textbf{Precisão}: alertas corretos sobre o total de alertas (detecções).
-  \item \textbf{Multi-agente}: vários papéis de LLM que trocam resultados (detalhado no método).
   \end{itemize}\par}
   \vfill
-  \fonte{TCC, Seção 1.2 (Formulação do problema), Capítulo 1 e Seção 2.2.4.4.}
+  \fonte{TCC, Seção 1.2 (Formulação do problema) e Capítulo 1.}
 \end{frame}
 
 % ---------------------------------------------------------------
