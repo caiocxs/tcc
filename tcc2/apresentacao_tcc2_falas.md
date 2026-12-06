@@ -364,16 +364,6 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
   - com `only`, só as ocorrências seguintes. 
 - No exemplo: depois de `free(p)`, `p->campo` gera alerta; com `p = NULL` no meio, não.
 
-### Slide: Regra *taint* para o CWE-416 (~30s)
-**No TCC:** Seção 2.2.1.7, Figura 6 (p. 24), e Seção 3.2.3 (p. 46).
-> "Em forma simplificada, a fonte é `free($P)`, com a própria variável contaminada por efeito colateral; um dos sumidouros é o acesso `$P->...`; e os desinfetantes são as reatribuições, como `$P = NULL`" (Seção 2.2.1.7, p. 24)
-> "o modelo preenche uma estratégia pré-definida de rastreamento de contaminação (*taint*, Seção 2.2.1.7), representada como um JSON de preenchimento, reduzindo a liberdade de síntese à escolha dos padrões e nomes de funções relevantes" (Seção 3.2.3, p. 46)
-> "A regra aprovada para o CWE-416 (Seção 3.4.3) ilustra os três papéis." (Seção 2.2.1.7, p. 24)
-> "Regra *taint* simplificada para o CWE-416." (Figura 6, p. 24)
-
-**Fala sugerida:**
-- E esta é a mesma ideia escrita como regra: as linhas 2 a 6 são a fonte, `free($P)` com `by-side-effect`; as linhas 7 a 10, o sumidouro, um acesso a `$P`; e as linhas 11 a 15, o desinfetante, `$P = NULL`. É a regra aprovada do CWE-416, em forma simplificada.
-
 ### Slide: Ferramenta: Juliet Test Suite (~50s)
 **No TCC:** Seção 2.2.4.1 (p. 31-32), Seção 2.2.4.4 (p. 33), Seção 3.2.2 (p. 43-45), Tabela 6 (p. 52), Seção 3.4.8 (p. 70) e Seção 4.3 (p. 77).
 > "O *Juliet Test Suite* é uma coleção de programas escritos em C/C++ e Java, contendo casos de teste sintéticos, que foram desenvolvidas como exemplos de vulnerabilidades" (Seção 2.2.4.1, p. 31)
@@ -387,13 +377,17 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "Os 6 falsos positivos estão todos na variante 17 (laço)." (Seção 3.4.8, p. 70)
 > "a síntese de regras usa apenas o Juliet Test Suite, como fonte de casos rotulados" (Seção 3.2.2, p. 43)
 
-**Fala sugerida:**
-- O Juliet é uma coleção de domínio público desenvolvida pelo NSA Center for Assured Software, com milhares de casos sintéticos, rotulados por CWE, cada um em duas versões: a vulnerável e a corrigida.
-- O mesmo defeito aparece em várias variantes de fluxo: dentro de uma função, atravessando funções ou arquivos, em laços, com ponteiros para ponteiros. E em variantes funcionais, que mudam o tipo de dado envolvido.
-- Aqui ele fornece treino e teste, as versões corrigidas medem os falsos positivos, e o par pode servir de exemplo ao modelo.
+**Fala sugerida:
+- O Juliet Test Suite é uma coleção pública do NIST.
+    - Possui milhares de casos de teste sintéticos em C, C++ e Java, cada um já rotulado com a CWE que representa.
+- Cada caso vem em par: uma versão vulnerável e uma versão corrigida do mesmo código.
 
----
+- A mesma CWE aparece em várias variantes de fluxo: dentro de uma função, atravessando funções ou arquivos, em laços, com ponteiros para ponteiros. 
+- E em variantes funcionais, que mudam o tipo de dado envolvido.
+- Fornece treino e teste, as versões corrigidas medem os falsos positivos, e o par pode servir de exemplo ao modelo.
+    - A regra só é aprovada se tiver zero falsos positivos nesse conjunto.
 
+- Esse conjunto também foi utilizado para um dos modos de exemplo do gerador: o modo `pairs`.
 ## 5. Método
 
 ### Slide: Método: DSR e "multi-agente" (~1 min)
