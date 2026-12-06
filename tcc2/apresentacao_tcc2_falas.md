@@ -150,16 +150,20 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 ## 3. Trabalhos relacionados
 
 ### Slide: Trabalho 1: KNighter (~1 min)
-**No TCC:** Seção 2.3.1 (p. 34-36).
+**No TCC:** Seção 2.3.1 (p. 34-36), Figura 7 (p. 34-35) e Seção 2.2.3.2 (p. 31).
 > "O KNighter foi o primeiro sistema totalmente automatizado de geração de analisadores estáticos." (Seção 2.3.1, p. 34)
 > "Com um *commit* como entrada, KNighter retorna como saída um analisador gerado para *Clang Static Analyzer* (CSA)." (Seção 2.3.1, p. 34)
+> "Na figura 7 mostra como o KNighter funciona em duas fases: sintetização de *checkers*, o projeto analisa o *patch* de entrada para identificar padrões de *bugs*, sintetiza, a partir do conteúdo identificado, um plano de detecção e implementa um CSA *checker*" (Seção 2.3.1, p. 34)
+> "Se ocorre qualquer erro de compilação, é encaminhado para um agente de sintaxe que automaticamente repara o *checker* a partir das mensagens de erro" (Seção 2.3.1, p. 35)
+> "no agente de triagem do KNighter, que descarta alarmes falsos produzidos pelos verificadores gerados" (Seção 2.2.3.2, p. 31)
 > "Dos 37 *checkers* plausíveis, o agente de triagem classificou 90 relatórios como *bug*; após verificação manual, 61 eram verdadeiros positivos, o que corresponde a uma taxa de falsos positivos de 32,2%." (Seção 2.3.1, p. 35)
 > "Em escala maior, os verificadores sintetizados identificaram 92 novos *bugs* no *kernel* do Linux, dos quais 77 foram confirmados, 57 corrigidos e 30 receberam identificadores CVE" (Seção 2.3.1, p. 35)
 > "Além disso, notaram limitações relacionadas a *Buffer Overflow* e *Use After Free*." (Seção 2.3.1, p. 35)
 > "No entanto, a ferramenta auxiliar difere: enquanto Yang et al. (2025) opera gerenciando regras para CSA, este trabalho opera exclusivamente com SemGrep [...]" (Seção 2.3.1, p. 35)
 
 **Fala sugerida:**
-- O KNighter foi o primeiro sistema totalmente automático de geração de analisadores. Recebe um commit de correção, isto é, uma alteração registrada no histórico, e gera um verificador para o Clang Static Analyzer, o analisador do compilador Clang. 
+- O KNighter foi o primeiro sistema totalmente automático de geração de analisadores. 
+- Recebe um commit de correção e gera um verificador para o Clang Static Analyzer, o analisador do compilador Clang. 
 - Achou 92 bugs novos no Linux, 30 deles com CVE, mas 32% dos relatórios da triagem eram falsos positivos, e ele teve dificuldade justamente com uso após liberação.
 - Daqui eu herdo a automação com agentes de correção; a diferença é usar o SemGrep e os exemplos do Juliet.
 
