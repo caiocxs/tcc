@@ -40,6 +40,21 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - A agência confirmou publicamente o roubo dos números de seguro social de cerca de 900 contribuintes através dessa falha.
 - Cerca de 70% das vulnerabilidades com CVE, o **identificador público de vulnerabilidades**, da Microsoft e das falhas graves do Chromium são erros de segurança de memória.
 
+### Slide: Limitações da análise estática tradicional (~40s)
+**No TCC:** Capítulo 1, Tabela 1 (p. 12).
+> "A dependência de verificações pré-definidas ou modelagens formais restringe as ferramentas a um subconjunto limitado de padrões de *bugs*. Isso prejudica a escalabilidade e a capacidade de detectar vulnerabilidades imprevistas ou casos extremos (*corner-cases*)" (Tabela 1, p. 12)
+> "A configuração de verificações personalizadas exige um alto nível de especialização técnica." (Tabela 1, p. 12)
+> "A necessidade de construir e manter *parsers* específicos para cada nova linguagem exige alta especialização técnica [...]" (Tabela 1, p. 12)
+> "é inviável que verificações manuais estáticas prevejam todas as variações estruturais. Essa generalização falha resulta em uma abundância de alarmes imprecisos no mundo real" (Tabela 1, p. 12)
+
+**Fala sugerida:**
+- A literatura aponta quatro limitações da análise estática tradicional.
+  - Padrões previstos, e escapam os corner-cases, que são casos extremos; 
+  - Exige especialistas para escrever as verificações; 
+  - Cada nova linguagem pede um novo analisador; e as regras manuais não preveem todas as variações do código;
+  - Alarmes imprecisos.
+
+
 ### Slide: Duas saídas, dois custos (~1 min)
 **No TCC:** Capítulo 1 (p. 12), Tabela 1 (p. 12), Seção 1.1 (p. 13-15) e Seção 1.4 (p. 17).
 > "Em termos simples, essas ferramentas funcionam como um revisor automático que lê o código em busca de padrões perigosos, sem precisar executá-lo." (Cap. 1, p. 12)
@@ -57,17 +72,6 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - A proposta fica no meio;
   - o LLM escreve a regra uma vez, e uma ferramenta tradicional a executa.
 - A ferramenta escolhida é o SemGrep, um analisador estático de código aberto que executa regras em YAML.
-
-### Slide: Limitações da análise estática tradicional (~40s)
-**No TCC:** Capítulo 1, Tabela 1 (p. 12).
-> "A dependência de verificações pré-definidas ou modelagens formais restringe as ferramentas a um subconjunto limitado de padrões de *bugs*. Isso prejudica a escalabilidade e a capacidade de detectar vulnerabilidades imprevistas ou casos extremos (*corner-cases*)" (Tabela 1, p. 12)
-> "A configuração de verificações personalizadas exige um alto nível de especialização técnica." (Tabela 1, p. 12)
-> "A necessidade de construir e manter *parsers* específicos para cada nova linguagem exige alta especialização técnica [...]" (Tabela 1, p. 12)
-> "é inviável que verificações manuais estáticas prevejam todas as variações estruturais. Essa generalização falha resulta em uma abundância de alarmes imprecisos no mundo real" (Tabela 1, p. 12)
-
-**Fala sugerida:**
-- A literatura aponta quatro limitações da análise estática tradicional.
-- Ela cobre só os padrões previstos, e escapam os corner-cases, que são casos extremos; exige especialistas para escrever as verificações; cada nova linguagem pede um novo analisador; e as regras manuais não preveem todas as variações do código, o que gera alarmes imprecisos.
 
 ### Slide: Três caminhos para projetos de larga escala (~40s)
 **No TCC:** Seção 1.1, Figura 1 (p. 13-16), adaptada de Yang et al. (2025).

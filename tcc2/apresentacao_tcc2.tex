@@ -214,27 +214,6 @@
   \fonte{Durumeric et al. (2014); Wilhelm (2014); Williams (2014); Thomas (2019); Chromium Projects (2020). TCC, Capítulo 1.}
 \end{frame}
 
-\begin{frame}{Duas saídas, dois custos}
-  \footnotesize
-  \begin{itemize}
-    \item Formas da \textbf{análise estática}.
-    \item \textbf{Análise estática tradicional} depende de regras rígidas escritas à mão;
-    \begin{itemize}
-      \footnotesize
-      \item Menos de 5\% das lógicas de detecção da indústria são escritas por usuários comuns. \cit{Hou et al., 2025}
-    \end{itemize}
-    \item \textbf{Código inteiro em um LLM} (modelo de linguagem de larga escala);
-    \begin{itemize}
-      \footnotesize
-      \item Dezenas de milhões de \textit{tokens}, dias de processamento e risco de alucinação, isto é, de apontar defeitos que não existem. \cit{Hou et al., 2025}
-    \end{itemize}
-    \item \textbf{Proposta}: o LLM escreve a regra uma vez; uma ferramenta tradicional a executa.
-    \item A ferramenta escolhida é o \textbf{SemGrep}: analisador estático de código aberto, que executa regras escritas em YAML.
-  \end{itemize}
-  \vfill
-  \fonte{Hou et al. (2025). TCC, Seção 1.1 e Tabela 1.}
-\end{frame}
-
 \begin{frame}{Limitações da análise estática tradicional}
   \footnotesize
   \begin{table}
@@ -254,6 +233,27 @@
   \end{table}
   \vfill
   \fonte{Elaborado pelo autor (2026). TCC, Capítulo 1 (Tabela 1).}
+\end{frame}
+
+
+\begin{frame}{Duas saídas, dois custos}
+  \footnotesize
+  \begin{itemize}
+    \item \textbf{Análise estática tradicional} depende de regras rígidas escritas à mão;
+    \begin{itemize}
+      \footnotesize
+      \item Menos de 5\% das lógicas de detecção da indústria são escritas por usuários comuns. \cit{Hou et al., 2025}
+    \end{itemize}
+    \item \textbf{Código inteiro em um LLM} (modelo de linguagem de larga escala);
+    \begin{itemize}
+      \footnotesize
+      \item Dezenas de milhões de \textit{tokens}, dias de processamento e risco de alucinação, isto é, de apontar defeitos que não existem. \cit{Hou et al., 2025}
+    \end{itemize}
+    \item \textbf{Proposta}: o LLM escreve a regra uma vez; uma ferramenta tradicional a executa.
+    \item A ferramenta escolhida é o \textbf{SemGrep}: analisador estático de código aberto, que executa regras escritas em YAML.
+  \end{itemize}
+  \vfill
+  \fonte{Hou et al. (2025). TCC, Seção 1.1 e Tabela 1.}
 \end{frame}
 
 \begin{frame}{Três caminhos para projetos de larga escala}
