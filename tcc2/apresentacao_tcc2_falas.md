@@ -324,11 +324,6 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "SemGrep converte código em uma árvore de sintaxe abstrata universal, do inglês *Universal Abstract Syntax Tree* (UAST), aplicando um *pattern-matching* uniforme em mais de 30 linguagens" (Seção 2.2.1.6, p. 21)
 > "se a metavariável é reutilizada na mesma regra, o SemGrep exigirá que o valor capturado seja exatamente o mesmo" (Seção 2.2.1.6, p. 21)
 > "é possível omitir detalhes não importantes com (...)" (Seção 2.2.1.6, p. 22)
-> "Além do modo de busca (*search*), que casa formas sintáticas de código, o SemGrep possui um modo de rastreamento de contaminação (*taint*), habilitado por `mode: taint`, que pergunta se um dado que nasce em um ponto do código alcança outro" (Seção 2.2.1.7, p. 23)
-> "O SemGrep disponibiliza um *ruleset* oficial [...]; neste trabalho, a expressão *ruleset* tradicional designa as regras desse conjunto para a linguagem C, publicadas no registro público do SemGrep como o pacote `r/c`" (Seção 1.1, p. 15)
-> "do qual duas regras mostraram-se diretamente relevantes para os CWEs avaliados neste trabalho: `c.lang.security.function-use-after-free`, para o CWE-416, e `c.lang.security.double-free`, para o CWE-415." (Seção 3.4.6, p. 64)
-> "O SemGrep é uma ferramenta de código aberto na qual o usuário descreve, em arquivos no formato YAML, regras [...]" (Seção 1.1, p. 15)
-> "Para o CWE-416, a linha de base é essa regra isolada. Para o CWE-415, a regra `double-free` isolada detecta apenas 4,4% dos casos [...]; por isso, a linha de base do CWE-415 é o pacote inteiro" (Seção 3.4.6, p. 64)
 
 **Fala sugerida:**
 - O SemGrep é um analisador estático de código aberto. 
@@ -337,8 +332,17 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - Por trás dos panos, ele converte o código numa árvore de sintaxe universal, o que permite rodar o mesmo motor de busca em mais de 30 linguagens diferentes.
 - A metavariável captura um valor e exige que ele se repita igual; o curinga, as reticências, representa qualquer sequência de código.
 - E as reticências, que deixam ignorar qualquer trecho irrelevante no meio do padrão.
-- Ele tem dois modos: o de busca, que casa formas de código, e o taint, que rastreia um dado da fonte ao sumidouro, no próximo slide.
-- O ruleset tradicional para C é o pacote `r/c`. 
+
+
+### Slide: Ferramenta: SemGrep (~1 min)
+**No TCC:** Seções 2.2.1.6 e 2.2.1.7 (p. 21-23), Seção 1.1 (p. 15) e Seção 3.4.6 (p. 64).
+> "O SemGrep disponibiliza um *ruleset* oficial [...]; neste trabalho, a expressão *ruleset* tradicional designa as regras desse conjunto para a linguagem C, publicadas no registro público do SemGrep como o pacote `r/c`" (Seção 1.1, p. 15)
+> "do qual duas regras mostraram-se diretamente relevantes para os CWEs avaliados neste trabalho: `c.lang.security.function-use-after-free`, para o CWE-416, e `c.lang.security.double-free`, para o CWE-415." (Seção 3.4.6, p. 64)
+> "O SemGrep é uma ferramenta de código aberto na qual o usuário descreve, em arquivos no formato YAML, regras [...]" (Seção 1.1, p. 15)
+> "Para o CWE-416, a linha de base é essa regra isolada. Para o CWE-415, a regra `double-free` isolada detecta apenas 4,4% dos casos [...]; por isso, a linha de base do CWE-415 é o pacote inteiro" (Seção 3.4.6, p. 64)
+
+**Fala sugerida:- Ele tem dois modos: o de busca, que casa formas de código, e o taint, que rastreia um dado da fonte ao sumidouro, no próximo slide.
+- O ruleset tradicional para C é o pacote `r/c`.
 
 ### Slide: Modo *taint* (~1 min)
 **No TCC:** Seção 2.2.1.7 (p. 23-25).

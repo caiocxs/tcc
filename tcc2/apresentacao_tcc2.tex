@@ -564,37 +564,21 @@
       \item \textbf{Sumidouro}: onde o uso desse dado é perigoso; o alerta sai aqui.
       \item \textbf{Desinfetante}: onde a contaminação termina. \cit{Semgrep, 2026c}
       \item \texttt{by-side-effect}: a própria variável fica contaminada, como em \texttt{free(p)}. \cit{Semgrep, 2026a}
-      \item Com \texttt{true}, a ocorrência da fonte também conta; com \texttt{only}, só as seguintes.
+      \item Com \texttt{true}, a ocorrência da fonte também conta; 
+      \item Com \texttt{only}, só as seguintes.
     \end{itemize}
     \column{0.45\textwidth}
     \begin{block}{CWE-416 (uso após liberação)}
       {\ttfamily\scriptsize
       free(p);\hfill{\rmfamily\itshape fonte}\\
       ...\\
-      p->campo = 1;\hfill{\rmfamily\itshape sumidouro: alerta}\\[5pt]
+      p->campo = 1;\hfill{\rmfamily\itshape sumidouro: alerta}\\[15pt]
       free(p);\hfill{\rmfamily\itshape fonte}\\
-      p = NULL;\hfill{\rmfamily\itshape desinfetante}\\
+      p = malloc(sizeof *p);\hfill{\rmfamily\itshape desinfetante}\\
       p->campo = 1;\hfill{\rmfamily\itshape sem alerta}\par}
     \end{block}
   \end{columns}
   \fonte{Semgrep (2026a; 2026c). TCC, Seção 2.2.1.7.}
-\end{frame}
-
-\begin{frame}{Regra \textit{taint} para o CWE-416}
-  \begin{columns}[c]
-    \column{0.42\textwidth}
-    \centering
-    \includegraphics[height=0.68\textheight]{Images/taint-mode-example.png}
-    \column{0.56\textwidth}
-    \footnotesize
-    \begin{itemize}
-      \item Linhas 2 a 6: a \textbf{fonte} é \texttt{free(\$P)}; com \texttt{by-side-effect}, o próprio \texttt{\$P} fica contaminado.
-      \item Linhas 7 a 10: o \textbf{sumidouro} é o acesso \texttt{\$P->...}.
-      \item Linhas 11 a 15: o \textbf{desinfetante} é \texttt{\$P = NULL}.
-      \item É a regra aprovada do CWE-416, em forma simplificada (resultados adiante).
-    \end{itemize}
-  \end{columns}
-  \fonte{Elaborado pelo autor (2026). TCC, Seção 2.2.1.7 (Figura 6).}
 \end{frame}
 
 \begin{frame}{Ferramenta: Juliet Test Suite}
