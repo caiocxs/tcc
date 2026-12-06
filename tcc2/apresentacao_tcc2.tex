@@ -524,26 +524,38 @@
 % ---------------------------------------------------------------
 \section{Ferramentas utilizadas}
 % ---------------------------------------------------------------
+
+\begin{frame}{Ferramenta: SemGrep}
+  \footnotesize
+  \begin{itemize}
+    \item Analisador estático de código aberto. \cit{Hou et al., 2025}
+    \begin{itemize}
+      \footnotesize
+      \item Regras em YAML; padrões que imitam sintaxe; 
+      \item Contrário do CodeQL, tratando como banco de dados. \cit{Hou et al., 2025}
+    \end{itemize}
+    \item Converte o código em uma árvore de sintaxe abstrata universal (UAST): o mesmo motor em mais de 30 linguagens.
+    \item \textbf{Metavariáveis} (\texttt{\$VAR}) capturam um valor e exigem reuso idêntico;
+    \item \textbf{Reticências} (\texttt{...}) abstraem qualquer trecho irrelevante do padrão.
+    \item Modo \textit{taint}: rastreia um dado da \textbf{fonte} ao \textbf{sumidouro}, em vez de casar um padrão isolado (próximo slide).
+    \item Possuem \textit{ruleset} público/comunitário, e é esse conjunto que este trabalho chama de ``regra tradicional''.
+    \item Apenas a \textbf{CWE-416} e \textbf{CWE-415} têm regra tradicional direta no pacote \texttt{r/c}.
+  \end{itemize}
+  \vspace{-0.33cm}
+  \vfill
+  {\tiny\itshape CWE-416: uso após liberação (\textit{use-after-free}); CWE-415: liberação dupla (\textit{double-free}).\par}
+  \fonte{Hou et al. (2025); Jiang et al. (2025). TCC, Seção 2.2.1.6.}
+\end{frame}
+
 \begin{frame}{Ferramenta: SemGrep}
   \footnotesize
   \begin{itemize}
     \item Analisador estático de código aberto; regras em YAML, com padrões que imitam a sintaxe da linguagem. \cit{Hou et al., 2025}
-    \item Converte o código em uma árvore de sintaxe abstrata universal (UAST): o mesmo motor em mais de 30 linguagens.
     \item \textbf{Metavariáveis} (\texttt{\$VAR}) capturam um valor e exigem reuso idêntico; o \textbf{curinga} (\textit{ellipsis}, \texttt{...}) representa qualquer sequência de código.
     \item Dois modos: \textbf{busca}, que casa formas de código, e \textbf{\textit{taint}}, que rastreia um dado da fonte ao sumidouro (próximo slide).
     \item \textit{Ruleset} tradicional para C: o pacote \texttt{r/c}. A ``regra tradicional'' do CWE-416 é a regra desse pacote para ele; no CWE-415, a linha de base é o pacote inteiro, porque a regra \texttt{double-free} isolada detecta só 4,4\%.
   \end{itemize}
   \fonte{Hou et al. (2025). TCC, Seção 2.2.1.6.}
-\end{frame}
-
-\begin{frame}{Exemplo de regra SemGrep}
-  \centering
-  \includegraphics[height=0.55\textheight]{Images/Semgrep.png}
-
-  \vspace{0.2cm}
-  \raggedright\footnotesize
-  Regra de busca em Python: \texttt{pattern} casa funções com senha embutida como argumento padrão; \texttt{pattern-not} exclui as senhas vazias; \texttt{\$FUNC} é uma metavariável.
-  \fonte{Adaptado de Hou et al. (2025). TCC, Seção 1.1 (Figura 2).}
 \end{frame}
 
 \begin{frame}{Modo \textit{taint}: como o SemGrep rastreia um dado}

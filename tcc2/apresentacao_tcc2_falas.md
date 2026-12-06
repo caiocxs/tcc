@@ -331,8 +331,20 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "Para o CWE-416, a linha de base é essa regra isolada. Para o CWE-415, a regra `double-free` isolada detecta apenas 4,4% dos casos [...]; por isso, a linha de base do CWE-415 é o pacote inteiro" (Seção 3.4.6, p. 64)
 
 **Fala sugerida:**
-- No SemGrep, o padrão da regra imita a sintaxe da própria linguagem, e o código vira uma árvore de sintaxe abstrata universal: o mesmo motor serve a mais de 30 linguagens.
+- O SemGrep é um analisador estático de código aberto. 
+    - A regra é escrita em YAML, e o padrão dela imita a própria sintaxe da linguagem analisada.
+    - Diferente do CodeQL, por exemplo, que trata o código como um banco de dados relacional, com sua própria linguagem.
+- Por trás dos panos, ele converte o código numa árvore de sintaxe universal, o que permite rodar o mesmo motor de busca em mais de 30 linguagens diferentes.
 - A metavariável captura um valor e exige que ele se repita igual; o curinga, as reticências, representa qualquer sequência de código.
+- E as reticências, que deixam ignorar qualquer trecho irrelevante no meio do padrão.
+
+- A ferramenta contém, além da busca por padrões, um modo *taint*, que rastreia um dado de uma fonte até um sumidouro em vez de casar um padrão isolado. Explico em seguida, em um slide próprio.
+
+- E uma última coisa importante: o SemGrep tem um conjunto de regras público, de várias CWEs de diversas linguagens, mantido pela comunidade, é esse conjunto que será nossa "regras tradicionais".
+    - Das cinco CWEs do nosso escopo, só duas têm regra tradicional direta nesse pacote: a 416, uso após liberação, e a 415, liberação dupla.
+
+- No SemGrep, o padrão da regra imita a sintaxe da própria linguagem, e o código vira uma árvore de sintaxe abstrata universal: o mesmo motor serve a mais de 30 linguagens.
+
 - Ele tem dois modos: o de busca, que casa formas de código, e o taint, que rastreia um dado da fonte ao sumidouro, no próximo slide.
 - O ruleset tradicional para C é o pacote `r/c`. No CWE-416, a regra tradicional é a regra do pacote para ele; no 415, a linha de base é o pacote inteiro, porque a regra `double-free` sozinha pega só 4,4%.
 
