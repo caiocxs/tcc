@@ -127,7 +127,8 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 **Fala sugerida:**
 - Os objetivos estão como no texto: critérios não se ajustam depois do resultado.
 - O geral: superioridade consistente em recall e precisão em pelo menos cinco CWEs.
-- Os específicos: determinar os corner-cases, os casos extremos que mencionei, superados pela abordagem gerativa; avaliar o ganho quantitativo, em recall, precisão e F1, que é a média harmônica das duas; e determinar a viabilidade e a escalabilidade com modelos menores, em hardware local.
+- Os específicos: determinar os corner-cases, os casos extremos que mencionei, superados pela abordagem gerativa; avaliar o ganho quantitativo, em recall, precisão e F1; e determinar a viabilidade e a escalabilidade com modelos menores, em hardware local.
+- O F1 é a média harmônica entre precisão e recall: ele mede o equilíbrio entre as duas e só fica alto quando as duas são altas. Uma regra ampla, que marca tudo, pode ter recall de 100%, mas com precisão de 10% o F1 cai para 0,18.
 
 ### Slide: Hipótese (~30s)
 **No TCC:** Seção 1.3.3 (p. 17) e Seção 1.1 (p. 15).
