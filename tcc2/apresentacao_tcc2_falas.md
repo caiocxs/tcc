@@ -416,7 +416,7 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
     - um filtro, sem LLM, que mede a regra e decide se ela é aprovada.
 - "multi-agente" vale aqui num sentido restrito
   - são papéis distintos, com instruções próprias, que trocam artefatos num ciclo com retorno.
-  - O detector é uma etapa prévia; crítico e fusor são opcionais. Não há negociação, e a ordem é fixa.
+  - Detector executado uma única vez, antes do ciclo; crítico e fusor opcionais; sem negociação, etapas em ordem fixa.
 
 ### Slide: Arquitetura proposta no projeto (~40s)
 **No TCC:** Seção 3.2.1, Figura 8 (p. 42-43).
