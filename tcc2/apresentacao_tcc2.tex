@@ -962,21 +962,21 @@
   \footnotesize
   \begin{table}
   \scriptsize
-  \begin{tabular}{lcccc}
+  \begin{tabular}{L{1.9cm}>{\centering\arraybackslash}p{1.3cm}>{\centering\arraybackslash}p{1.7cm}>{\centering\arraybackslash}p{1.8cm}>{\centering\arraybackslash}p{2.3cm}>{\centering\arraybackslash}p{2.1cm}}
   \toprule
-  \textbf{Comb., CWE} & \textbf{Execuções} & \textbf{\textit{Tokens}/exec.} & \textbf{s/mil \textit{tokens} saída} & \textbf{\textit{Tokens}/aprovação} \\
+  \textbf{Combinação, CWE} & \textbf{Execuções} & \textbf{\textit{Tokens} por execução} & \textbf{Total de \textit{tokens}} & \textbf{Segundos por mil \textit{tokens} de saída} & \textbf{\textit{Tokens} por regra aprovada} \\
   \midrule
-  C, todos & 190 & 14.688 & 93 & sem aprovação \\
-  D, CWE-416 & 261 & 18.143 & 126 & 1.183.835 \\
-  D, todos & 409 & 17.048 & 131 & 1.743.173 \\
-  E, CWE-416 & 60 & 22.545 & 118 & sem aprovação \\
-  F, CWE-416 & 15 & 11.526 & 54 & sem aprovação \\
+  C, todos & 190 & 14.688 & 2.790.720 & 93 & sem aprovação \\
+  D, CWE-416 & 261 & 18.143 & 4.735.323 & 126 & 1.183.835 \\
+  D, todos & 409 & 17.048 & 6.972.632 & 131 & 1.743.173 \\
+  E, CWE-416 & 60 & 22.545 & 1.352.700 & 118 & sem aprovação \\
+  F, CWE-416 & 15 & 11.526 & 172.890 & 54 & sem aprovação \\
   \bottomrule
   \end{tabular}
   \end{table}
   \begin{itemize}
     \item 83\% a 88\% dos \textit{tokens} são de entrada: cada correção reenvia a documentação, o \textit{template}, a regra anterior e o retorno do \textit{gate}.
-    \item D, CWE-416: \textbf{1,2 milhão de \textit{tokens}} e \textbf{6,5 horas} por aprovação.
+    \item D, CWE-416: \textbf{1,2 milhão de \textit{tokens}} e \textbf{6,5 horas} por aprovação, 4 de 261 execuções.
     \item Parte dos \textit{tokens} de entrada é estimada: a estimativa cobre cerca de metade das células da tabela.
   \end{itemize}
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.9 (Tabela 15).}
