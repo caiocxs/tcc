@@ -905,8 +905,10 @@
 \end{frame}
 
 \begin{frame}{A lição metodológica das repetições}
-  \begin{center}
-  \resizebox{!}{0.36\textheight}{%
+  \begin{columns}[c]
+  \begin{column}{0.60\textwidth}
+  \centering
+  \resizebox{!}{0.65\textheight}{%
 \begin{tikzpicture}[x=1.6cm, y=0.055cm]
     % grade e eixo Y (0 a 100)
     \foreach \v in {0,20,40,60,80,100} {
@@ -915,8 +917,9 @@
     }
     \draw[black, line width=0.5pt] (0.4,0) -- (0.4,100);
     \draw[black, line width=0.5pt] (0.4,0) -- (5.6,0);
-    \node[font=\footnotesize, rotate=90, anchor=south] at (-0.15,50) {\textit{Recall} (\%)};
+    \node[font=\footnotesize, rotate=90, anchor=south] at (-0.15,50) {\textit{Recall} do CWE-415 (\%)};
     \node[font=\footnotesize, anchor=north] at (3,-10) {Semente de particionamento};
+    \node[font=\small\bfseries, anchor=south] at (3,103) {CWE-415: \textit{recall} médio por semente};
     % barras: semente / recall / rótulo
     \foreach \s/\r/\lab in {1/63.8/{63,8}, 2/64.8/{64,8}, 3/47.3/{47,3}, 4/43.3/{43,3}, 5/76.3/{76,3}} {
         \fill[gray!45] (\s-0.28,0) rectangle (\s+0.28,\r);
@@ -930,13 +933,17 @@
     \draw[black, dotted, line width=1pt] (0.4,28.7) -- (5.6,28.7);
     \node[font=\scriptsize, anchor=west, align=left] at (5.62,28.7) {pacote \texttt{r/c}\\(28,7\%)};
 \end{tikzpicture}}
-  \end{center}
+  \end{column}
+  \begin{column}{0.38\textwidth}
   \begin{itemize}
     \scriptsize
-    \item As duas primeiras sementes sugeriam um resultado estável; com cinco, a amplitude é de 33 pontos.
+    \setlength{\itemsep}{6pt}
+    \item No CWE-415, as duas primeiras sementes sugeriam um resultado estável; com cinco, a amplitude é de 33 pontos.
     \item Com poucas repetições, um resultado engana: a variação pode ser do tamanho do efeito de um mecanismo.
-    \item No CWE-416, reexecutadas com a mesma semente, as aprovações mudaram de dobra; em \texttt{pairs}, a semente 1 caiu de 2 dobras aprovadas para 0.
+    \item Outro exemplo, no CWE-416: reexecutadas com a mesma semente, as aprovações mudaram de dobra; em \texttt{pairs}, a semente 1 caiu de 2 dobras aprovadas para 0.
   \end{itemize}
+  \end{column}
+  \end{columns}
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.4 (Figura 11: barras, \textit{recall} médio por semente; linha, piso do \textit{gate}).}
 \end{frame}
 
@@ -1171,6 +1178,32 @@
   \end{tabular}
   \end{table}
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.5 (Tabela 10).}
+\end{frame}
+
+\begin{frame}{Reserva: modo de exemplos \texttt{findings} (padrão)}
+  \begin{itemize}
+    \item O \textbf{modo de exemplos} (\texttt{example\_mode}) define o que é mostrado ao gerador antes de escrever a regra;
+    \begin{itemize}
+      \item Tendo quatro valores: \texttt{findings}, \texttt{pairs}, \texttt{graph} e \texttt{none}.
+    \end{itemize}
+    \item Em \texttt{findings}, o gerador recebe o relatório textual de um \textbf{detector inicial}, em linguagem natural, onde acredita haver o defeito.
+    \item Foi o modo padrão, usado nas primeiras rodadas experimentais, antes de qualquer alternativa ser testada.
+    \item Limitação observada: a descrição é apenas textual, não apontando as linhas exatas do código envolvidas no defeito.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Reserva: modo de exemplos \texttt{pairs}}
+  \begin{itemize}
+    \item O gerador recebe, lado a lado, o par de código do próprio Juliet Test Suite.
+    \item É o parâmetro da \textbf{única configuração de geração por LLM aprovada pelo \textit{gate}} com o critério de código real (Combo D, \texttt{template}, CWE-416).
+    \item Vantagem sobre \texttt{findings}:
+    \begin{itemize}
+      \item Mostra ao modelo não só onde está o defeito;
+      \item Mas também o que o diferencia do código seguro equivalente.
+    \end{itemize}
+  \end{itemize}
+  \vfill
+  {\tiny\itshape CWE-416: Uso Após Liberação (\textit{Use After Free}).\par}
 \end{frame}
 
 \end{document}

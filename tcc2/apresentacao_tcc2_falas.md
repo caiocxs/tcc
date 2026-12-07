@@ -698,9 +698,9 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "mínimo do *gate* (50%) [...] pacote `r/c` (28,7%)" (Figura 11, p. 58)
 
 **Fala sugerida:**
-- No gráfico, o recall médio de cada semente no CWE-415. As duas primeiras deram 63,8% e 64,8%. Pareciam estáveis. Com cinco, a amplitude foi de 33 pontos.
+- Este gráfico é do CWE-415. Cada barra é o recall médio de uma semente; a linha tracejada é o mínimo do gate, 50%, e a pontilhada é o pacote r/c, 28,7%. As duas primeiras deram 63,8% e 64,8%. Pareciam estáveis. Com cinco, a amplitude foi de 33 pontos.
 - Com poucas repetições, um resultado engana.
-- No CWE-416, reexecutadas com a mesma semente, as aprovações mudaram de dobra; em `pairs`, a semente 1 caiu de duas para nenhuma.
+- Um segundo exemplo, agora no CWE-416: reexecutadas com a mesma semente, as aprovações mudaram de dobra; em `pairs`, a semente 1 caiu de duas para nenhuma.
 
 ### Slide: Modo de exemplos `graph` (~45s)
 **No TCC:** Seção 3.2.4 (p. 47-49) e Seção 3.4.5, item (v), Tabela 9 (p. 60-61).
@@ -850,6 +850,31 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
   > "O detector usou o Qwen2.5-Coder-3B na quantização Q4_K_M." (Seção 3.2.5, p. 49)
   > "As combinações G, H e I, com modelos remotos acessados por API (Groq, Gemini e OpenRouter), foram sondagens isoladas" (Seção 3.2.5, p. 49)
   - Resposta: são seis combinações locais, de A a F, do Qwen2.5-Coder-3B ao Qwen3-Coder-30B-A3B, com o Phi-4-mini na F. O detector é sempre o Qwen2.5-Coder-3B. G, H e I foram sondagens remotas por API.
+
+### Slide: Reserva: modo de exemplos findings (padrão) (~30s)
+**No TCC:** Seção 3.2.2 "Arquitetura efetivamente implementada" (p. 42-45) + Seção 3.2.4 "O analisador de grafos de eventos" (p. 47-49).
+> "o parâmetro de modo de exemplos (`example_mode`), que determina o que é mostrado ao gerador: os achados do detector (`findings`, padrão), pares de código vulnerável/seguro do *dataset* (`pairs`), achados da análise de grafos de eventos (`graph`) ou nenhum exemplo (`none`)." (3.2.2, p. 45)
+> "testar se seus achados [...] constituiriam exemplos de treinamento de maior qualidade para o gerador do que os achados, predominantemente textuais, do detector inicial de 3 bilhões de parâmetros." (3.2.4, p. 47)
+
+**Fala sugerida:**
+- O modo de exemplos define o que eu mostro para o gerador antes de pedir a regra, tem quatro valores: findings, pairs, graph e none.
+
+- findings é o padrão: o gerador recebe o relatório textual de um detector inicial, um modelo menor, de 3 bilhões de parâmetros, descrevendo em linguagem natural onde ele acha que está o defeito.
+
+- Foi o modo usado nas primeiras rodadas, antes de eu testar qualquer alternativa.
+
+- O problema é que essa descrição é só texto, não aponta as linhas exatas do código envolvidas.
+
+### Slide: Reserva: modo de exemplos pairs (~30s)
+**No TCC:** Seção 3.3.4 "Revisão da configuração de referência e rodada final (CWE-416 e CWE-415)" (p. 54).
+> "um levantamento das mais de cem execuções de validação cruzada feitas até então mostrou que uma única configuração de geração por LLM havia sido aprovada pelo *gate* com o critério de código real: a combinação D, formato `template`, com `example_mode=pairs`, no CWE-416" (Seção 3.3.4, p. 54)
+
+**Fala sugerida:**
+- Em pairs, o gerador recebe, lado a lado, o próprio par de código do Juliet: a versão vulnerável e a versão corrigida do mesmo trecho.
+
+- É o parâmetro da única configuração que conseguimos aprovar pelo Gate com o critério de código real.
+
+- A vantagem sobre o findings é mostrar para o modelo não só onde está o defeito, mas o que diferencia o código com bug do código seguro.
 
 ---
 
