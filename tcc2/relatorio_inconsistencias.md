@@ -319,3 +319,11 @@ Edição pontual autorizada pelo autor (TCC normalmente congelado).
 - Corrigido na frase nova da Seção 4.3: `\textit{tokens}` havia sido gravado com um caractere de tabulação no lugar de `\t`, e o PDF imprimia "extittokens"; agora imprime "tokens" em itálico.
 - Por decisão do autor, a meia frase acrescentada ao item (iv) da Seção 4.4 foi removida; a linha voltou a ser idêntica à de HEAD.
 - Recompilado: 83 páginas, sem referências indefinidas, sem *Overfull* novo (os dois existentes, linhas 1068 a 1101 e 1318, são anteriores). Em relação ao PDF anterior às edições, diferem as p. 76 a 79 impressas e a p. 81 (só a data de `\today`).
+
+### Definição de "variante de fluxo" (2026-12-07)
+
+- **Problema:** o termo "variante de fluxo" era usado desde a legenda da figura da Seção 3.2.2 (linha 1164 após a edição) e nas Seções 3.2.4, 4.x e 5 sem definição.
+- **Correção (autorizada pelo autor):** um parágrafo acrescentado ao fim da Seção do Juliet Test Suite (`sec:juliet`, linhas 829 e 830, p. 32 impressa) define variante funcional e variante de fluxo e resume os grupos de variantes. Nenhum outro trecho foi alterado.
+- **Fontes:** comentário `Flow Variant: NN ...` no cabeçalho de cada arquivo do Juliet (`SemGrep-MultiAgent/datasets/juliet/CWE415_Double_Free/s01`); números de variante e variantes funcionais presentes em `datasets/juliet/*`; extração do número em `src/pipeline/split.py` (`flow_variant`, regex `_(\d+)[a-z]?_(?:bad|good)$`).
+- **Observações, sem alteração:** na linha 1984 (antes 1982), os intervalos "41 a 45" e "61 a 68" incluem nominalmente as variantes 43 e 62, que não existem nos casos C usados (as contagens continuam corretas); e a variante 34 (união) está, segundo o cabeçalho do Juliet, dentro da mesma função, embora apareça no grupo das que não cabem em uma função (a frase continua correta porque o grupo inclui "uniões").
+- **Paginação:** continua com 83 páginas. O texto passa a diferir a partir da p. 32 impressa; a redistribuição termina na p. 41; as p. 42 a 79 não mudaram; nas p. 80 a 82 (referências) mudam apenas números de página das citações reversas; nas listas de figuras e tabelas mudam os números de página. Sem referências indefinidas e sem *Overfull* novo.

@@ -495,10 +495,16 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "Um alerta dentro de uma função cujo nome indica o código vulnerável (*bad*) conta como verdadeiro positivo em qualquer linha dessa função, e não apenas na linha do defeito" (Seção 2.2.4.4, p. 33)
 
 **Fala sugerida:**
-- A avaliação é por validação cruzada: as variantes de fluxo do Juliet são divididas em cinco grupos, e em cada dobra a regra é sintetizada com quatro grupos e testada no quinto. Uma dobra aprovada é uma execução cuja regra passou. Cada dobra é uma síntese completa, com o próprio gate.
+- A avaliação é por validação cruzada: 
+  - As variantes de fluxo do Juliet são divididas em cinco grupos,
+  - Variantes sendo as formas de implementar a cwe, em uma ou mais funcoes, arquivos, etc;
+  - Em cada dobra a regra é sintetizada com quatro grupos e testada no quinto. 
+  - Uma dobra aprovada é uma execução cuja regra passou. 
 - O git/git também é dividido: 70% para o treino, que decide a aprovação, e 30% para o teste.
-- Cada configuração teve até cinco sementes, os valores que fixam os sorteios. A semente muda a partição, os exemplos e a divisão do git/git.
-- E, como é usual no Juliet, um alerta em qualquer linha da função vulnerável conta como acerto. Isso favorece regras amplas, então o recall só vale junto com zero falsos positivos e ruído baixo.
+- Cada configuração teve até cinco sementes, os valores que fixam os sorteios.
+  - A semente muda a partição, os exemplos e a divisão do git/git.
+- E, como é usual no Juliet, um alerta em qualquer linha da função vulnerável conta como acerto. 
+- Isso favorece regras amplas, então o recall só vale junto com zero falsos positivos e ruído baixo.
 
 ### Slide: Ambiente experimental e dados (~50s)
 **No TCC:** Seção 3.3.1, Tabelas 5 e 6 (p. 51-52), e Seção 4.2 (p. 75).
