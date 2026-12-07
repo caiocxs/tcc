@@ -652,15 +652,6 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - Só com o `guard`, os falsos positivos caíram para 12 a 216, mas o total de dobras aprovadas empatou com a configuração sem ele.
 - A dobra aprovada teve 57% de recall e 0,03 a 0,04 alerta por mil linhas: passou por ser a mais silenciosa.
 
-### Slide: CWE-416: falsos positivos por configuração (~20s)
-**No TCC:** Seção 3.4.3, Figura 10 (p. 57).
-> "Falsos positivos no conjunto de teste, por semente (soma das cinco dobras; escala logarítmica)" (Figura 10, p. 57)
-> "porém às custas de um aumento severo de ruído (619 a 799 falsos positivos; 25,6 a 47,3 alertas por KLOC no mundo real), não resultando em nenhuma dobra aprovada." (Seção 3.4.3, p. 57)
-> "semente com dobra aprovada" (Figura 10, p. 57)
-
-**Fala sugerida:**
-- O mesmo em gráfico, em escala logarítmica: o `project_apis` empurra os falsos positivos para centenas, e os círculos cheios são as sementes com dobra aprovada.
-
 ### Slide: CWE-416: a regra aprovada supera a tradicional no Juliet (~1,5 min)
 **No TCC:** Seção 3.4.6 (p. 64-66), Tabela 11 (p. 65) e Seção 4.1 (p. 73).
 > "*recall* de 52,2% contra 17,4% e precisão de 100% contra 66,7% (F1 de 0,69 contra 0,276)" (Seção 4.1, p. 73)
@@ -676,7 +667,8 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 
 **Fala sugerida:**
 - Este é o resultado central.
-- A regra tradicional do SemGrep para uso após liberação tem recall de 17,4%; o pacote `r/c` inteiro, 29%. Com precisão de 66,7% e 36%, e F1 de 0,276 e 0,321.
+- A regra tradicional do SemGrep para uso após liberação tem recall de 17,4%; 
+- O pacote `r/c` inteiro, 29%.
 - As regras sintetizadas, na média por semente, vão de 89,2 a 100% de recall, mas essas médias incluem regras reprovadas.
 - A regra que o gate aprovou, no mesmo conjunto de 138 casos, pega 52,2% sem nenhum falso positivo, com F1 de 0,69.
 - O teste de McNemar, que compara os casos que só uma das regras detecta, dá p da ordem de 10 a menos 8 contra a regra isolada e 0,001 contra o pacote.
