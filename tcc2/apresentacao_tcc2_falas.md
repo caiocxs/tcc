@@ -733,7 +733,6 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - No CWE-415, a regra natural tem a fonte e o sumidouro iguais: `free(p)`. O SemGrep tem uma opção, o `by-side-effect`, com dois valores.
   - Com `true`, que é o que as regras geradas usaram, o próprio `free` que serviu de fonte já conta como uso; então todo `free` vira alerta, mesmo sem liberação dupla.
   - Com `only`, o primeiro `free` não conta, e só um segundo `free` dispara o alerta: a precisão vai a 95%, mas o recall cai para 41,9%, porque o motor gratuito só enxerga uma função por vez.
-  - E o gerador nunca teve como chegar ao `only`: a documentação que ele recebeu só mostrava o `true`.
 - No 401 e no 476, a condição é sobre caminhos: liberar em todos até a saída, ou testar o nulo antes do uso. Esses dois são limites da linguagem.
 
 ### Slide: Um argumento, não uma prova (~1 min)
