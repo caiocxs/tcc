@@ -744,11 +744,12 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "no CWE-401 duas dobras chegaram a 61% e 65% de *recall* com ruído baixo no código real e reprovaram pelos falsos positivos no Juliet" (Seção 3.4.5, p. 63)
 
 **Fala sugerida:**
-- Três métodos de busca falharam pela mesma causa em cada CWE: o LLM; um gerador determinístico, que combina padrões dos achados do grafo; e uma regra compilada direto do grafo.
+- Três métodos de busca falharam pela mesma causa em cada CWE: 
+    - o LLM; 
+    - um gerador determinístico, que combina padrões dos achados do grafo; 
+    - e uma regra compilada direto do grafo.
 - O que eles têm em comum é o destino, uma regra SemGrep. Por isso o limite parece estar no destino, a linguagem e o motor do SemGrep, e não na busca.
-- Mas é um argumento apoiado em tentativas que falharam, e o CWE-415 recomenda cautela: atribuí de início à linguagem, e a condição era expressável.
 - No CWE-401, duas dobras chegaram a 61% e 65% com ruído baixo, mas reprovaram por falsos positivos no Juliet.
-- Por isso falo em causa provável, e não em prova.
 
 ---
 
@@ -765,7 +766,8 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 
 **Fala sugerida:**
 - Cada execução usa de 15 a 20 mil tokens, de 83% a 88% de entrada, porque cada correção reenvia a documentação do SemGrep, o template, a regra anterior e o retorno do gate.
-- Na combinação D, no CWE-416, foram 4 aprovações em 261 execuções: cerca de 1,2 milhão de tokens e 6,5 horas por aprovação. E as quatro são a mesma regra em comportamento: o processo chegou a uma única regra distinta. As combinações C, E e F não tiveram aprovação.
+- Na combinação D, no CWE-416, foram 4 aprovações em 261 execuções: cerca de 1,2 milhão de tokens e 6,5 horas por aprovação. 
+  - E as quatro são a mesma regra em comportamento: o processo chegou a uma única regra distinta. As combinações C, E e F não tiveram aprovação.
 - Esse custo é pago uma vez: depois, a regra roda no SemGrep sem LLM. Parte dos tokens de entrada é estimada; a estimativa cobre cerca de metade das células da tabela.
 
 ### Slide: Ameaças à validade (~1,3 min)
@@ -782,8 +784,8 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 
 **Fala sugerida:**
 - Escolhi a melhor configuração depois de ver os resultados; as sementes posteriores confirmam só em parte. Não havia conjunto de validação nem correção para comparações múltiplas.
-- Os limiares do gate foram fixados por mim, sem calibração, e uma regra chegou a ser aprovada antes de o critério de código real existir.
 - A métrica conta acerto em qualquer linha da função vulnerável, e não na linha do defeito.
+- Os três limites do gate, 50% de recall, zero falso positivo no Juliet e no máximo 0,1 alerta por mil linhas no git/git, fui eu que fixei,  .
 - A variante funcional aparece em treino e teste, o que pode deixar o teste otimista.
 - As regras só foram medidas no Juliet e em um repositório de negativos. Fiz um teste pequeno com 16 commits de correção do git/git: duas regras anteriores às aprovadas não foram melhores do que o acaso, e as aprovadas não foram testadas em bugs reais.
 - E o que se reproduz é "a semente tem alguma dobra aprovada", não "esta dobra é aprovada".
