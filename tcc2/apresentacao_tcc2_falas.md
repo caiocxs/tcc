@@ -503,9 +503,10 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
   - Uma dobra aprovada é uma execução cuja regra passou. 
 - O git/git também é dividido: 70% para o treino, que decide a aprovação, e 30% para o teste.
 - Cada configuração teve até cinco sementes, os valores que fixam os sorteios.
-  - A semente muda a partição, os exemplos e a divisão do git/git.
-- E, como é usual no Juliet, um alerta em qualquer linha da função vulnerável conta como acerto. 
+  - A semente muda a partição dos grupos, os exemplos e a divisão do git/git.
+- E no ambiente de teste,um alerta em qualquer linha da função vulnerável conta como acerto. 
 - Isso favorece regras amplas, então o recall só vale junto com zero falsos positivos e ruído baixo.
+- Ruído baixo sendo o FP no repositorio.
 
 ### Slide: Ambiente experimental e dados (~50s)
 **No TCC:** Seção 3.3.1, Tabelas 5 e 6 (p. 51-52), e Seção 4.2 (p. 75).

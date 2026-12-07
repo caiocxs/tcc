@@ -700,8 +700,12 @@
     \end{itemize}
     \footnotesize
     \item O \textit{git/git} também é dividido: 70\% para o treino (decide a aprovação) e 30\% para o teste.
-    \item Cada configuração repetida com até \textbf{5 sementes} (o valor que fixa os sorteios); a semente muda a partição, os exemplos e a divisão do \textit{git/git}.
-    \item \textbf{Como o \textit{recall} é contado}: por caso de teste; um alerta em qualquer linha da função vulnerável conta como acerto, e não só na linha do defeito.
+    \item Cada configuração repetida com até \textbf{5 sementes}; 
+    \begin{itemize}
+      \footnotesize
+      \item A semente muda a partição dos grupos, os exemplos e a divisão do \textit{git/git}.
+    \end{itemize}
+    \item Para os casos de teste; um alerta em qualquer linha da função vulnerável conta como acerto, e não só na linha do defeito.
     \item Isso favorece regras amplas: o \textit{recall} só vale junto com zero falsos positivos e ruído baixo.
   \end{itemize}
   \fonte{Elaborado pelo autor (2026). TCC, Seções 2.2.4.4 e 3.2.6.}
@@ -738,8 +742,12 @@
     \end{tabular}
   \end{columns}
   \vspace{0.3cm}
-  \footnotesize Arquivos do Juliet: vulneráveis + corrigidos (um caso pode ocupar mais de um arquivo). O modelo de 30B (16,4 GB) não cabe na placa: só 10 de 48 camadas vão para a GPU (\textit{offload} parcial).
-  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.3.1 (Tabelas 5 e 6).}
+  \begin{itemize}
+    \footnotesize 
+    \item Arquivos do Juliet: vulneráveis + corrigidos (um caso pode ocupar mais de um arquivo). 
+    \item O modelo de 30B (16,4 GB) não cabe na placa: só 10 de 48 camadas vão para a GPU (\textit{offload} parcial).
+  \end{itemize}
+    \fonte{Elaborado pelo autor (2026). TCC, Seção 3.3.1 (Tabelas 5 e 6).}
 \end{frame}
 
 % ---------------------------------------------------------------
