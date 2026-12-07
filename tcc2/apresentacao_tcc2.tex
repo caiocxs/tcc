@@ -883,10 +883,10 @@
   \end{table}
   \begin{itemize}
     \footnotesize
-    \item Mesmo conjunto de 138 casos para todas as linhas de base.
-    \item Somente a regra aprovada detecta 64 casos e somente a tradicional detecta 16 casos.
+    \item Mesmo conjunto de 138 casos.
+    \item Somente a regra aprovada detecta 64 casos.
+    \item Somente a tradicional detecta 16 casos.
     \item Ponteiro desreferenciado passado para uma função em outro arquivo.
-    \item O 52,2\% foi medido no conjunto inteiro, que inclui as variantes de treino de cada regra; no teste isolado da própria dobra: 57,1\% em três regras e 30,8\% em uma, todas sem falso positivo.
     \item A comparação mede só o Juliet, e não o ruído em código real.
   \end{itemize}
   \vspace{0.25cm}
@@ -934,27 +934,9 @@
   \end{itemize}
   \end{column}
   \end{columns}
+  \vfill
+  {\tiny\itshape CWE-415: liberação dupla (\textit{double free}); CWE-416: uso após liberação (\textit{use-after-free}).\par}
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.4 (Figura 11: barras, \textit{recall} médio por semente; linha, piso do \textit{gate}).}
-\end{frame}
-
-\begin{frame}{Modo de exemplos \texttt{graph}: mais abrangente, não mais silencioso}
-  \footnotesize
-  O analisador de grafos aponta as duas linhas exatas do defeito (liberação e uso). Efeito no CWE-416, combinação D:
-  \begin{table}
-  \small
-  \begin{tabular}{lcc}
-  \toprule
-  \textbf{Métrica} & \textbf{Achados do detector} & \textbf{Achados do grafo} \\
-  \midrule
-  \textit{Recall} & 71,6\% & 91,6\% \\
-  Precisão & 89,4\% & 69,8\% \\
-  FP (Juliet, média por dobra) & 9,0 & 29,4 \\
-  Alertas/KLOC (\textit{git/git}) & 2,53 & 4,76 \\
-  \bottomrule
-  \end{tabular}
-  \end{table}
-  O achado diz \textit{onde} está o defeito, mas não ensina o modelo a excluir a própria linha da liberação.
-  \fonte{Elaborado pelo autor (2026). TCC, Seções 3.2.4 e 3.4.5 (Tabela 9).}
 \end{frame}
 
 \begin{frame}{Por que os outros CWEs não passaram}
@@ -962,7 +944,9 @@
   Dois tipos de limite do SemGrep: da \textbf{linguagem} (dá para \textit{escrever} a condição?) e do \textbf{motor} (ele consegue \textit{calcular} a condição escrita?).
   \begin{itemize}
     \item \textbf{CWE-457} (motor): o \textit{taint} não parte de declaração sem valor; uma regra de busca escrita à mão chega a $\approx$31\%.
-    \item \textbf{CWE-415} (motor): as regras geradas usam \texttt{true}, que marca a própria ocorrência; a mesma regra escrita à mão com \texttt{true} marca todo \texttt{free}: 83,8\% de \textit{recall} e 6,42 alertas/KLOC, da ordem dos 6,7 das sintetizadas. Com \texttt{only}, a condição é \textbf{expressável} e precisa (95\%), mas o motor vê uma função por vez: 41,9\% de \textit{recall}.
+    
+    \item \textbf{CWE-415} (motor): as regras geradas usam \texttt{by-side-effect: true}, que marca a própria ocorrência. Com \texttt{by-side-effect: only}, a condição é \textbf{expressável} e precisa (95\%), mas o motor vê uma função por vez: 41,9\% de \textit{recall}.
+    
     \item \textbf{CWE-401} (linguagem): condição sobre todos os caminhos até a saída, não entre dois pontos.
     \item \textbf{CWE-476} (linguagem): ausência de teste de nulo ao longo de um caminho.
   \end{itemize}
