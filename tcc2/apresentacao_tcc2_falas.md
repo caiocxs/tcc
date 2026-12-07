@@ -677,45 +677,12 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - Para saber se essa diferença pode ser acaso, usei o teste de McNemar exato. Ele olha só os casos em que as duas regras discordam. Se as duas fossem igualmente boas, essa discordância ficaria perto de meio a meio.
   - Nos 138 casos, a aprovada detecta 64 que a tradicional não detecta, e a tradicional detecta 16 que a aprovada não detecta. Oito casos as duas detectam, e 50 nenhuma detecta.
   - 64 contra 16 é desequilíbrio demais para ser acaso: p de cerca de 6 vezes 10 a menos 8. Contra o pacote inteiro, 64 contra 32, com p de cerca de 0,001.
-  - Então a tradicional também ganha em alguns casos: são 16. Neles, o ponteiro já liberado é passado para uma função, sem ser desreferenciado ali. A tradicional alerta justamente nessa chamada; a aprovada só casa desreferência do ponteiro liberado e não pega esses casos. *(Fonte dos 16: `results/diagnostico/t10_mcnemar_416_casos.csv`, no repositório.)*
-- Esse teste sustenta só o recall dessa regra. A precisão também é maior, 100% contra 66,7%, mas não tem pares para comparar.
-- Em 16 casos, de quatro variantes de fluxo. 
-  - Doze são das variantes 63 e 64: a função libera o ponteiro e passa o endereço dele para outra função, em outro arquivo, que é quem usa. 
-  - Os outros quatro são das variantes 01 e 18, nos tipos `char` e `wchar_t`: o ponteiro liberado vai direto para a função de impressão.
+  - Então a tradicional também ganha em alguns casos: são 16. Neles, o ponteiro já liberado é passado para uma função, sem ser desreferenciado ali. A tradicional alerta justamente nessa chamada; a aprovada só casa desreferência do ponteiro liberado e não pega esses casos.
   - Nos dois casos, a tradicional alerta na chamada, e a aprovada procura uma desreferência na mesma função e não acha. 
-
-### Slide: Regra tradicional e regras sintetizadas (~30s)
-**No TCC:** Seção 3.4.6 (p. 64-65), Tabela 11 e Figura 12 (p. 65) e Seção 4.1 (p. 73).
-> "Em cada painel, a barra escura é a linha de base tradicional (no CWE-416, a regra isolada; no CWE-415, o pacote `r/c` inteiro); a faixa clara vai do menor ao maior valor da melhor configuração sintetizada entre as cinco sementes, e cada círculo é uma semente; o losango é a regra aprovada do CWE-416, avaliada sobre o mesmo conjunto que a tradicional." (Seção 3.4.6, p. 64)
-> "a regra aprovada, avaliada sobre o mesmo conjunto que a regra tradicional, a supera nas duas medidas da pergunta" (Seção 4.1, p. 73)
-> "Regra tradicional isolada* [...] 17,4% [...] 66,7% [...] 0,276" (Tabela 11, p. 65)
-> "Pacote `r/c` inteiro [...] 28,7% [...] 50,0% [...] 0,364 [...] Melhor regra sintetizada (média por semente) [...] 43,3%–76,3% [...] 41,6%–59,7% [...] 0,50–0,63" (Tabela 11, p. 65)
-> "o F1 é calculado a partir do *recall* e da precisão médios e aparece multiplicado por 100 para compartilhar a escala." (Seção 3.4.6, p. 64)
-> "Melhor regra sintetizada (média por semente) [...] 89,2%–100% [...] 56,1%–92,4% [...] 0,72–0,91 [...] Regra aprovada pelo *gate* [...] 52,2% [...] 100% [...] 0,69" (Tabela 11, p. 65)
-
-**Fala sugerida:**
-- Em gráfico, nos dois CWEs: a barra escura é a tradicional, a faixa vai da pior à melhor semente, e o losango é a regra aprovada do 416, acima da tradicional em recall e precisão.
-
-### Slide: A comparação, com as ressalvas (~1,2 min)
-**No TCC:** Seção 3.4.6 (p. 64-66), Tabela 11 (p. 65), Seção 3.4.7 (p. 68) e Seção 4.1 (p. 73-74).
-> "Como o conjunto inteiro inclui as variantes de treino de cada regra aprovada, vale notar que, no teste isolado da própria dobra, três delas detectaram 57,1% dos casos e uma 30,8%, todas sem falso positivo." (Seção 3.4.6, p. 66)
-> "O *framework* chegou a essa regra em 4 das 50 dobras dessas duas configurações." (Seção 4.1, p. 73)
-> "ela detecta exatamente os mesmos casos que uma regra escrita à mão que casa apenas desreferências do ponteiro liberado" (Seção 3.4.6, p. 66)
-> "O valor demonstrado é, portanto, o de chegar automaticamente, a partir de exemplos e sem intervenção humana, a uma regra que um especialista escreve em poucas linhas [...]" (Seção 4.1, p. 73)
-> "A comparação mede apenas o desempenho no Juliet, e não o ruído em código real exigido pelo *gate*" (Seção 3.4.6, p. 66)
-> "no CWE-415, que nunca foi aprovado, apoiada apenas pelas médias por semente, e apenas quanto a *recall* e F1-Score" (Seção 4.1, p. 74)
-> "detectam exatamente os mesmos 72 dos 138 casos do Juliet (52,2%), sem falso positivo, o mesmo conjunto de uma regra escrita à mão que casa apenas desreferências do ponteiro liberado" (Seção 4.1, p. 73)
-> "o menor valor de *recall* obtido pela configuração sintetizada (43,3%, CWE-415) ainda supera o do pacote `r/c` inteiro para o mesmo CWE (28,7%; a regra `double-free` isolada detecta 4,4%)" (Seção 3.4.6, p. 64-65)
-> "Pacote `r/c` inteiro [...] 28,7% [...] 50,0% [...] Melhor regra sintetizada (média por semente) [...] 43,3%–76,3% [...] 41,6%–59,7%" (Tabela 11, p. 65)
-
-**Fala sugerida:**
-- Agora as ressalvas, que estão no texto.
 - O conjunto inteiro inclui as variantes de treino de cada regra. 
 - No teste isolado da própria dobra, três regras tiveram 57,1% e uma 30,8%, sem falso positivo.
-- O processo chegou à regra em só 4 de 50 dobras.
-- E ela detecta os mesmos casos de uma regra de desreferência escrita à mão: o valor está em chegar a ela sem intervenção humana. São os mesmos 72 casos.
 - A comparação mede só o Juliet, não o ruído em código real.
-- No CWE-415, sem regra aprovada, as médias superam o pacote em recall e em F1, mas a precisão não supera em todas as sementes.
+
 
 ### Slide: A lição metodológica das repetições (~1,1 min)
 **No TCC:** Seção 3.4.4 (p. 58-59), Figura 11 (p. 58) e Seção 3.4.7, Tabela 13 (p. 68-69).
@@ -732,8 +699,7 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 
 **Fala sugerida:**
 - No gráfico, o recall médio de cada semente no CWE-415. As duas primeiras deram 63,8% e 64,8%. Pareciam estáveis. Com cinco, a amplitude foi de 33 pontos.
-- Com poucas repetições, um resultado engana. A variação pode ser do tamanho do efeito de um mecanismo.
-- A decomposição de variância, nas 478 dobras com regra, atribui a variação à dobra, que testa poucas variantes, e ao caminho da geração, porque o retorno do gate ao corretor varia entre execuções; não à semente em si.
+- Com poucas repetições, um resultado engana.
 - No CWE-416, reexecutadas com a mesma semente, as aprovações mudaram de dobra; em `pairs`, a semente 1 caiu de duas para nenhuma.
 
 ### Slide: Modo de exemplos `graph` (~45s)

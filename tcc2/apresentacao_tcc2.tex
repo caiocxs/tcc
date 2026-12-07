@@ -895,24 +895,13 @@
     \footnotesize
     \item Mesmo conjunto de 138 casos para todas as linhas de base.
     \item Somente a regra aprovada detecta 64 casos e somente a tradicional detecta 16 casos.
-    \item Ponteiro desreferenciado passado para uma função.
-    \item McNemar exato, só sobre os casos em que as regras discordam: 64 só a aprovada detecta, 16 só a tradicional ($p \approx 6\times10^{-8}$); contra o pacote inteiro, 64 contra 32 ($p \approx 0{,}001$).
+    \item Ponteiro desreferenciado passado para uma função em outro arquivo.
+    \item O 52,2\% foi medido no conjunto inteiro, que inclui as variantes de treino de cada regra; no teste isolado da própria dobra: 57,1\% em três regras e 30,8\% em uma, todas sem falso positivo.
+    \item A comparação mede só o Juliet, e não o ruído em código real.
   \end{itemize}
   \vspace{0.25cm}
   {\scriptsize *\texttt{c.lang.security.function-use-after-free}.\par}
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.6 (Tabela 11); pacote \texttt{r/c} obtido em 29/11/2026.}
-\end{frame}
-
-\begin{frame}{A comparação, com as ressalvas}
-  \footnotesize
-  \begin{itemize}
-    \item O 52,2\% foi medido no conjunto inteiro, que inclui as variantes de treino de cada regra; no teste isolado da própria dobra: 57,1\% em três regras e 30,8\% em uma, todas sem falso positivo.
-    \item O processo chegou à regra em \textbf{4 de 50 dobras}.
-    \item Ela detecta os mesmos 72 casos que uma regra de desreferência escrita à mão: o valor está em chegar a ela automaticamente.
-    \item A comparação mede só o Juliet, e não o ruído em código real.
-    \item CWE-415, sem regra aprovada: médias de 43,3 a 76,3\% de \textit{recall} contra 28,7\% do pacote inteiro (4,4\% da regra \texttt{double-free} isolada) e F1 de 0,50 a 0,63 contra 0,364; a precisão, de 41,6 a 59,7\%, não supera os 50,0\% do pacote em todas as sementes.
-  \end{itemize}
-  \fonte{Elaborado pelo autor (2026). TCC, Seções 3.4.6 e 3.4.7.}
 \end{frame}
 
 \begin{frame}{A lição metodológica das repetições}
@@ -946,7 +935,6 @@
     \scriptsize
     \item As duas primeiras sementes sugeriam um resultado estável; com cinco, a amplitude é de 33 pontos.
     \item Com poucas repetições, um resultado engana: a variação pode ser do tamanho do efeito de um mecanismo.
-    \item Pela decomposição de variância (reserva), a causa é a dobra, que testa poucas variantes, e o caminho da geração: o retorno do \textit{gate} ao corretor varia entre execuções. Não é a semente em si.
     \item No CWE-416, reexecutadas com a mesma semente, as aprovações mudaram de dobra; em \texttt{pairs}, a semente 1 caiu de 2 dobras aprovadas para 0.
   \end{itemize}
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.4 (Figura 11: barras, \textit{recall} médio por semente; linha, piso do \textit{gate}).}
