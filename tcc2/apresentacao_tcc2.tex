@@ -546,7 +546,6 @@
 \begin{frame}{Ferramenta: SemGrep}
   \footnotesize
   \begin{itemize}
-    \item Dois modos: \textbf{busca}, que casa formas de código, e \textbf{\textit{taint}}, que rastreia um dado da fonte ao sumidouro.
     \item Possuem \textit{ruleset} público/comunitário, e é esse conjunto que este trabalho chama de ``regra tradicional''.
     \item \textit{Ruleset} tradicional para C: o pacote \texttt{r/c}. 
     \item Apenas a \textbf{CWE-416} e \textbf{CWE-415} têm regra tradicional direta.
@@ -572,10 +571,10 @@
   \begin{columns}[T]
     \column{0.52\textwidth}
     \begin{itemize}
-      \item \textbf{Fonte}: onde o dado passa a ser ``contaminado''.
-      \item \textbf{Sumidouro}: onde o uso desse dado é perigoso; o alerta sai aqui.
-      \item \textbf{Desinfetante}: onde a contaminação termina. \cit{Semgrep, 2026c}
-      \item \texttt{by-side-effect}: a própria variável fica contaminada, como em \texttt{free(p)}. \cit{Semgrep, 2026a}
+      \item \textbf{Fonte}: dado ``contaminado''.
+      \item \textbf{Sumidouro}: uso do dado perigoso; o alerta sai aqui.
+      \item \textbf{Desinfetante}: contaminação termina. \cit{Semgrep, 2026c}
+      \item \texttt{by-side-effect}: própria variável fica contaminada, como em \texttt{free(p)}. \cit{Semgrep, 2026a}
       \item Com \texttt{true}, a ocorrência da fonte também conta; 
       \item Com \texttt{only}, só as seguintes.
     \end{itemize}
