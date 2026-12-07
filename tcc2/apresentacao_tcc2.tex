@@ -704,8 +704,6 @@
       \item As variantes de fluxo do Juliet são divididas em 5 grupos;
       \item Em cada \textbf{dobra}, a regra é sintetizada com quatro grupos (treino) e testada no quinto.
       \item Cada dobra é uma síntese completa, com o próprio \textit{gate}.
-      \scriptsize
-      \item Variantes sendo as formas de CWEs no Juliet (arquivos, multiplas funções).
     \end{itemize}
     \footnotesize
     \item O \textit{git/git} também é dividido: 70\% para o treino (decide a aprovação) e 30\% para o teste.
@@ -754,7 +752,7 @@
   \begin{itemize}
     \footnotesize 
     \item Arquivos do Juliet: vulneráveis + corrigidos (um caso pode ocupar mais de um arquivo). 
-    \item O modelo de 30B (16,4 GB) não cabe na placa: só 10 de 48 camadas vão para a GPU (\textit{offload} parcial).
+    \item O modelo de 30B (16,4 GB) não cabe na placa, (\textit{offload} parcial).
   \end{itemize}
     \fonte{Elaborado pelo autor (2026). TCC, Seção 3.3.1 (Tabelas 5 e 6).}
 \end{frame}
@@ -792,15 +790,10 @@
   \end{tabular}
   \end{table}
   \vspace{-0.25cm}
-  \begin{itemize}\setlength{\itemsep}{0pt}\scriptsize
+  \begin{itemize}\setlength{\itemsep}{0pt}
+    \footnotesize
     \item Todas usam o mesmo modelo de detecção inicial (Qwen2.5-Coder-3B); variam só o gerador/corretor.
-    \item Mantém custo baixo para a análise completa do projeto.
-    \item Determinando áreas de possíveis \textit{bugs}.
     \item Combo D é do tipo \textit{Mixture-of-Experts}.
-    \begin{itemize}\setlength{\itemsep}{0pt}
-      \scriptsize
-      \item Entra uma fração pequena desses parâmetros entra em ação a cada token, cerca de 3 bilhões.
-    \end{itemize}
     \item Combo E: o mesmo modelo do D em todos os papéis, sem trocar o modelo na memória.
     \item Combo F: outra família (Phi-4-mini, da Microsoft), do mesmo porte do C.
   \end{itemize}
