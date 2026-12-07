@@ -703,6 +703,7 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - Um segundo exemplo, agora no CWE-416: reexecutadas com a mesma semente, as aprovações mudaram de dobra; em `pairs`, a semente 1 caiu de duas para nenhuma.
 
 
+### Slide: Por que os outros CWEs não passaram (~1,3 min)
 **No TCC:** Seção 2.2.1.7 (p. 25), Seção 3.3.2 (p. 53), Seção 3.4.1 (p. 55), Seção 3.4.5, itens (iv) a (vi) (p. 59-63), Seção 3.4.8 (p. 69-72) e Seção 4.1 (p. 74).
 > "O **limite da linguagem de padrões** é de expressividade e responde à pergunta: é possível *escrever* a condição que define a vulnerabilidade?" (Seção 2.2.1.7, p. 25)
 > "O **limite do motor de *taint*** é de capacidade de análise e responde a outra pergunta: dada uma regra que descreve a condição, o motor consegue *calculá-la*?" (Seção 2.2.1.7, p. 25)
@@ -808,7 +809,7 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 **No slide:** contato e o endereço do repositório com o código, os dados e as medições.
 *(Sem fala adicional. Pausa e espera a primeira pergunta.)*
 
-### Slides de reserva (só na arguição)
+### Respostas de reserva (sem slide; só na arguição)
 - **Critérios do gate por dobra** (Tabela 12): para "por que não passou?".
   > "416 [...] Combo D, `template`, `pairs` + `guard` [...] 25 [...] 25 [...] 8 [...] 2 [...] 2 [...] 415 [...] Combo D, `yaml`, `graph` [...] 23 [...] 17 [...] 7 [...] 4 [...] 0 [...] 476 [...] Combo D, `yaml`, `graph` [...] 10 [...] 3 [...] 5 [...] 4 [...] 0 [...] 401 [...] Combo D, `yaml`, `graph` [...] 8 [...] 2 [...] 2 [...] 7 [...] 0 [...] 457 [...] Combo C, `formsearch` [...] 6 [...] 0 [...] 4 [...] 6 [...] 0" (Tabela 12, p. 67)
   > "O *recall* não é o gargalo (25 de 25 dobras com *recall* ≥ 50%); o que falha é conjugar zero falso positivo no Juliet (8 de 25) com ruído de até 0,1 alertas por KLOC (2 de 25)." (Seção 3.4.7, p. 67)
@@ -836,31 +837,6 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
   > "As combinações G, H e I, com modelos remotos acessados por API (Groq, Gemini e OpenRouter), foram sondagens isoladas" (Seção 3.2.5, p. 49)
   - Resposta: são seis combinações locais, de A a F, do Qwen2.5-Coder-3B ao Qwen3-Coder-30B-A3B, com o Phi-4-mini na F. O detector é sempre o Qwen2.5-Coder-3B. G, H e I foram sondagens remotas por API.
 
-### Slide: Reserva: modo de exemplos findings (padrão) (~30s)
-**No TCC:** Seção 3.2.2 "Arquitetura efetivamente implementada" (p. 42-45) + Seção 3.2.4 "O analisador de grafos de eventos" (p. 47-49).
-> "o parâmetro de modo de exemplos (`example_mode`), que determina o que é mostrado ao gerador: os achados do detector (`findings`, padrão), pares de código vulnerável/seguro do *dataset* (`pairs`), achados da análise de grafos de eventos (`graph`) ou nenhum exemplo (`none`)." (3.2.2, p. 45)
-> "testar se seus achados [...] constituiriam exemplos de treinamento de maior qualidade para o gerador do que os achados, predominantemente textuais, do detector inicial de 3 bilhões de parâmetros." (3.2.4, p. 47)
-
-**Fala sugerida:**
-- O modo de exemplos define o que eu mostro para o gerador antes de pedir a regra, tem quatro valores: findings, pairs, graph e none.
-
-- findings é o padrão: o gerador recebe o relatório textual de um detector inicial, um modelo menor, de 3 bilhões de parâmetros, descrevendo em linguagem natural onde ele acha que está o defeito.
-
-- Foi o modo usado nas primeiras rodadas, antes de eu testar qualquer alternativa.
-
-- O problema é que essa descrição é só texto, não aponta as linhas exatas do código envolvidas.
-
-### Slide: Reserva: modo de exemplos pairs (~30s)
-**No TCC:** Seção 3.3.4 "Revisão da configuração de referência e rodada final (CWE-416 e CWE-415)" (p. 54).
-> "um levantamento das mais de cem execuções de validação cruzada feitas até então mostrou que uma única configuração de geração por LLM havia sido aprovada pelo *gate* com o critério de código real: a combinação D, formato `template`, com `example_mode=pairs`, no CWE-416" (Seção 3.3.4, p. 54)
-
-**Fala sugerida:**
-- Em pairs, o gerador recebe, lado a lado, o próprio par de código do Juliet: a versão vulnerável e a versão corrigida do mesmo trecho.
-
-- É o parâmetro da única configuração que conseguimos aprovar pelo Gate com o critério de código real.
-
-- A vantagem sobre o findings é mostrar para o modelo não só onde está o defeito, mas o que diferencia o código com bug do código seguro.
-
 ---
 
 ## Roteiro de arguição: perguntas prováveis da banca
@@ -868,11 +844,11 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 Ordem de prioridade. Para cada pergunta, onde está a resposta no TCC e uma resposta oral curta. Postura: ouvir a pergunta inteira, reconhecer a limitação quando ela já está no texto (citando a seção) e não defender o que o próprio TCC relativiza.
 
 1. **"O 52,2% foi medido sobre casos que a regra viu no treino?"**
-   - Onde: TCC 3.4.6 (p. 66); slide "A comparação, com as ressalvas".
+   - Onde: TCC 3.4.6 (p. 66); slide "CWE-416: a regra aprovada supera a tradicional no Juliet".
    - Resposta: "Sim. O conjunto inteiro inclui as variantes de treino, porque é o mesmo conjunto em que a regra tradicional foi medida. No teste isolado de cada dobra, três regras tiveram 57,1% e uma 30,8%, todas sem falso positivo, ainda acima dos 17,4%. Também listo como ameaça que a variante funcional aparece nos dois lados."
 
 2. **"O que há de multi-agente aqui? Não é só um laço de gerar e testar?"**
-   - Onde: TCC 3.2.2 (p. 43); slide "Método".
+   - Onde: TCC 3.2.2 (p. 43); slide "Método: DSR e multi-agente".
    - Resposta: "O termo vale num sentido restrito, que defino na Seção 3.2.2: papéis distintos, com instruções próprias, trocando artefatos num ciclo com retorno. Não há negociação nem coordenação autônoma, e a ordem é fixa. O projeto previa quatro agentes, e a implementação convergiu para dois papéis de LLM e um gate determinístico."
 
 3. **"Por que comparar só com o pacote `r/c`, e não com CPPCheck, Clang Static Analyzer, Infer ou CodeQL?"**
@@ -880,7 +856,7 @@ Ordem de prioridade. Para cada pergunta, onde está a resposta no TCC e uma resp
    - Resposta: "A pergunta de pesquisa compara com o ruleset do próprio SemGrep, porque o mesmo motor isola o efeito da regra. Reconheço que o objetivo específico 2 fala em estado da arte e que uma regra do registro é uma linha de base fraca. Comparar com ferramentas sensíveis a caminho, como CodeQL, está nos trabalhos futuros."
 
 4. **"Por que a regra isolada no CWE-416 e o pacote inteiro no CWE-415?"**
-   - Onde: TCC 3.4.6 e Tabela 11 (p. 64-65); slide da comparação.
+   - Onde: TCC 3.4.6 e Tabela 11 (p. 64-65); slide "CWE-416: a regra aprovada supera a tradicional no Juliet".
    - Resposta: "No 415, a regra double-free isolada pega só 4,4%, e quase toda a detecção do pacote vem de outras regras. A Tabela 11 traz as duas leituras para os dois CWEs. No 416, contra o pacote inteiro, são 52,2% contra 29,0%, F1 de 0,69 contra 0,321, com McNemar de p igual a cerca de 0,001."
 
 5. **"A hipótese diz 'consistentemente'. 4 de 50 dobras é consistente?"**
@@ -888,15 +864,15 @@ Ordem de prioridade. Para cada pergunta, onde está a resposta no TCC e uma resp
    - Resposta: "Não é, e digo isso na Seção 4.1. Separo o artefato do processo: a regra aprovada supera a tradicional isolada em recall, com significância no McNemar, e também em precisão, mas o processo chegou a ela em 4 de 50 dobras, então a superioridade consistente não se sustenta."
 
 6. **"Vale o custo? 1,2 milhão de tokens por uma regra que um especialista escreve em poucas linhas."**
-   - Onde: TCC 3.4.9 (p. 72), 4.1 (p. 73-74); slide "Custo".
+   - Onde: TCC 3.4.9 (p. 72), 4.1 (p. 73-74); slide "Custo em *tokens* e tempo".
    - Resposta: "No CWE-416, para um especialista, escrever à mão é mais barato, e como as quatro aprovações são a mesma regra, o custo por regra distinta é ainda maior. O valor medido é chegar a ela sem intervenção humana, em hardware local, com custo pago uma vez. Frente ao RepoAudit, que consulta o modelo a cada auditoria, o custo não se repete."
 
 7. **"Há evidência de que as regras encontram bugs reais?"**
-   - Onde: TCC 3.2.4 (p. 48-49), 4.3 (p. 77); slide "Ameaças".
+   - Onde: TCC 3.2.4 (p. 48-49), 4.3 (p. 77); slide "Ameaças à validade".
    - Resposta: "Não há. No teste com 16 commits de correção do git/git, duas regras anteriores às aprovadas não superaram o acaso, e as aprovadas não foram testadas. Com 16 commits, o teste não tem poder para uma conclusão firme. Validar as regras em outros repositórios reais é o primeiro trabalho futuro."
 
 8. **"Você escolheu a melhor configuração depois de ver o teste. Como confiar?"**
-   - Onde: TCC 4.3 (p. 76); slide "Ameaças".
+   - Onde: TCC 4.3 (p. 76); slide "Ameaças à validade".
    - Resposta: "É a principal ameaça interna, e separo o antes e o depois da escolha: as cinco sementes de pairs mais guard, inclusive as duas aprovadas, são posteriores à escolha e tiveram o protocolo registrado antes; as sementes 3 a 5 de pairs não aprovaram nada. A taxa de aprovação tende a estar superestimada, e digo isso no texto."
 
 9. **"Os limiares do gate são arbitrários?"**
@@ -908,7 +884,7 @@ Ordem de prioridade. Para cada pergunta, onde está a resposta no TCC e uma resp
     - Resposta: "O instantâneo é de um commit fixo e é assumido correto como aproximação; como todo alerta conta como ruído, a taxa é um limite superior. Os commits de correção vêm da história do projeto e só serviram para avaliação. Classificar os alertas manualmente está nos trabalhos futuros."
 
 11. **"O recall conta um alerta em qualquer linha da função. Isso não infla regras amplas?"**
-    - Onde: TCC 2.2.4.4 (p. 33); slide "Protocolo".
+    - Onde: TCC 2.2.4.4 (p. 33); slide "Protocolo de avaliação e métrica".
     - Resposta: "Infla, e por isso o recall só vale junto com zero falso positivo e ruído baixo. É a forma usual de avaliar no Juliet. A regra do 415 com by-side-effect true mostra o risco: 83,8% de recall marcando todo free."
 
 12. **"Você diz que duas sementes enganam, mas conclui sobre 401, 476 e 457 com duas."**
@@ -916,7 +892,7 @@ Ordem de prioridade. Para cada pergunta, onde está a resposta no TCC e uma resp
     - Resposta: "É justo. Para esses três, a conclusão é estrutural, não numérica: as médias ficam longe do piso, e as dobras acima de 50% têm mais de 100 falsos positivos ou pelo menos 110 alertas por mil linhas. Mais sementes dariam precisão à estimativa, mas dificilmente mudariam o diagnóstico."
 
 13. **"No CWE-401, duas dobras chegaram a 61% e 65% com ruído baixo. É mesmo limite da linguagem?"**
-    - Onde: TCC 3.4.5 (vi) (p. 63), 3.4.7 (p. 68); slide "Um argumento, não uma prova".
+    - Onde: TCC 3.4.5 (vi) (p. 63), 3.4.7 (p. 68); slide "Por que os outros CWEs não passaram".
     - Resposta: "Essas dobras reprovaram por 102 a 113 falsos positivos no Juliet. Por isso trato o limite da linguagem como causa mais provável, não como prova; construções não exploradas poderiam chegar mais perto."
 
 14. **"Por que o CWE-457 seria limite do motor, se o modo de busca evita o taint? E por que só o modelo de 4B?"**
@@ -924,11 +900,11 @@ Ordem de prioridade. Para cada pergunta, onde está a resposta no TCC e uma resp
     - Resposta: "O limite do motor é o taint não partir de uma declaração sem valor. No modo de busca, a regra escrita à mão chegou a cerca de 31%, abaixo do piso, então o formato já nascia abaixo do gate. Não testei o modelo de 30B nesse CWE; é uma lacuna, e o resultado vale para as condições avaliadas."
 
 15. **"O CWE-415 foi atribuído ao motor sem testar a edição Pro nem refazer a síntese com `only`."**
-    - Onde: TCC 3.4.8 (p. 71-72), 4.4 (p. 78); slide de reserva.
+    - Onde: TCC 3.4.8 (p. 71-72), 4.4 (p. 78); resposta de reserva "CWE-415 com `by-side-effect`" (sem slide).
     - Resposta: "Correto. A atribuição se apoia na documentação e no padrão das variantes perdidas: 100% das que cabem em uma função, 0% das que cruzam funções. Não foi confirmada com a Pro, e o gerador não conhecia a opção. Os dois testes são trabalho futuro."
 
 16. **"Os três métodos derivam do analisador de grafos. São independentes?"**
-    - Onde: TCC 3.4.5 (vi) (p. 63); slide "Um argumento, não uma prova".
+    - Onde: TCC 3.4.5 (vi) (p. 63); slide "Por que os outros CWEs não passaram".
     - Resposta: "Não totalmente, e por isso chamo de argumento. O que muda é o mecanismo: um LLM, uma busca determinística e uma compilação sem busca. E o CWE-415 mostra que o argumento pode falhar."
 
 17. **"O gate é determinístico, mas a mesma semente aprova dobras diferentes. É reprodutível?"**
