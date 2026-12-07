@@ -475,7 +475,11 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - E o corretor recebe o relatório do gate e escreve uma nova versão.
 - O corretor tenta até seis vezes. 
 - Como ele tendia a repetir a mesma regra, criei o `field_correct`, que corrige só o campo apontado.
-- O critério de aprovação é rigoroso de propósito e é decidido no treino, com três condições ao mesmo tempo: recall de pelo menos 50%, zero falsos positivos no Juliet, e no máximo 0,1 alerta por mil linhas de código no git/git, um projeto real que assumo correto. Essa taxa é o que chamo de ruído.
+- O critério de aprovação é rigoroso de propósito e é decidido no treino, com três condições ao mesmo tempo: 
+  - recall de pelo menos 50%, 
+  - zero falsos positivos no Juliet, 
+  - e no máximo 0,1 alerta por mil linhas de código no git/git, um projeto real que assumo correto. 
+- Essa taxa é o que chamo de ruído.
 
 ### Slide: Protocolo de avaliação e métrica (~1,3 min)
 **No TCC:** Seção 2.2.4.4 (p. 32-33) e Seção 3.2.6 (p. 50-51).
