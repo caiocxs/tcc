@@ -669,7 +669,12 @@
   \begin{itemize}
     \item \textbf{Gerador} (LLM): escreve a regra candidata a partir dos exemplos.
     \item \textbf{\textit{Gate}} (determinístico): valida a sintaxe, executa o SemGrep e mede.
-    \item \textbf{Corretor} (LLM): recebe o relatório do \textit{gate} e escreve uma nova versão; até 6 correções (teto empírico). A repetição da mesma regra motivou o \texttt{field\_correct}, que corrige só o campo apontado.
+    \item \textbf{Corretor} (LLM): recebe o relatório do \textit{gate} em caso de erro e escreve uma nova versão; 
+    \begin{itemize}
+      \footnotesize
+      \item Até 6 correções (teto empírico). **CORRIGIR
+      \item A repetição da mesma regra motivou o \texttt{field\_correct}, que corrige só o campo apontado.
+    \end{itemize}
     \item \textbf{Aprovação}, decidida no treino, com três critérios ao mesmo tempo:
     \begin{itemize}
       \item \textit{recall} $\geq$ 50\%;

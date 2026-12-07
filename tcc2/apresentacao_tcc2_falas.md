@@ -473,8 +473,8 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - O gerador escreve a regra a partir dos exemplos; 
 - O gate, sem LLM, valida a sintaxe, executa o SemGrep e mede; 
 - E o corretor recebe o relatório do gate e escreve uma nova versão.
-- O corretor tenta até seis vezes. 
-- Como ele tendia a repetir a mesma regra, criei o `field_correct`, que corrige só o campo apontado.
+  - O corretor tenta até seis vezes. 
+  - Como ele tendia a repetir a mesma regra, criei o `field_correct`, que corrige só o campo apontado.
 - O critério de aprovação é rigoroso de propósito e é decidido no treino, com três condições ao mesmo tempo: 
   - recall de pelo menos 50%, 
   - zero falsos positivos no Juliet, 

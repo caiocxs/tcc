@@ -298,3 +298,24 @@ Páginas impressas (índice do PDF entre parênteses):
 - 77 (78): ameaças à validade (construto e externa)
 - 80 (81): referência de Hou et al. (QRS)
 - 81 (82): só a data de acesso gerada por `\today` (não é efeito das correções)
+
+## Teto de seis correções como ameaça à validade (2026-12-07)
+
+Edição pontual autorizada pelo autor (TCC normalmente congelado).
+
+- **Seção 4.3, Validade interna** (linha 2107 do `.tex`, p. 76 a 77 impressas): ao fim do parágrafo dos limiares do *gate*, acrescentadas duas frases dizendo que o teto de seis correções foi fixado empiricamente, sem comparação entre tetos (remete à Seção 3.2.2, `sec:arquiteturaimplementada`), que duas das quatro dobras aprovadas do CWE-416 só foram aprovadas na quarta e na sexta correção, e que outro teto poderia mudar o número de aprovações e o custo em *tokens*.
+- **Seção 4.4, item (iv) dos trabalhos futuros:** sem alteração (ver nota de revisão abaixo).
+- **Dado de origem** (repositório SemGrep-MultiAgent, `logs/synthesis/D/CWE-416/`, campos `best_attempt`/`accepted`; o laço de `src/pipeline/synthesize.py` para na primeira tentativa aprovada, então `best_attempt` é a tentativa da aprovação, com 0 = geração):
+  - `pairs`, semente 1, dobra 0: `20261009-115416.json` (linhas 12038 e 12039), tentativa 6;
+  - `pairs`, semente 1, dobra 3: `20261009-123838.json` (linhas 6883 e 6884), tentativa 2;
+  - `pairs` + `guard`, semente 1, dobra 0: `20261019-231958.json` (linhas 8439 e 8440), tentativa 3;
+  - `pairs` + `guard`, semente 4, dobra 2: `20261020-023549.json` (linhas 8969 e 8970), tentativa 4.
+  - As quatro execuções de validação cruzada correspondentes estão em `logs/crossval/D/CWE-416/20261009-115416.json`, `20261019-231956.json` e `20261020-021413.json`.
+- **Paginação:** o total continua 83 páginas. As páginas impressas 1 a 75 não mudaram; o texto foi redistribuído nas p. 76 a 79 (a sobra foi absorvida no fim do Capítulo 4, na p. 79), e a p. 81 só difere pela data de acesso gerada por `\today`. Sem referências indefinidas e sem *Overfull* novo. As citações de página nas falas que apontem para as p. 76 a 79 devem ser reconferidas.
+
+### Revisão independente (2026-12-07)
+
+- Os dados da Seção 4.3 conferem com os logs (aprovações nas correções 6, 2, 3 e 4; teto efetivo de seis correções, laço `range(max_fix_attempts + 1)` que para na primeira aprovada).
+- Corrigido na frase nova da Seção 4.3: `\textit{tokens}` havia sido gravado com um caractere de tabulação no lugar de `\t`, e o PDF imprimia "extittokens"; agora imprime "tokens" em itálico.
+- Por decisão do autor, a meia frase acrescentada ao item (iv) da Seção 4.4 foi removida; a linha voltou a ser idêntica à de HEAD.
+- Recompilado: 83 páginas, sem referências indefinidas, sem *Overfull* novo (os dois existentes, linhas 1068 a 1101 e 1318, são anteriores). Em relação ao PDF anterior às edições, diferem as p. 76 a 79 impressas e a p. 81 (só a data de `\today`).
