@@ -712,11 +712,12 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "Falsos positivos (Juliet, média por dobra) [...] 9,0 [...] 29,4 [...] Alertas/KLOC (mundo real) [...] 2,53 [...] 4,76" (Tabela 9, p. 61)
 
 **Fala sugerida:**
-- O grafo aponta as duas linhas exatas do defeito.
+- graph vem de um componente à parte que construímos, sem nenhum LLM: o analisador de grafos de eventos de memória, que aponta as duas linhas exatas do defeito, a liberação e o uso.
 - Com ele, o recall do CWE-416 subiu de 72% para 92%, mas a precisão caiu de 89% para 70%, e o ruído quase dobrou. Os falsos positivos por dobra foram de 9 para 29,4.
-- O achado diz onde está o defeito, mas não ensina a excluir a própria linha da liberação: a regra ficou mais abrangente, não mais silenciosa.
+- Só que o preço foi alto: a precisão caiu de 89,4% para 69,8%, e os falsos positivos no Juliet foram de 9 para quase 30.
 
-### Slide: Por que os outros CWEs não passaram (~1,3 min)
+- 
+
 **No TCC:** Seção 2.2.1.7 (p. 25), Seção 3.3.2 (p. 53), Seção 3.4.1 (p. 55), Seção 3.4.5, itens (iv) a (vi) (p. 59-63), Seção 3.4.8 (p. 69-72) e Seção 4.1 (p. 74).
 > "O **limite da linguagem de padrões** é de expressividade e responde à pergunta: é possível *escrever* a condição que define a vulnerabilidade?" (Seção 2.2.1.7, p. 25)
 > "O **limite do motor de *taint*** é de capacidade de análise e responde a outra pergunta: dada uma regra que descreve a condição, o motor consegue *calculá-la*?" (Seção 2.2.1.7, p. 25)
@@ -729,7 +730,7 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 **Fala sugerida:**
 - Separo dois tipos de limite do SemGrep: o da linguagem, se dá para escrever a condição, e o do motor, se ele consegue calcular o que foi escrito.
 - No CWE-457, o motor taint não parte de uma variável declarada sem valor, e uma regra de busca escrita à mão chega a uns 31%.
-- No CWE-415, as regras geradas usam `true`. A mesma regra escrita à mão com `true` marca todo `free`: 83,8% de recall, mas 6,42 alertas por mil linhas, da ordem dos 6,7 das sintetizadas. Com `only`, a condição dá para escrever e a precisão vai a 95%, mas o recall cai para 41,9%, porque o motor só enxerga uma função por vez. E a documentação dada ao gerador só mostrava o `true`.
+- No CWE-415, as regras geradas usam `true`. A mesma regra escrita à mão com `true` marca todo `free`: 83,8% de recall, mas 6, com LLM chegou a 5%,42 alertas por mil linhas, da ordem dos 6,7 das sintetizadas. Com `only`, a condição dá para escrever e a precisão vai a 95%, mas o recall cai para 41,9%, porque o motor só enxerga uma função por vez. E a documentação dada ao gerador só mostrava o `true`.
 - No 401 e no 476, a condição é sobre caminhos: liberar em todos até a saída, ou testar o nulo antes do uso. Esses dois são limites da linguagem.
 
 ### Slide: Um argumento, não uma prova (~1 min)
