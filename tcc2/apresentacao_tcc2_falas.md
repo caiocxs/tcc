@@ -626,9 +626,13 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "A configuração `pairs` sem o `guard` também aprova duas de 25 dobras" (Seção 3.4.7, p. 68)
 
 **Fala sugerida:**
-- Só o CWE-416 teve regra aprovada pelo gate, em duas das cinco sementes. Foi com a combinação D, formato `template`, `pairs` com `guard`, e recall médio de 89,2 a 100%.
-- O CWE-415 teve recall alto, de 43% a 76%, mas nunca conjugado com zero falsos positivos e ruído baixo. O 401 e o 476 ficaram em torno de 25%, e o 457 em até 5%. No 415, no 401 e no 476, a melhor configuração foi a D, em `yaml`, com exemplos do grafo; no 457, a C, em `formsearch`.
-- A coluna de recall é a média das cinco dobras, incluindo as reprovadas. A dobra que de fato passou no gate teve 57%.
+- Só o CWE-416 teve regra aprovada pelo gate, em duas das cinco sementes. 
+  - Foi com a combinação D, formato `template`, `pairs` com `guard`, e recall médio de 89,2 a 100%.
+- O CWE-415 teve recall alto, de 43% a 76%, mas nunca conjugado com zero falsos positivos e ruído baixo. 
+- O 401 e o 476 ficaram em torno de 25%, e o 457 em até 5%. 
+- No 415, no 401 e no 476, a melhor configuração foi a D, em `yaml`, com exemplos do grafo; no 457, a C, em `formsearch`.
+- A coluna de recall é a média das cinco dobras, incluindo as reprovadas.
+- A dobra que de fato passou no gate teve 57%.
 
 ### Slide: CWE-416: evolução até a melhor configuração (~1 min)
 **No TCC:** Seção 3.4.3 (p. 56-58), Tabela 8 (p. 56), Figura 10 (p. 57), Seção 3.4.5 (p. 60) e Seção 3.4.7 (p. 68).
@@ -643,7 +647,8 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 
 **Fala sugerida:**
 - A configuração `pairs` já tinha recall alto, mas de 84 a 320 falsos positivos.
-- Somar `guard` e `project_apis` não mudou o recall de forma consistente e levou os falsos positivos para 600 a 800. Uma rodada dedicada isolou o `project_apis` como causa.
+- Somar `guard` e `project_apis` não mudou o recall de forma consistente e levou os falsos positivos para 600 a 800. 
+  - Uma rodada dedicada isolou o `project_apis` como causa.
 - Só com o `guard`, os falsos positivos caíram para 12 a 216, mas o total de dobras aprovadas empatou com a configuração sem ele.
 - A dobra aprovada teve 57% de recall e 0,03 a 0,04 alerta por mil linhas: passou por ser a mais silenciosa.
 

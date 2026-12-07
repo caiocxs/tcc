@@ -876,65 +876,6 @@
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.3 (Tabela 8).}
 \end{frame}
 
-\begin{frame}{CWE-416: falsos positivos por configuração}
-  \centering
-  \resizebox{\textwidth}{!}{%
-\begin{tikzpicture}[
-    x=5cm, y=1cm,
-    sem/.style={circle, draw=black, fill=white, inner sep=0pt, minimum size=5pt, line width=0.6pt},
-    apr/.style={circle, draw=black, fill=black, inner sep=0pt, minimum size=5pt, line width=0.6pt},
-    rot/.style={font=\scriptsize, inner sep=1pt}
-]
-    % eixo logarítmico: x = log10(FP) - 1, de 10 a 1000
-    \foreach \k in {0,1,2} {
-        \draw[gray!35, line width=0.4pt] (\k,-0.6) -- (\k,2.6);
-    }
-    \foreach \k in {20,30,40,50,60,70,80,90,200,300,400,500,600,700,800,900} {
-        \pgfmathsetmacro{\xx}{log10(\k)-1}
-        \draw[gray!15, line width=0.3pt] (\xx,-0.6) -- (\xx,2.6);
-        \draw[black] (\xx,-0.6) -- (\xx,-0.66);
-    }
-    \draw[black, line width=0.5pt] (0,-0.6) -- (2,-0.6);
-    \foreach \k/\lab in {0/10, 1/100, 2/1000} {
-        \draw[black] (\k,-0.6) -- (\k,-0.7) node[below, font=\footnotesize] {\lab};
-    }
-    \node[font=\footnotesize, anchor=north, align=center] at (1,-1.05)
-        {Falsos positivos no conjunto de teste, por semente\\(soma das cinco dobras; escala logarítmica)};
-    % rótulos das configurações
-    \node[anchor=east, font=\footnotesize, align=right] at (-0.05,2) {\texttt{pairs}};
-    \node[anchor=east, font=\footnotesize, align=right] at (-0.05,1) {\texttt{pairs + guard}\\\texttt{+ project\_apis}};
-    \node[anchor=east, font=\footnotesize, align=right] at (-0.05,0) {\texttt{pairs + guard}};
-    % faixas mínimo-máximo
-    \foreach \y/\lo/\hi in {2/84/320, 1/619/799, 0/12/216} {
-        \pgfmathsetmacro{\a}{log10(\lo)-1}
-        \pgfmathsetmacro{\b}{log10(\hi)-1}
-        \fill[gray!25] (\a,\y-0.12) rectangle (\b,\y+0.12);
-    }
-    % pontos: y / FP / semente / posição do rótulo / aprovada (1) ou não (0)
-    \foreach \y/\v/\s/\pos/\ap in {
-        2/138/1/above/1, 2/84/2/above/0, 2/180/3/above/0, 2/320/4/above/0, 2/120/5/below/0,
-        1/799/1/above/0, 1/619/2/above/0,
-        0/102/1/above/1, 0/12/2/above/0, 0/216/3/above/0, 0/90/4/below/1, 0/168/5/below/0} {
-        \pgfmathsetmacro{\xx}{log10(\v)-1}
-        \ifnum\ap=1
-            \node[apr] at (\xx,\y) {};
-        \else
-            \node[sem] at (\xx,\y) {};
-        \fi
-        \node[rot, \pos=2.5pt] at (\xx,\y) {s\s};
-    }
-    % legenda
-    \node[sem] (m1) at (-0.18,3.05) {};
-    \node[anchor=west, font=\scriptsize] (t1) at ([xshift=2pt]m1.east) {semente sem dobra aprovada};
-    \node[apr] (m2) at ([xshift=12pt]t1.east) {};
-    \node[anchor=west, font=\scriptsize] (t2) at ([xshift=2pt]m2.east) {semente com dobra aprovada};
-    \node[fill=gray!25, minimum width=14pt, minimum height=5pt, inner sep=0pt] (m3) at ([xshift=16pt]t2.east) {};
-    \node[anchor=west, font=\scriptsize] at ([xshift=2pt]m3.east) {faixa entre sementes};
-\end{tikzpicture}}
-  \vspace{0.25cm}
-  \raggedright\footnotesize Escala logarítmica; círculos cheios: sementes com dobra aprovada.
-  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.3 (Figura 10).}
-\end{frame}
 
 \begin{frame}{CWE-416: a regra aprovada supera a tradicional no Juliet}
   \begin{table}
