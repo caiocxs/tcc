@@ -677,6 +677,7 @@
     \end{itemize}
     \item \textbf{Aprovação}, decidida no treino, com três critérios ao mesmo tempo:
     \begin{itemize}
+      \footnotesize
       \item \textit{recall} $\geq$ 50\%;
       \item zero falsos positivos no Juliet;
       \item $\leq$ 0,1 alerta por KLOC (mil linhas de código) no \textit{git/git}, código real assumido correto (o ``ruído'').
@@ -688,8 +689,16 @@
 \begin{frame}{Protocolo de avaliação e métrica}
   \footnotesize
   \begin{itemize}
-    \item \textbf{Validação cruzada} ($k=5$): as variantes de fluxo do Juliet são divididas em 5 grupos; em cada \textbf{dobra}, a regra é sintetizada com quatro grupos (treino) e testada no quinto.
-    \item Cada dobra é uma síntese completa, com o próprio \textit{gate}; uma ``dobra aprovada'' é uma execução cuja regra passou.
+    \item \textbf{Validação cruzada} ($k=5$): 
+    \begin{itemize}
+      \footnotesize
+      \item As variantes de fluxo do Juliet são divididas em 5 grupos;
+      \item Em cada \textbf{dobra}, a regra é sintetizada com quatro grupos (treino) e testada no quinto.
+      \item Cada dobra é uma síntese completa, com o próprio \textit{gate}.
+      \scriptsize
+      \item Variantes sendo as formas de CWEs no Juliet (arquivos, multiplas funções).
+    \end{itemize}
+    \footnotesize
     \item O \textit{git/git} também é dividido: 70\% para o treino (decide a aprovação) e 30\% para o teste.
     \item Cada configuração repetida com até \textbf{5 sementes} (o valor que fixa os sorteios); a semente muda a partição, os exemplos e a divisão do \textit{git/git}.
     \item \textbf{Como o \textit{recall} é contado}: por caso de teste; um alerta em qualquer linha da função vulnerável conta como acerto, e não só na linha do defeito.
