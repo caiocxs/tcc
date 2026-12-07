@@ -265,7 +265,7 @@
 % ---------------------------------------------------------------
 \section{Introdução}
 % ---------------------------------------------------------------
-\begin{frame}{O problema}
+\begin{frame}{O problema: falhas de segurança de memória}
   \footnotesize
   \begin{itemize}
     \item Uma falta de checagem de tamanho no OpenSSL causou o \textit{Heartbleed} (CVE-2014-0160).
@@ -300,7 +300,7 @@
 \end{frame}
 
 
-\begin{frame}{Duas saídas, dois custos}
+\begin{frame}{Duas saídas, dois custos e a proposta}
   \footnotesize
   \begin{itemize}
     \item \textbf{Análise estática tradicional} depende de regras rígidas escritas à mão;
@@ -543,7 +543,7 @@
   \fonte{Hou et al. (2025); Jiang et al. (2025). TCC, Seção 2.2.1.6.}
 \end{frame}
 
-\begin{frame}{Ferramenta: SemGrep}
+\begin{frame}{Ferramenta: SemGrep e o \textit{ruleset} tradicional}
   \footnotesize
   \begin{itemize}
     \item Possuem \textit{ruleset} público/comunitário, e é esse conjunto que este trabalho chama de ``regra tradicional''.
@@ -674,7 +674,7 @@
   \fonte{Elaborado pelo autor (2026), redesenhado da Figura 9 do TCC (Seção 3.2.2).}
 \end{frame}
 
-\begin{frame}{Arquitetura implementada e critério de aprovação}
+\begin{frame}{Papéis da arquitetura e critério de aprovação}
   \footnotesize
   \begin{itemize}\setlength{\itemsep}{0pt}
     \item \textbf{Gerador} (LLM): escreve a regra candidata a partir dos exemplos.
@@ -821,7 +821,7 @@
 % ---------------------------------------------------------------
 \section{Resultados}
 % ---------------------------------------------------------------
-\begin{frame}{Síntese dos resultados por CWE}
+\begin{frame}{Só o CWE-416 teve regra aprovada}
   \begin{table}
   \small
   \begin{tabular}{lL{5.0cm}cc}
@@ -894,7 +894,7 @@
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.6 (Tabela 11); pacote \texttt{r/c} obtido em 29/11/2026.}
 \end{frame}
 
-\begin{frame}{A lição metodológica das repetições}
+\begin{frame}{Poucas repetições podem enganar}
   \begin{columns}[c]
   \begin{column}{0.60\textwidth}
   \centering

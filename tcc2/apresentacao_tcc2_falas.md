@@ -22,7 +22,7 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 
 ## 1. Introdução
 
-### Slide: O problema (~50s)
+### Slide: O problema: falhas de segurança de memória (~50s)
 **No TCC:** Capítulo 1, abertura (p. 11-12), e Seção 2.2.2.1 (p. 26).
 > "Em 2014, a ausência de uma única verificação de tamanho em uma rotina de manipulação de memória da biblioteca OpenSSL[...] deu origem à vulnerabilidade conhecida como *Heartbleed* (CVE-2014-0160)." (Cap. 1, p. 11)
 > "A falha permitia que qualquer pessoa lesse trechos da memória dos servidores afetados, expondo senhas, dados pessoais e chaves criptográficas." (Cap. 1, p. 11)
@@ -58,7 +58,7 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
   - Alarmes imprecisos.
 
 
-### Slide: Duas saídas, dois custos (~1 min)
+### Slide: Duas saídas, dois custos e a proposta (~1 min)
 **No TCC:** Capítulo 1 (p. 12-13), Tabela 1 (p. 12), Seção 1.1 (p. 13-15) e Seção 1.4 (p. 17).
 > "Em termos simples, essas ferramentas funcionam como um revisor automático que lê o código em busca de padrões perigosos, sem precisar executá-lo." (Cap. 1, p. 12)
 > "Pesquisas revelam que menos de 5% das lógicas de detecção utilizadas na indústria são criadas por usuários comuns." (Tabela 1, p. 12)
@@ -334,7 +334,7 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - E as reticências, que deixam ignorar qualquer trecho irrelevante no meio do padrão.
 
 
-### Slide: Ferramenta: SemGrep (~1 min)
+### Slide: Ferramenta: SemGrep e o *ruleset* tradicional (~1 min)
 **No TCC:** Seções 2.2.1.6 e 2.2.1.7 (p. 21-23), Seção 1.1 (p. 15) e Seção 3.4.6 (p. 64).
 > "O SemGrep disponibiliza um *ruleset* oficial [...]; neste trabalho, a expressão *ruleset* tradicional designa as regras desse conjunto para a linguagem C, publicadas no registro público do SemGrep como o pacote `r/c`" (Seção 1.1, p. 15)
 > "do qual duas regras mostraram-se diretamente relevantes para os CWEs avaliados neste trabalho: `c.lang.security.function-use-after-free`, para o CWE-416, e `c.lang.security.double-free`, para o CWE-415." (Seção 3.4.6, p. 64)
@@ -465,7 +465,7 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - e pelo corretor, que escreve uma nova versão e a devolve ao gate.
 - Sem aprovação depois de até seis correções, a melhor tentativa só é avaliada no teste.
 
-### Slide: Arquitetura implementada e critério de aprovação (~1,1 min)
+### Slide: Papéis da arquitetura e critério de aprovação (~1,1 min)
 **No TCC:** Seção 3.2.2 (p. 42-45), Seção 3.2.3 (p. 46) e Seção 3.2.6 (p. 50-51).
 > "O ciclo se repete até a aprovação ou até o fim do orçamento de seis correções, o que dá até sete tentativas avaliadas por dobra, contando a geração." (Seção 3.2.2, p. 43)
 > "com o orçamento original de três, o corretor repetia a mesma regra reprovada já na terceira ou quarta tentativa. A repetição persistiu em parte das execuções [...], o que motivou o mecanismo `field_correct`" (Seção 3.2.2, p. 44)
@@ -607,7 +607,7 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 
 *(É o bloco mais longo. Fale devagar nos dois slides da comparação.)*
 
-### Slide: Síntese dos resultados por CWE (~1,3 min)
+### Slide: Só o CWE-416 teve regra aprovada (~1,3 min)
 **No TCC:** Seção 3.4, Tabela 7 (p. 54), Seção 3.4.1 (p. 55), Seção 3.4.3 (p. 57-58), Seção 3.4.5 (p. 59), Seção 3.4.6 (p. 65) e Seção 3.4.7 (p. 68).
 > "Ao final das rodadas experimentais, apenas o CWE-416 obteve alguma dobra aprovada pelo *gate*, e de forma inconsistente entre sementes" (Seção 3.4.5, p. 59)
 > "CWE-415 [...] 43,3%–76,3% [...] 0 de 5 [...] CWE-401 [...] 25,2%–25,7% [...] 0 de 2 [...] CWE-476 [...] 22,9%–24,8% [...] 0 de 2" (Tabela 7, p. 54)
@@ -684,7 +684,7 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - A comparação mede só o Juliet, não o ruído em código real.
 
 
-### Slide: A lição metodológica das repetições (~1,1 min)
+### Slide: Poucas repetições podem enganar (~1,1 min)
 **No TCC:** Seção 3.4.4 (p. 58-59), Figura 11 (p. 58) e Seção 3.4.7, Tabela 13 (p. 68-69).
 > "suas duas sementes originais apresentaram *recall* de 63,8% e 64,8%, valores próximos entre si que, isoladamente, sugeririam um resultado estável em torno de 64%." (Seção 3.4.4, p. 58)
 > "A extensão para cinco sementes revelou uma realidade distinta: 63,8%, 64,8%, 47,3%, 43,3% e 76,3%, uma amplitude de 33 pontos percentuais" (Seção 3.4.4, p. 58)
