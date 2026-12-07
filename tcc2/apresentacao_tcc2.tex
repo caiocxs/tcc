@@ -1025,10 +1025,45 @@
       \item 2: comparação possível só no CWE-416 e no CWE-415, contra o \textit{ruleset} do SemGrep;
       \item 3: o modelo de 4B executa tudo, mas as aprovações vieram do de 30B; a escalabilidade com o tamanho do projeto não foi medida.
     \end{itemize}
-    \item \textbf{Contribuições}: distinguir um limite da \textbf{busca} (o método que gera a regra) de um do \textbf{destino} (linguagem e motor do SemGrep); mostrar que poucas repetições enganam; o \textit{pipeline} completo, em \textit{hardware} local.
-    \item \textbf{Próximos passos}: outros repositórios de negativos; motores sensíveis a caminho (CodeQL, Joern); refazer a síntese do CWE-415 com \texttt{only}; classificar os alertas do \textit{git/git}.
+    \item \textbf{Contribuições}: 
+      \begin{itemize}
+  \footnotesize
+        \item Distinguir um limite da \textbf{busca} (o método que gera a regra) de um do \textbf{destino} (linguagem e motor do SemGrep);
+        \item Poucas repetições não são confiáveis.
+      \end{itemize}
+    \item \textbf{Próximos passos}: 
+    \begin{itemize}
+  \footnotesize
+      \item Aplicar motores sensíveis a caminho (CodeQL, Joern); 
+      \item Classificar os alertas do \textit{git/git}.
+    \end{itemize}
   \end{itemize}
   \fonte{Elaborado pelo autor (2026). TCC, Capítulo 4.}
+\end{frame}
+
+\begin{frame}{Referências (1/2)}
+  \scriptsize
+  \setlength{\parskip}{2pt}
+  \raggedright
+  DURUMERIC, Z. \textit{et al.} The matter of Heartbleed. In: \textit{Proceedings of the 2014 Conference on Internet Measurement Conference (IMC '14)}. Vancouver, Canada: ACM, 2014. p. 475--488.\par
+  GUO, J. \textit{et al.} RepoAudit: An autonomous LLM-agent for repository-level code auditing. In: \textit{Proceedings of the 42nd International Conference on Machine Learning}. 2025. Disponível em: \url{https://openreview.net/pdf?id=TXcifVbFpG}.\par
+  HEVNER, A. R. \textit{et al.} Design science in information systems research. \textit{MIS Quarterly}, v. 28, n. 1, p. 75--105, 2004.\par
+  HOU, Z. \textit{et al.} Generation, migration and optimization of cross-language static-analysis rules based on large language models. In: \textit{2025 IEEE 25th International Conference on Software Quality, Reliability and Security (QRS)}. 2025. Disponível em: \url{https://ieeexplore.ieee.org/document/11173453/}.\par
+  JIANG, Z. \textit{et al.} Fact-aligned and template-constrained static analyzer rule enhancement with LLMs. In: \textit{Proceedings of the 40th IEEE/ACM International Conference on Automated Software Engineering (ASE)}. 2025.\par
+  NSA CENTER FOR ASSURED SOFTWARE. \textit{Juliet C/C++ 1.3: NIST Software Assurance Reference Dataset (SARD) Test Suite \#112}. National Institute of Standards and Technology (NIST), 2017. Disponível em: \url{https://samate.nist.gov/SARD/test-suites/112}. Acesso em: 29 maio 2026.\par
+  SEMGREP. \textit{Advanced taint analysis techniques}. 2026a. Documentação do Semgrep. Disponível em: \url{https://docs.semgrep.dev/writing-rules/data-flow/taint-mode/advanced}. Acesso em: 25 nov. 2026.\par
+\end{frame}
+
+\begin{frame}{Referências (2/2)}
+  \scriptsize
+  \setlength{\parskip}{2pt}
+  \raggedright
+  SEMGREP. \textit{Taint analysis overview}. 2026c. Documentação do Semgrep. Disponível em: \url{https://docs.semgrep.dev/writing-rules/data-flow/taint-mode/overview}. Acesso em: 25 nov. 2026.\par
+  THE CHROMIUM PROJECTS. \textit{Memory safety}. [2020]. Chromium Security. Disponível em: \url{https://www.chromium.org/Home/chromium-security/memory-safety/}. Acesso em: 2 nov. 2026.\par
+  THOMAS, G. \textit{A proactive approach to more secure code}. 2019. Microsoft Security Response Center Blog, 16 jul. 2019. Disponível em: \url{https://www.microsoft.com/en-us/msrc/blog/2019/07/a-proactive-approach-to-more-secure-code}. Acesso em: 2 nov. 2026.\par
+  WILHELM, A. \textit{OpenSSL Heartbleed Bug Leaves Much Of The Internet At Risk}. 2014. TechCrunch, 8 abr. 2014. Disponível em: \url{https://techcrunch.com/2014/04/08/openssl-heartbleed-bug-leaves-much-of-the-internet-at-risk}. Acesso em: 24 nov. 2026.\par
+  WILLIAMS, M. \textit{First sites admit data loss through Heartbleed attacks}. 2014. Computerworld, 14 abr. 2014. Disponível em: \url{https://www.computerworld.com/article/1395044/first-sites-admit-data-loss-through-heartbleed-attacks.html}. Acesso em: 24 nov. 2026.\par
+  YANG, C. \textit{et al.} KNighter: Transforming static analysis with LLM-synthesized checkers. \textit{arXiv preprint arXiv:2503.09002}, 2025. Disponível em: \url{https://arxiv.org/abs/2503.09002}.\par
 \end{frame}
 
 \begin{frame}[plain]
@@ -1044,123 +1079,6 @@
   {\footnotesize Caio Xavier da Silva \\ \texttt{[caioxaviercxs@gmail.com]}\par}
   \vspace{0.3cm}
   {\scriptsize Código, dados e medições: \texttt{github.com/caiocxs/SemGrep-MultiAgent}\par}
-\end{frame}
-
-% ---------------------------------------------------------------
-\section*{Reserva}
-% ---------------------------------------------------------------
-\begin{frame}{Reserva: critérios do \textit{gate} satisfeitos por dobra}
-  \begin{table}
-  \small
-  \resizebox{\textwidth}{!}{%
-  \begin{tabular}{llccccc}
-  \toprule
-  \textbf{CWE} & \textbf{Configuração} & \textbf{Com regra} & \textbf{\textit{Recall} $\geq$ 50\%} & \textbf{Zero FP} & \textbf{$\leq$ 0,1/KLOC} & \textbf{Os três} \\
-  \midrule
-  416 & D, \texttt{template}, \texttt{pairs+guard} & 25 & 25 & 8 & 2 & 2 \\
-  415 & D, \texttt{yaml}, \texttt{graph} & 23 & 17 & 7 & 4 & 0 \\
-  476 & D, \texttt{yaml}, \texttt{graph} & 10 & 3 & 5 & 4 & 0 \\
-  401 & D, \texttt{yaml}, \texttt{graph} & 8 & 2 & 2 & 7 & 0 \\
-  457 & C, \texttt{formsearch} & 6 & 0 & 4 & 6 & 0 \\
-  \bottomrule
-  \end{tabular}}
-  \end{table}
-  \footnotesize No CWE-416, o \textit{recall} não é o gargalo: o que falha é conjugar zero FP com ruído baixo. Critérios medidos no lado de teste.
-  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.7 (Tabela 12).}
-\end{frame}
-
-\begin{frame}{Reserva: CWE-415 com \texttt{by-side-effect}}
-  \begin{table}
-  \small
-  \begin{tabular}{lcccc}
-  \toprule
-  \textbf{Regra escrita à mão} & \textbf{\textit{Recall}} & \textbf{Precisão} & \textbf{FP} & \textbf{Alertas/KLOC} \\
-  \midrule
-  \texttt{by-side-effect: true} & 83,8\% & 41,8\% & 636 & 6,42 \\
-  \texttt{by-side-effect: only} & 41,9\% & 95,0\% & 6 & 0,67 \\
-  \texttt{only}, identificadores simples & 41,9\% & 95,0\% & 6 & 0,043 \\
-  \texttt{only}, também reatribuições & 41,9\% & 95,0\% & 6 & 0,015 \\
-  \bottomrule
-  \end{tabular}
-  \end{table}
-  \footnotesize Os 41,9\% são as 19 variantes que cabem em uma função (100\% delas); nenhuma das que cruzam funções. As duas últimas linhas foram ajustadas lendo os alertas do \textit{git/git}.
-  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.8 (Tabela 14).}
-\end{frame}
-
-\begin{frame}{Reserva: de onde vem a variação}
-  \begin{table}
-  \small
-  \begin{tabular}{lccc}
-  \toprule
-  \textbf{Nível} & \textbf{\textit{Recall}} & \textbf{Precisão} & \textbf{log$_{10}$ alertas/KLOC} \\
-  \midrule
-  CWE & 0,157 (0,008) & 0,087 (0,013) & 0,084 (0,008) \\
-  Configuração & 0,530 (0,097) & 0,408 (0,119) & 0,640 (0,097) \\
-  Semente (execução) & 0,041 (0,159) & 0,095 (0,188) & 0,053 (0,159) \\
-  Dobra (resíduo) & 0,272 & 0,411 & 0,223 \\
-  \bottomrule
-  \end{tabular}
-  \end{table}
-  \footnotesize Fração da variância explicada por nível, em 478 dobras com regra; entre parênteses, o esperado ao acaso. A semente explica menos que o acaso; a dobra, uma parte grande.
-  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.7 (Tabela 13).}
-\end{frame}
-
-\begin{frame}{Reserva: execuções iniciais do formato \texttt{spec} (CWE-416)}
-  \begin{table}
-  \footnotesize
-  \begin{tabular}{lll}
-  \toprule
-  \textbf{Comb., semente} & \textbf{Melhor tentativa (treino)} & \textbf{Teste} \\
-  \midrule
-  C, 0 & \textit{recall} 0\%, 0 FP & \textit{recall} 14,6\%, precisão 100\%, 0 FP \\
-  C, 1 & \textit{recall} 20\%, 6 FP & \textit{recall} 56,1\%, precisão 79,3\%, 6 FP \\
-  C, 2 & \textit{recall} 3\%, 0 FP & \textit{recall} 7,3\%, precisão 100\%, 0 FP \\
-  D, 0 & \textit{recall} 0\%, 0 FP & \textit{recall} 9,8\%, precisão 100\%, 0 FP \\
-  \bottomrule
-  \end{tabular}
-  \end{table}
-  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.2.3 (Tabela 3).}
-\end{frame}
-
-\begin{frame}{Reserva: diagnóstico final do CWE-401 e do CWE-476}
-  \begin{table}
-  \footnotesize
-  \begin{tabular}{lL{3.6cm}L{1.8cm}L{4.4cm}}
-  \toprule
-  \textbf{CWE} & \textbf{Mecanismo testado} & \textbf{\textit{Recall}} & \textbf{Resultado} \\
-  \midrule
-  401 & Achados do grafo como exemplo (2 sementes) & 25,2\%; 25,7\% & Média abaixo do piso de 50\%; as dobras acima dele têm mais de 100 falsos positivos \\
-  476 & \texttt{formsearch} + achados do grafo (2 sementes) & 4,2\%; 0\% & Inferior ao formato livre (23,9\% em média) \\
-  \bottomrule
-  \end{tabular}
-  \end{table}
-  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.5 (Tabela 10).}
-\end{frame}
-
-\begin{frame}{Reserva: modo de exemplos \texttt{findings} (padrão)}
-  \begin{itemize}
-    \item O \textbf{modo de exemplos} (\texttt{example\_mode}) define o que é mostrado ao gerador antes de escrever a regra;
-    \begin{itemize}
-      \item Tendo quatro valores: \texttt{findings}, \texttt{pairs}, \texttt{graph} e \texttt{none}.
-    \end{itemize}
-    \item Em \texttt{findings}, o gerador recebe o relatório textual de um \textbf{detector inicial}, em linguagem natural, onde acredita haver o defeito.
-    \item Foi o modo padrão, usado nas primeiras rodadas experimentais, antes de qualquer alternativa ser testada.
-    \item Limitação observada: a descrição é apenas textual, não apontando as linhas exatas do código envolvidas no defeito.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Reserva: modo de exemplos \texttt{pairs}}
-  \begin{itemize}
-    \item O gerador recebe, lado a lado, o par de código do próprio Juliet Test Suite.
-    \item É o parâmetro da \textbf{única configuração de geração por LLM aprovada pelo \textit{gate}} com o critério de código real (Combo D, \texttt{template}, CWE-416).
-    \item Vantagem sobre \texttt{findings}:
-    \begin{itemize}
-      \item Mostra ao modelo não só onde está o defeito;
-      \item Mas também o que o diferencia do código seguro equivalente.
-    \end{itemize}
-  \end{itemize}
-  \vfill
-  {\tiny\itshape CWE-416: Uso Após Liberação (\textit{Use After Free}).\par}
 \end{frame}
 
 \end{document}
