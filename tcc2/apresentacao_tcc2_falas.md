@@ -268,7 +268,8 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - Tem três componentes: 
   - um iniciador, que acha as fontes; 
   - um explorador, que segue o dado uma função por vez, com memória; 
-  - um validador, que descarta caminhos impossíveis, filtrando FPs.
+  - um validador, que descarta caminhos impossíveis, fi.
+
 
 
 ### Slide: Trabalho 3: RepoAudit (~1,2 min)
@@ -701,21 +702,6 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - Com poucas repetições, um resultado engana.
 - Um segundo exemplo, agora no CWE-416: reexecutadas com a mesma semente, as aprovações mudaram de dobra; em `pairs`, a semente 1 caiu de duas para nenhuma.
 
-### Slide: Modo de exemplos `graph` (~45s)
-**No TCC:** Seção 3.2.4 (p. 47-49) e Seção 3.4.5, item (v), Tabela 9 (p. 60-61).
-> "testar se seus achados, por identificarem precisamente as duas linhas de código envolvidas em cada ocorrência (a liberação e o uso posterior), constituiriam exemplos de treinamento de maior qualidade para o gerador [...]" (Seção 3.2.4, p. 47)
-> "Substituir os achados do detector pelos achados do analisador de grafos como exemplo (`example_mode=graph`) tornou a regra do CWE-416 mais abrangente, não mais silenciosa: o *recall* subiu, mas a precisão caiu e os falsos positivos e o ruído no código real aumentaram" (Seção 3.4.5, p. 60)
-> "*Recall* [...] 71,6% [...] 91,6% [...] Precisão [...] 89,4% [...] 69,8%" (Tabela 9, p. 61)
-> "informa ao modelo *onde* está o defeito, mas não *o que* a regra deve excluir: a própria linha de liberação, sendo também um uso do ponteiro segundo a definição do padrão de sumidouro da regra, acaba capturada pela regra gerada" (Seção 3.4.5, p. 60)
-> "Efeito de `example_mode=graph` sobre a combinação D no CWE-416" (Tabela 9, p. 61)
-> "Falsos positivos (Juliet, média por dobra) [...] 9,0 [...] 29,4 [...] Alertas/KLOC (mundo real) [...] 2,53 [...] 4,76" (Tabela 9, p. 61)
-
-**Fala sugerida:**
-- graph vem de um componente à parte que construímos, sem nenhum LLM: o analisador de grafos de eventos de memória, que aponta as duas linhas exatas do defeito, a liberação e o uso.
-- Com ele, o recall do CWE-416 subiu de 72% para 92%, mas a precisão caiu de 89% para 70%, e o ruído quase dobrou. Os falsos positivos por dobra foram de 9 para 29,4.
-- Só que o preço foi alto: a precisão caiu de 89,4% para 69,8%, e os falsos positivos no Juliet foram de 9 para quase 30.
-
-- 
 
 **No TCC:** Seção 2.2.1.7 (p. 25), Seção 3.3.2 (p. 53), Seção 3.4.1 (p. 55), Seção 3.4.5, itens (iv) a (vi) (p. 59-63), Seção 3.4.8 (p. 69-72) e Seção 4.1 (p. 74).
 > "O **limite da linguagem de padrões** é de expressividade e responde à pergunta: é possível *escrever* a condição que define a vulnerabilidade?" (Seção 2.2.1.7, p. 25)
@@ -733,22 +719,6 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
   - Com `true`, que é o que as regras geradas usaram, o próprio `free` que serviu de fonte já conta como uso; então todo `free` vira alerta, mesmo sem liberação dupla.
   - Com `only`, o primeiro `free` não conta, e só um segundo `free` dispara o alerta: a precisão vai a 95%, mas o recall cai para 41,9%, porque o motor gratuito só enxerga uma função por vez.
 - No 401 e no 476, a condição é sobre caminhos: liberar em todos até a saída, ou testar o nulo antes do uso. Esses dois são limites da linguagem.
-
-### Slide: Um argumento, não uma prova (~1 min)
-**No TCC:** Seção 3.4.5, item (vi) (p. 61-63).
-> "O fato de essas causas se manterem idênticas através de métodos tão distintos quanto um modelo de 30 bilhões de parâmetros orientado pelos achados do grafo, um gerador determinístico por síntese de padrões e um programa que compila a lógica do grafo diretamente em uma regra fixa [...] é o principal indício deste trabalho de que o limite não está na busca, mas no destino dela: toda tentativa testada escreve uma regra SemGrep [...]" (Seção 3.4.5, p. 63)
-> "O próprio CWE-415 recomenda essa cautela: ele também foi atribuído, de início, a um limite da linguagem de padrões, e uma opção documentada do SemGrep (`by-side-effect: only`) mostrou que a condição era expressável" (Seção 3.4.5, p. 63)
-> "Essa é a leitura mais provável para o CWE-401 e o CWE-476, mas é um argumento apoiado em tentativas que falharam, e não uma prova de que nenhuma regra SemGrep satisfaz o *gate*." (Seção 3.4.5, p. 63)
-> "ao compilar diretamente a lógica do analisador de grafos em uma regra SemGrep fixa (sem nenhum modelo de linguagem envolvido, apenas um padrão de *taint* com uma exclusão por `not_inside`)" (Seção 3.4.5, p. 61)
-> "no CWE-401 duas dobras chegaram a 61% e 65% de *recall* com ruído baixo no código real e reprovaram pelos falsos positivos no Juliet" (Seção 3.4.5, p. 63)
-
-**Fala sugerida:**
-- Três métodos de busca falharam pela mesma causa em cada CWE: 
-    - o LLM; 
-    - um gerador determinístico, que combina padrões dos achados do grafo; 
-    - e uma regra compilada direto do grafo.
-- O que eles têm em comum é o destino, uma regra SemGrep. Por isso o limite parece estar no destino, a linguagem e o motor do SemGrep, e não na busca.
-- No CWE-401, duas dobras chegaram a 61% e 65% com ruído baixo, mas reprovaram por falsos positivos no Juliet.
 
 ---
 

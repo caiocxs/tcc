@@ -928,9 +928,9 @@
   \begin{itemize}
     \scriptsize
     \setlength{\itemsep}{6pt}
-    \item No CWE-415, as duas primeiras sementes sugeriam um resultado estável; com cinco, a amplitude é de 33 pontos.
-    \item Com poucas repetições, um resultado engana: a variação pode ser do tamanho do efeito de um mecanismo.
-    \item Outro exemplo, no CWE-416: reexecutadas com a mesma semente, as aprovações mudaram de dobra; em \texttt{pairs}, a semente 1 caiu de 2 dobras aprovadas para 0.
+    \item No CWE-415, primeiras sementes sugeriam resultado estável. 
+    \item Com cinco, a amplitude é de 33 pontos.
+    \item No CWE-416: reexecutadas com a mesma semente, as aprovações mudaram de dobra para 0.
   \end{itemize}
   \end{column}
   \end{columns}
@@ -955,20 +955,6 @@
   \fonte{Elaborado pelo autor (2026). TCC, Seções 2.2.1.7, 3.4.1, 3.4.5 (itens iv a vi) e 3.4.8.}
 \end{frame}
 
-\begin{frame}{Um argumento, não uma prova}
-  \begin{itemize}
-    \item Três métodos de busca da regra falharam pela mesma causa em cada CWE:
-    \begin{itemize}
-      \item o LLM de 30B, com exemplos do grafo;
-      \item um gerador determinístico, sem LLM, que combina padrões tirados dos achados do grafo;
-      \item uma regra compilada direto da lógica do grafo, sem busca.
-    \end{itemize}
-    \item O que têm em comum é o destino, uma regra SemGrep: o limite parece estar no destino (linguagem e motor), não na busca.
-    \item No CWE-401, duas dobras chegaram a 61\% e 65\% com ruído baixo e reprovaram por falsos positivos no Juliet.
-  \end{itemize}
-  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.5, item (vi).}
-\end{frame}
-
 % ---------------------------------------------------------------
 \section{Custo, ameaças e conclusão}
 % ---------------------------------------------------------------
@@ -990,8 +976,8 @@
   \end{table}
   \begin{itemize}
     \item 83\% a 88\% dos \textit{tokens} são de entrada: cada correção reenvia a documentação, o \textit{template}, a regra anterior e o retorno do \textit{gate}.
-    \item D, CWE-416: \textbf{1,2 milhão de \textit{tokens}} e \textbf{6,5 horas} por aprovação; as 4 são a mesma regra em comportamento: o processo chegou a uma única regra distinta.
-    \item Pago uma vez: depois, a regra roda no SemGrep sem LLM. Parte dos \textit{tokens} de entrada é estimada: a estimativa cobre cerca de metade das células da tabela.
+    \item D, CWE-416: \textbf{1,2 milhão de \textit{tokens}} e \textbf{6,5 horas} por aprovação.
+    \item Parte dos \textit{tokens} de entrada é estimada: a estimativa cobre cerca de metade das células da tabela.
   \end{itemize}
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.9 (Tabela 15).}
 \end{frame}
