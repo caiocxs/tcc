@@ -341,7 +341,8 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "O SemGrep é uma ferramenta de código aberto na qual o usuário descreve, em arquivos no formato YAML, regras [...]" (Seção 1.1, p. 15)
 > "Para o CWE-416, a linha de base é essa regra isolada. Para o CWE-415, a regra `double-free` isolada detecta apenas 4,4% dos casos [...]; por isso, a linha de base do CWE-415 é o pacote inteiro" (Seção 3.4.6, p. 64)
 
-**Fala sugerida:- Ele tem dois modos: o de busca, que casa formas de código, e o taint, que rastreia um dado da fonte ao sumidouro, no próximo slide.
+**Fala sugerida:
+- Ele tem dois modos: o de busca, que casa formas de código, e o taint, que rastreia um dado da fonte ao sumidouro, no próximo slide.
 - O ruleset tradicional para C é o pacote `r/c`.
 
 ### Slide: Modo *taint* (~1 min)
@@ -381,13 +382,12 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - O Juliet Test Suite é uma coleção pública do NIST.
     - Possui milhares de casos de teste sintéticos em C, C++ e Java, cada um já rotulado com a CWE que representa.
 - Cada caso vem em par: uma versão vulnerável e uma versão corrigida do mesmo código.
-
 - A mesma CWE aparece em várias variantes de fluxo: dentro de uma função, atravessando funções ou arquivos, em laços, com ponteiros para ponteiros. 
 - E em variantes funcionais, que mudam o tipo de dado envolvido.
-- Fornece treino e teste, as versões corrigidas medem os falsos positivos, e o par pode servir de exemplo ao modelo.
-    - A regra só é aprovada se tiver zero falsos positivos nesse conjunto.
+- Fornece treino e teste, 
+  - as versões corrigidas medem os falsos positivos, 
+  - e o par pode servir de exemplo ao modelo.
 
-- Esse conjunto também foi utilizado para um dos modos de exemplo do gerador: o modo `pairs`.
 ## 5. Método
 
 ### Slide: Método: DSR e "multi-agente" (~1 min)
@@ -403,10 +403,20 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "Dois papéis adicionais foram implementados como mecanismos opcionais, com poucas execuções exploratórias e sem resultado conclusivo reportado" (Seção 3.2.2, p. 45)
 
 **Fala sugerida:**
-- O método é o Design Science Research: construir um artefato e avaliá-lo, com quatro tipos de artefato: constructo, modelo, método e instanciação.
-- O ciclo tem quatro fases: dataset, pipeline de geração, avaliação de resultados no Juliet e aplicação no mundo real, no repositório open-source git/git, em C.
-- A implementação tem dois papéis de LLM, o gerador e o corretor, e um gate determinístico: um filtro, sem LLM, que mede a regra e decide se ela é aprovada.
-- Por isso "multi-agente" vale aqui num sentido restrito: são papéis distintos, com instruções próprias, que trocam artefatos num ciclo com retorno. O detector é uma etapa prévia; crítico e fusor são opcionais. Não há negociação, e a ordem é fixa.
+- O método é o Design Science Research orientado à [ler slide].
+- O ciclo tem quatro fases: 
+  - dataset, 
+  - pipeline de geração, 
+  - avaliação de resultados no Juliet e
+  - aplicação no mundo real, no repositório open-source git/git, em C.
+- A implementação tem dois papéis de LLM, 
+  - o gerador e 
+  - o corretor, 
+  - e um gate determinístico
+    - um filtro, sem LLM, que mede a regra e decide se ela é aprovada.
+- "multi-agente" vale aqui num sentido restrito
+  - são papéis distintos, com instruções próprias, que trocam artefatos num ciclo com retorno.
+  - O detector é uma etapa prévia; crítico e fusor são opcionais. Não há negociação, e a ordem é fixa.
 
 ### Slide: Arquitetura proposta no projeto (~40s)
 **No TCC:** Seção 3.2.1, Figura 8 (p. 42-43).
