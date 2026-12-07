@@ -599,9 +599,8 @@
     \item Cada caso tem uma versão vulnerável e uma corrigida do mesmo código.
     \item A mesma CWE aparece em várias \textbf{variantes de fluxo}: dentro de uma função, atravessando funções ou arquivos, em laços, com ponteiros para ponteiros.
     \item E em várias \textbf{variantes funcionais}: o tipo de dado envolvido (\texttt{char}, \texttt{wchar\_t}, \texttt{struct}...).
-    \item Neste trabalho, fornece os casos de treino e de teste; 
+    \item Neste trabalho, casos de treino e de teste; 
     \item As versões corrigidas medem os falsos positivos;
-    \item E o par vulnerável e corrigido pode ser mostrado ao modelo como exemplo.
   \end{itemize}
   \fonte{NSA Center for Assured Software (2017). TCC, Seção 2.2.4.1.}
 \end{frame}
@@ -684,7 +683,6 @@
     \begin{itemize}
       \footnotesize\setlength{\itemsep}{0pt}
       \item Até 6 correções valor fixado empiricamente: com 3, o corretor repetia a regra reprovada.
-      \item A repetição da mesma regra motivou o \texttt{field\_correct}, que corrige só o campo apontado.
     \end{itemize}
     \item \textbf{Aprovação}, decidida no treino, com três critérios ao mesmo tempo:
     \begin{itemize}
