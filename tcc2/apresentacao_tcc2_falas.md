@@ -425,7 +425,12 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "A Seção 3.2.2 descreve como esse desenho foi reduzido durante a implementação." (Seção 3.2.1, p. 42)
 
 **Fala sugerida:**
-- No projeto, o pipeline tinha quatro agentes LLM: um que analisa o par de código e descreve o padrão, um que gera a regra, um de correção sintática, descartando a regra após três tentativas, e um que consolidaria as regras de um mesmo CWE.
+- No projeto, o pipeline tinha quatro agentes LLM: 
+  - um que analisa o par de código e descreve o padrão, 
+  - um que gera a regra,
+  - um de correção sintática, 
+  - descartando a regra após três tentativas, 
+  - e um que consolidaria as regras de um mesmo CWE.
 - A entrada seria um commit ou os códigos do Juliet. Na implementação, isso foi reduzido.
 
 ### Slide: Arquitetura efetivamente implementada (~55s)
