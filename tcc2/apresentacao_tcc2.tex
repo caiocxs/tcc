@@ -972,7 +972,7 @@
   Dois tipos de limite do SemGrep: da \textbf{linguagem} (dá para \textit{escrever} a condição?) e do \textbf{motor} (ele consegue \textit{calcular} a condição escrita?).
   \begin{itemize}
     \item \textbf{CWE-457} (motor): o \textit{taint} não parte de declaração sem valor; uma regra de busca escrita à mão chega a $\approx$31\%.
-    \item \textbf{CWE-415} (motor e gerador): as regras geradas usam \texttt{true}, que marca a própria ocorrência; a mesma regra escrita à mão com \texttt{true} marca todo \texttt{free}: 83,8\% de \textit{recall} e 6,42 alertas/KLOC, da ordem dos 6,7 das sintetizadas. Com \texttt{only}, a condição é \textbf{expressável} e precisa (95\%), mas o motor vê uma função por vez: 41,9\% de \textit{recall}. O gerador não conhecia a opção.
+    \item \textbf{CWE-415} (motor e gerador): as regras geradas usam \texttt{true}, que marca a própria ocorrência; a mesma regra escrita à mão com \texttt{true} marca todo \texttt{free}: 83,8\% de \textit{recall} e 6,42 alertas/KLOC, da ordem dos 6,7 das sintetizadas. Com \texttt{only}, a condição é \textbf{expressável} e precisa (95\%), mas o motor vê uma função por vez: 41,9\% de \textit{recall}.
     \item \textbf{CWE-401} (linguagem): condição sobre todos os caminhos até a saída, não entre dois pontos.
     \item \textbf{CWE-476} (linguagem): ausência de teste de nulo ao longo de um caminho.
   \end{itemize}
