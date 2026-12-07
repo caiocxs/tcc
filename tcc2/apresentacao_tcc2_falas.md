@@ -445,8 +445,13 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "Relatório do *gate*; `guard` e `field_correct`; até seis correções (sete tentativas); fusor opcional. Sem aprovação, a melhor tentativa só é avaliada no teste." (Figura 9, p. 44)
 
 **Fala sugerida:**
-- Esta é a arquitetura que de fato rodou. A entrada são os casos do Juliet, divididos em treino e teste, e o git/git, também dividido.
-- O gerador escreve a regra no formato configurado; o gate a avalia no treino; aprovada, ela é medida no teste e entra no conjunto final; reprovada, passa pelo crítico, que é opcional, e pelo corretor, que escreve uma nova versão e a devolve ao gate.
+- Esta é a arquitetura que de fato rodou. 
+- A entrada são os casos do Juliet, divididos em treino e teste, e o git/git, também dividido.
+- O gerador escreve a regra no formato configurado; 
+- o gate a avalia no treino; 
+  - aprovada, ela é medida no teste e entra no conjunto final; 
+  - reprovada, passa pelo crítico, que é opcional, 
+- e pelo corretor, que escreve uma nova versão e a devolve ao gate.
 - Sem aprovação depois de até seis correções, a melhor tentativa só é avaliada no teste.
 
 ### Slide: Arquitetura implementada e critério de aprovação (~1,1 min)
@@ -465,8 +470,11 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "uma base de código real de um projeto *open-source* maduro (o repositório *git/git*), assumida como funcionalmente correta." (Seção 3.2.6, p. 50)
 
 **Fala sugerida:**
-- O gerador escreve a regra a partir dos exemplos; o gate, sem LLM, valida a sintaxe, executa o SemGrep e mede; e o corretor recebe o relatório do gate e escreve uma nova versão.
-- O corretor tenta até seis vezes. Como ele tendia a repetir a mesma regra, criei o `field_correct`, que corrige só o campo apontado.
+- O gerador escreve a regra a partir dos exemplos; 
+- O gate, sem LLM, valida a sintaxe, executa o SemGrep e mede; 
+- E o corretor recebe o relatório do gate e escreve uma nova versão.
+- O corretor tenta até seis vezes. 
+- Como ele tendia a repetir a mesma regra, criei o `field_correct`, que corrige só o campo apontado.
 - O critério de aprovação é rigoroso de propósito e é decidido no treino, com três condições ao mesmo tempo: recall de pelo menos 50%, zero falsos positivos no Juliet, e no máximo 0,1 alerta por mil linhas de código no git/git, um projeto real que assumo correto. Essa taxa é o que chamo de ruído.
 
 ### Slide: Protocolo de avaliação e métrica (~1,3 min)
