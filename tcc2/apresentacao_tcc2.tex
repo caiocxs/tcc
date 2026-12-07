@@ -778,7 +778,7 @@
 \begin{frame}{Nossas combinações de modelo}
   \footnotesize
   \begin{table}
-  \renewcommand{\arraystretch}{0.9}
+  \renewcommand{\arraystretch}{0.8}
   \begin{tabular}{cp{9cm}}
   \toprule
   \textbf{Combo} & \textbf{Modelo gerador/corretor} \\
@@ -788,18 +788,22 @@
   C & Qwen3-4B-Instruct-2507 \\
   D & Qwen3-Coder-30B-A3B (\textit{MoE}, $\sim$3B parâmetros ativos/\textit{token}) \\
   E & Qwen3-Coder-30B-A3B, sem troca de modelos entre papéis \\
+  F & Phi-4-mini \\
   \bottomrule
   \end{tabular}
   \end{table}
-  \vspace{-0.3cm}
-  \begin{itemize}\setlength{\itemsep}{0pt}
+  \vspace{-0.25cm}
+  \begin{itemize}\setlength{\itemsep}{0pt}\scriptsize
     \item Todas usam o mesmo modelo de detecção inicial (Qwen2.5-Coder-3B); variam só o gerador/corretor.
     \item Mantém custo baixo para a análise completa do projeto.
     \item Determinando áreas de possíveis \textit{bugs}.
     \item Combo D é do tipo \textit{Mixture-of-Experts}.
     \begin{itemize}\setlength{\itemsep}{0pt}
-      \item Entra uma fração pequena desses parâmetros entra em ação a cada token, cerca de 3 milhões.
+      \scriptsize
+      \item Entra uma fração pequena desses parâmetros entra em ação a cada token, cerca de 3 bilhões.
     \end{itemize}
+    \item Combo E: o mesmo modelo do D em todos os papéis, sem trocar o modelo na memória.
+    \item Combo F: outra família (Phi-4-mini, da Microsoft), do mesmo porte do C.
   \end{itemize}
 \end{frame}
 

@@ -563,27 +563,23 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 ### Slide: Nossas combinações de modelo (~40s)
 **No TCC:** Seção 3.2.5 "Combinações de modelos avaliadas" (p. 49-50) + Tabela 4 "*Combinações de modelos de linguagem avaliadas*" (p. 50).
 > "Todas as combinações utilizam o mesmo modelo de 3 bilhões de parâmetros (Qwen2.5-Coder-3B) na etapa de detecção inicial de vulnerabilidades, variando o modelo responsável pela geração e correção das regras." (3.2.5, p. 49)
-> "A: Qwen2.5-Coder-3B em todos os papéis. B: Qwen2.5-Coder-7B. C: Qwen3-4B-Instruct-2507. D: Qwen3-Coder-30B-A3B (*Mixture-of-Experts*, aproximadamente 3 bilhões de parâmetros ativos por *token*). E: Qwen3-Coder-30B-A3B, sem troca de modelos entre papéis." (Tabela 4, p. 50 -- o TCC também avalia um combo F com Phi-4-mini, omitido no slide por não ser comentado na fala)
-> "a combinação D [...] demonstrou-se necessária para a obtenção dos melhores resultados [...]; a combinação C [...] não foi capaz de reproduzir os ganhos obtidos pelo mecanismo `field_correct`, evidenciando uma relação direta entre a capacidade do modelo gerador e a eficácia de mecanismos de correção mais refinados." (3.2.5, p. 49)
+> "A [...] Qwen2.5-Coder-3B em todos os papéis [...] B [...] Qwen2.5-Coder-7B [...] C [...] Qwen3-4B-Instruct-2507 [...] D [...] Qwen3-Coder-30B-A3B (*Mixture-of-Experts*, aproximadamente 3 bilhões de parâmetros ativos por *token*, com *offload* parcial para GPU) [...] E [...] Qwen3-Coder-30B-A3B, sem troca de modelos entre papéis [...] F [...] Phi-4-mini" (Tabela 4, p. 50)
+> "A combinação D [...] demonstrou-se necessária para a obtenção dos melhores resultados do trabalho [...]: a combinação C, baseada em um modelo de 4 bilhões de parâmetros, não foi capaz de reproduzir os ganhos obtidos pelo mecanismo `field_correct`, o que sugere uma associação entre o modelo gerador e a eficácia de mecanismos de correção mais refinados, observada em um único caso." (3.2.5, p. 49)
+> "As combinações C e D diferem não só no número de parâmetros, mas também na família (de uso geral, no C, e especializado em código, no D), na arquitetura (densa, no C, e de mistura de especialistas, no D) e na quantização, de modo que a diferença entre elas não pode ser atribuída ao porte isoladamente." (3.2.5, p. 49)
 
 **Fala sugerida:**
 - Essa é a tabela completa das combinações.
-
 - Todas usam o mesmo modelo pequeno, de 3 bilhões, para a detecção inicial; o que varia entre elas é só o modelo que gera e corrige a regra.
-
 - Manter o modelo pequeno para a detecção inicial mantém o custo baixo para a análise total de projeto e apenas determina uma área de possíveis bugs.
-
 - Diminuindo o trabalho para modelos mais pesados, atuando nos poucos achados encontrados.
-
 - Vai de um modelo de 3 bilhões sozinho, no Combo A, até o Combo D.
-
-- O Combo D tem 30 bilhões de parâmetros no total, mas é do tipo *Mixture-of-Experts*: a cada token, só uma fração pequena desses parâmetros entra em ação — cerca de 3 bilhões.
-
-- Isso dá a capacidade de um modelo grande com o custo de processamento de um pequeno. O que ainda pesa é a memória então rodamos esse combo com *offload* parcial pra GPU.
-
-- O Combo E é o mesmo modelo do D, mas sem trocar de modelo entre os papéis de gerador e corretor.
-
-- O Combo D foi necessário para os melhores resultados — o Combo C, de 4 bilhões, não conseguiu aproveitar o mecanismo de correção mais refinado, o field_correct.
+- O Combo D tem 30 bilhões de parâmetros no total, mas é do tipo *Mixture-of-Experts*: a cada token, só uma fração pequena desses parâmetros entra em ação: cerca de 3 bilhões.
+ Isso dá a capacidade de um modelo grande com o custo de processamento de um pequeno. O que ainda pesa é a memória então rodamos esse combo com *offload* parcial pra GPU.
+- O Combo E é o mesmo modelo do D, só que em todos os papéis, inclusive os opcionais de crítico e fusor. No D, o crítico era outro modelo, e cada chamada a ele obrigava a tirar o 30B da memória e carregar de novo, o que leva de 45 a 125 segundos. No E isso não acontece; ele serviu para os testes do crítico e do fusor.
+- O Combo F troca a família: usa o Phi-4-mini, da Microsoft, com 3,8 bilhões de parâmetros, do mesmo porte do C. A pergunta era se os resultados dependiam de ser Qwen. Nenhuma regra aprovada veio dele.
+- As regras aprovadas vieram do Combo D. O Combo C, de 4 bilhões, não reproduziu o ganho do field_correct, o que sugere uma associação com o modelo gerador, vista em um único caso. Mas C e D diferem em porte, família, arquitetura e quantização, então eu não atribuo a diferença só ao tamanho.
+- [Se perguntarem por E e F: "O E é o mesmo modelo do D em todos os papéis, para não precisar trocar o modelo na memória a cada chamada; serviu para testar o crítico e o fusor. O F troca a família para o Phi-4-mini, do mesmo porte do C, para ver se o resultado dependia de ser Qwen. As aprovações vieram todas do D."]
+- [Fonte de E e F: no TCC, só a Tabela 4 (p. 50); o motivo de cada um está nos arquivos `configs/combos/combo_e.toml` e `combo_f.toml` do SemGrep-MultiAgent.]
 
 ### Slide: Modo de exemplos e mecanismos do corretor (~1 min)
 **No TCC:** Seção 3.2.2 (p. 42-45), Seção 3.2.4 (p. 47) e Seção 3.2.5 (p. 49).
@@ -599,7 +595,7 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
   - o relatório do detector, um LLM pequeno que aponta trechos suspeitos; 
   - o par do Juliet; 
   - os achados de um analisador de grafos que construí, sem LLM, que segue alocação, liberação e uso de cada ponteiro. 
-- O relatório do detector é o modo padrão.
+- O relatório do detector é o modo padrão (findings).
 - E dois mecanismos do corretor: o `guard`, que nunca troca a melhor regra por uma pior, e o `project_apis`, que põe no prompt os nomes das funções de memória do projeto.
 - Então, Combo D, template, pairs mais guard quer dizer: modelo de 30 bilhões, formato template, exemplos em pares, com guard.
 
@@ -955,7 +951,7 @@ Ordem de prioridade. Para cada pergunta, onde está a resposta no TCC e uma resp
     - Resposta: "O gate decide de forma determinística dada a regra, mas o retorno ao corretor inclui contagens que variam um pouco, e isso muda o caminho da geração. O que se reproduz é a semente ter alguma dobra aprovada. Na reexecução, a semente 1 de pairs caiu de duas para zero, então o empate entre pairs e pairs mais guard é frágil. Arredondar as contagens está nos trabalhos futuros."
 
 18. **"A diferença entre as combinações C e D é o tamanho?"**
-    - Onde: TCC 3.2.5 (p. 49); slide "Combinações de modelos".
+    - Onde: TCC 3.2.5 (p. 49); slide "Nossas combinações de modelo".
     - Resposta: "Não dá para afirmar: elas diferem em porte, família, arquitetura e quantização. Concluo só que o 4B executa tudo e que as aprovações vieram do D."
 
 19. **"Qual a diferença para Hou et al., que também geram regras SemGrep?"**
