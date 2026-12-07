@@ -345,6 +345,17 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - Ele tem dois modos: o de busca, que casa formas de código, e o taint, que rastreia um dado da fonte ao sumidouro, no próximo slide.
 - O ruleset tradicional para C é o pacote `r/c`.
 
+### Slide: Exemplo de regra SemGrep (~30s)
+**No TCC:** Seção 1.1, Figura 2 (p. 15) e Seção 2.2.1.6 (p. 21-23).
+> "O SemGrep é uma ferramenta de código aberto na qual o usuário descreve, em arquivos no formato YAML, regras cujos padrões imitam a própria sintaxe da linguagem analisada, como ilustra a Figura 2" (Seção 1.1, p. 15)
+> "(i) **Metavariáveis** (ex.: *$USER_DATA*, *$X*), a partir de um cifrão e nome da variável em letras maiúsculas." (Seção 2.2.1.6, p. 21)
+> "Predicados de exclusão, como *pattern-not* e *pattern-not-inside*, descartam ocorrências que já estão protegidas [...]" (Seção 2.2.1.6, p. 22-23)
+> "Regra SemGrep para senha embutida em argumento (Python)" (Figura 2, p. 15)
+> "*Tags* como *pattern* ou *pattern-inside* são predicados, com ***pattern*** sendo uma afirmação exata" (Seção 2.2.1.6, p. 22)
+
+**Fala sugerida:**
+- Um exemplo de regra de busca, em Python: o `pattern` casa funções com senha embutida como argumento padrão, e o `pattern-not` exclui as senhas vazias. `$FUNC` é uma metavariável, e a mensagem pode reutilizá-la. O exemplo é adaptado de Hou et al.
+
 ### Slide: Modo *taint* (~1 min)
 **No TCC:** Seção 2.2.1.7 (p. 23-25).
 > "A regra nomeia três papéis: as **fontes** (`pattern-sources`), onde o dado passa a ser considerado contaminado; os **sumidouros** (`pattern-sinks`), onde o uso de um dado contaminado é perigoso; e, opcionalmente, os **desinfetantes** (`pattern-sanitizers`), onde a contaminação termina." (Seção 2.2.1.7, p. 23)
@@ -521,7 +532,10 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "Um caso pode ocupar mais de um arquivo." (Tabela 6, p. 52)
 
 **Fala sugerida:**
-- Tudo rodou num computador doméstico, com placa de vídeo de 6 GB; o modelo de 30 bilhões só cabe nela em parte. É um Core i5 com 32 GB de RAM, Windows 10 e Python 3.13; os modelos são GGUF quantizados, no llama-cpp-python, e o analisador é o SemGrep Community.
+- Tudo rodou num computador doméstico, com placa de vídeo de 6 GB;
+- O modelo de 30 bilhões só cabe nela em parte.
+- É um Core i5 com 32 GB de RAM, Windows 10 e Python 3.13; 
+- Os modelos são GGUF quantizados, no llama-cpp-python, e o analisador é o SemGrep Community.
 - Os dados: do Juliet, de 138 casos no CWE-416 a 976 no 401; e o git/git, com 644 arquivos C e cerca de 400 mil linhas.
 
 ---
@@ -540,7 +554,11 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 
 **Fala sugerida:**
 - O formato de saída é a forma em que o gerador entrega a regra, do mais livre ao mais restrito.
-- No `yaml`, ele escreve a regra inteira; no `spec`, escreve um JSON que é traduzido para a regra; no `template`, preenche uma estratégia taint pré-definida; no `form`, preenche as lacunas de uma regra taint sob uma gramática formal; e o `formsearch` é o mesmo que o `form`, para o modo de busca.
+- No `yaml`, ele escreve a regra inteira;
+- No `spec`, escreve um JSON que é traduzido para a regra; 
+- No `template`, preenche uma estratégia taint pré-definida; 
+- No `form`, preenche as lacunas de uma regra taint sob uma gramática formal; 
+- O `formsearch` é o mesmo que o `form`, para o modo de busca.
 
 ### Slide: Combinações de modelos (~55s)
 **No TCC:** Seção 3.2.5 e Tabela 4 (p. 49-50).
@@ -554,9 +572,13 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "As combinações G, H e I, com modelos remotos acessados por API (Groq, Gemini e OpenRouter), foram sondagens isoladas e não sustentam o Objetivo Específico 3." (Seção 3.2.5, p. 49)
 
 **Fala sugerida:**
-- A combinação é qual LLM gera e corrige. As principais: a C, de 4 bilhões de parâmetros, de uso geral; e a D, de 30 bilhões, especializada em código, com uns 3 bilhões ativos por token.
+- Esta é a tabela das combinações. O que varia entre elas é só o modelo que gera e corrige a regra; o detector é sempre o mesmo, o Qwen2.5-Coder-3B.
+- Vai da combinação A, um modelo de 3 bilhões em todos os papéis, até a D.
+- As principais são a C, de 4 bilhões de parâmetros, de uso geral, e a D, de 30 bilhões, especializada em código; a D é do tipo *Mixture-of-Experts*, com só uns 3 bilhões ativos por token.
+- A E usa o mesmo modelo da D, mas sem trocar de modelo entre os papéis; a F troca a família para o Phi-4-mini.
 - Um cuidado: C e D diferem em porte, família, arquitetura e quantização, que é a compressão dos pesos. Então eu não atribuo a diferença entre elas só ao tamanho.
-- O detector é sempre o Qwen2.5-Coder-3B; as outras combinações e as sondagens remotas estão na reserva.
+- G, H e I foram sondagens remotas por API e ficam fora da tabela.
+- [Se perguntarem: o detector rodou uma vez sobre o Juliet e os achados foram reutilizados por todas as combinações; no modo `pairs` eles nem são usados. A D é mais cara de rodar: 126 segundos por mil tokens de saída, contra 93 da C, com *offload* parcial para a GPU. Todas as regras aprovadas vieram da D.]
 
 ### Slide: Modo de exemplos e mecanismos do corretor (~1 min)
 **No TCC:** Seção 3.2.2 (p. 42-45), Seção 3.2.4 (p. 47) e Seção 3.2.5 (p. 49).
@@ -1007,28 +1029,6 @@ Estas entradas não são slides da apresentação principal: servem só como con
 
 **Fala sugerida:**
 "Organizei as contribuições nos quatro tipos de artefato do DSR: um constructo (a caracterização dos cinco formatos de regra), um método (a caracterização do field_correct como ganho condicional), um modelo (a evidência de que a variação entre repetições pode ser comparável, em casos específicos, ao efeito de um mecanismo, e de que ela vem das dobras e do caminho da geração, não da semente em si) e uma instanciação (o pipeline completo, que roda em hardware de consumo)."
-
-### Combinações de modelos em detalhe
-**No TCC:** Seção 3.2.5 e Tabela 4 (p. 49-50).
-
-**Fala sugerida:** *(se a banca perguntar pelas combinações A a F)*
-- Essa é a tabela completa das combinações.
-
-- Todas usam o mesmo modelo pequeno, de 3 bilhões, para a detecção inicial; o que varia entre elas é só o modelo que gera e corrige a regra.
-
-- O detector rodou uma vez sobre o Juliet, e os achados dele foram reutilizados por todas as combinações; no modo `pairs` eles nem são usados. O efeito dessa escolha sobre as regras não foi medido.
-
-- Vai de um modelo de 3 bilhões sozinho, na combinação A, até a combinação D.
-
-- O modelo da combinação D tem 30 bilhões de parâmetros no total, mas é do tipo *Mixture-of-Experts*: a cada token, só uma fração pequena desses parâmetros entra em ação, cerca de 3 bilhões.
-
-- Mesmo assim, ele é mais caro de rodar: 126 segundos por mil tokens de saída, contra 93 da combinação C, e precisa de offload parcial para a GPU por causa da memória.
-
-- A combinação E usa o mesmo modelo da D, mas sem trocar de modelo entre os papéis de gerador e corretor.
-
-- A combinação F troca a família do gerador e do corretor para o Phi-4-mini; o detector continua o mesmo.
-
-- Todas as regras aprovadas vieram da combinação D. C e D diferem em porte, família, arquitetura e quantização, então não atribuo a diferença só ao tamanho.
 
 ### Modos de exemplo `findings` e `pairs` em detalhe
 **No TCC:** Seção 3.2.2 (p. 42-45) e Seção 3.3.4 (p. 54).

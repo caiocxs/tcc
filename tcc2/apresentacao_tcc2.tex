@@ -555,6 +555,16 @@
   \fonte{Hou et al. (2025). TCC, Seção 2.2.1.6.}
 \end{frame}
 
+\begin{frame}{Exemplo de regra SemGrep}
+  \centering
+  \includegraphics[height=0.55\textheight]{Images/Semgrep.png}
+
+  \vspace{0.2cm}
+  \raggedright\footnotesize
+  Regra de busca em Python: \texttt{pattern} casa funções com senha embutida como argumento padrão; \texttt{pattern-not} exclui as senhas vazias; \texttt{\$FUNC} é uma metavariável.
+  \fonte{Adaptado de Hou et al. (2025). TCC, Seção 1.1 (Figura 2).}
+\end{frame}
+
 \begin{frame}{Modo \textit{taint}: como o SemGrep rastreia um dado}
   \footnotesize
   \begin{columns}[T]
@@ -600,11 +610,11 @@
 % ---------------------------------------------------------------
 \begin{frame}{Método: \textit{Design Science Research} e ``multi-agente''}
   \footnotesize
-  \begin{itemize}
+  \begin{itemize}\setlength{\itemsep}{1pt}
     \item \textbf{Design Science Research} \cit{Hevner et al., 2004}: pesquisa orientada à construção e avaliação de artefatos: constructo, modelo, método e instanciação.
     \item Ciclo em quatro fases: 
     \begin{itemize}
-      \footnotesize
+      \footnotesize\setlength{\itemsep}{0pt}
       \item \textit{dataset}; 
       \item \textit{pipeline} de geração; 
       \item avaliação de resultados no Juliet; 
@@ -619,11 +629,11 @@
 
 \begin{frame}{Arquitetura proposta no projeto}
   \centering
-  \includegraphics[width=0.92\textwidth]{Images/Pipeline.png}
+  \includegraphics[width=0.86\textwidth]{Images/Pipeline.png}
 
   \vspace{0.1cm}
   \raggedright\footnotesize
-  \begin{itemize}
+  \begin{itemize}\setlength{\itemsep}{1pt}
     \item O projeto previa quatro agentes LLM: análise do par de código, geração da regra, correção sintática (descarte após três tentativas) e consolidação das regras de um mesmo CWE. 
     \item A entrada seria um \textit{commit} ou os códigos do Juliet.
   \end{itemize}
@@ -666,18 +676,18 @@
 
 \begin{frame}{Arquitetura implementada e critério de aprovação}
   \footnotesize
-  \begin{itemize}
+  \begin{itemize}\setlength{\itemsep}{0pt}
     \item \textbf{Gerador} (LLM): escreve a regra candidata a partir dos exemplos.
     \item \textbf{\textit{Gate}} (determinístico): valida a sintaxe, executa o SemGrep e mede.
     \item \textbf{Corretor} (LLM): recebe o relatório do \textit{gate} em caso de erro e escreve uma nova versão; 
     \begin{itemize}
-      \footnotesize
+      \footnotesize\setlength{\itemsep}{0pt}
       \item Até 6 correções valor fixado empiricamente: com 3, o corretor repetia a regra reprovada.
       \item A repetição da mesma regra motivou o \texttt{field\_correct}, que corrige só o campo apontado.
     \end{itemize}
     \item \textbf{Aprovação}, decidida no treino, com três critérios ao mesmo tempo:
     \begin{itemize}
-      \footnotesize
+      \footnotesize\setlength{\itemsep}{0pt}
       \item \textit{recall} $\geq$ 50\%;
       \item zero falsos positivos no Juliet;
       \item $\leq$ 0,1 alerta por KLOC (mil linhas de código) no \textit{git/git}, código real assumido correto (o ``ruído'').
@@ -766,13 +776,22 @@
 \end{frame}
 
 \begin{frame}{Combinações de modelos}
-  \textbf{Combinação de modelos} (gerador e corretor), em \textit{hardware} local:
-  \begin{itemize}
-    \item \textbf{C}: Qwen3-4B-Instruct, com 4 bilhões de parâmetros (denso, de uso geral);
-    \item \textbf{D}: Qwen3-Coder-30B-A3B, com 30 bilhões (mistura de especialistas: só $\sim$3B ativos por \textit{token}; especializado em código).
-    \item C e D diferem em porte, família, arquitetura e quantização (compressão dos pesos): a diferença não é só de tamanho.
-    \item O detector é sempre o Qwen2.5-Coder-3B; as combinações A, B, E e F e as sondagens remotas estão na reserva.
-  \end{itemize}
+  \begin{table}
+  \small
+  \begin{tabular}{cp{8cm}c}
+  \toprule
+  \textbf{Combo} & \textbf{Modelo gerador/corretor} & \textbf{Quantização} \\
+  \midrule
+  A & Qwen2.5-Coder-3B em todos os papéis & Q6\_K \\
+  B & Qwen2.5-Coder-7B & IQ4\_XS \\
+  C & Qwen3-4B-Instruct-2507 & Q6\_K \\
+  D & Qwen3-Coder-30B-A3B (\textit{Mixture-of-Experts}, $\sim$3B ativos/\textit{token}, \textit{offload} parcial) & IQ4\_XS \\
+  E & Qwen3-Coder-30B-A3B, sem troca de modelos entre papéis & IQ4\_XS \\
+  F & Phi-4-mini & Q6\_K \\
+  \bottomrule
+  \end{tabular}
+  \end{table}
+  \footnotesize Detector inicial sempre Qwen2.5-Coder-3B (Q4\_K\_M). G, H e I: sondagens remotas por API, fora da tabela.
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.2.5 (Tabela 4).}
 \end{frame}
 
@@ -1264,26 +1283,6 @@
   \end{tabular}
   \end{table}
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.5 (Tabela 10).}
-\end{frame}
-
-\begin{frame}{Reserva: combinações de modelos}
-  \begin{table}
-  \small
-  \begin{tabular}{cp{8cm}c}
-  \toprule
-  \textbf{Combo} & \textbf{Modelo gerador/corretor} & \textbf{Quantização} \\
-  \midrule
-  A & Qwen2.5-Coder-3B em todos os papéis & Q6\_K \\
-  B & Qwen2.5-Coder-7B & IQ4\_XS \\
-  C & Qwen3-4B-Instruct-2507 & Q6\_K \\
-  D & Qwen3-Coder-30B-A3B (\textit{Mixture-of-Experts}, $\sim$3B ativos/\textit{token}, \textit{offload} parcial) & IQ4\_XS \\
-  E & Qwen3-Coder-30B-A3B, sem troca de modelos entre papéis & IQ4\_XS \\
-  F & Phi-4-mini & Q6\_K \\
-  \bottomrule
-  \end{tabular}
-  \end{table}
-  \footnotesize Detector inicial sempre Qwen2.5-Coder-3B (Q4\_K\_M). G, H e I: sondagens remotas por API, fora da tabela.
-  \fonte{Elaborado pelo autor (2026). TCC, Seção 3.2.5 (Tabela 4).}
 \end{frame}
 
 \end{document}
