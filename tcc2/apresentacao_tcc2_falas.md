@@ -268,7 +268,7 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - Tem três componentes: 
   - um iniciador, que acha as fontes; 
   - um explorador, que segue o dado uma função por vez, com memória; 
-  - um validador, que descarta caminhos impossíveis.
+  - um validador, que descarta caminhos impossíveis, filtrando FPs.
 
 
 
