@@ -271,7 +271,6 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
   - um validador, que descarta caminhos impossíveis, filtrando FPs.
 
 
-
 ### Slide: Trabalho 3: RepoAudit (~1,2 min)
 **No TCC:** Seção 2.3.3 (p. 38-40).
 > "Os resultados são guardados em uma memória do agente, que também funciona como *cache* para evitar análises repetidas" (Seção 2.3.3, p. 39)
