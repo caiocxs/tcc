@@ -861,9 +861,7 @@
   \end{table}
   \begin{itemize}
     \footnotesize
-    \item Somar \texttt{guard} e \texttt{project\_apis} não mudou o \textit{recall} de forma consistente e multiplicou os falsos positivos; \texttt{project\_apis} era a fonte do ruído.
-    \item Só com \texttt{guard}: o mesmo total de dobras aprovadas que \texttt{pairs} (2 de 25 cada); efeito não demonstrado.
-    \item A dobra aprovada teve 57\% de \textit{recall} e 0,03 a 0,04 alerta/KLOC: passou por ser a mais silenciosa.
+    \item Somar \texttt{guard} e \texttt{project\_apis} não mudou o \textit{recall} de forma consistente e multiplicou os falsos positivos;
   \end{itemize}
   \fonte{Elaborado pelo autor (2026). TCC, Seção 3.4.3 (Tabela 8).}
 \end{frame}
@@ -876,7 +874,7 @@
   \toprule
   \textbf{Abordagem} & \textbf{\textit{Recall}} & \textbf{Precisão} & \textbf{F1} \\
   \midrule
-  Regra tradicional isolada* & 17,4\% & 66,7\% & 0,276 \\
+  Regra tradicional isolada & 17,4\% & 66,7\% & 0,276 \\
   Pacote \texttt{r/c} inteiro & 29,0\% & 36,0\% & 0,321 \\
   Sintetizada, média por semente & 89,2--100\% & 56,1--92,4\% & 0,72--0,91 \\
   \textbf{Regra aprovada pelo \textit{gate}} & \textbf{52,2\%} & \textbf{100\%} & \textbf{0,69} \\
