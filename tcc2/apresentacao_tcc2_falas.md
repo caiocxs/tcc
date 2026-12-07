@@ -560,25 +560,30 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - No `form`, preenche as lacunas de uma regra taint sob uma gramática formal; 
 - O `formsearch` é o mesmo que o `form`, para o modo de busca.
 
-### Slide: Combinações de modelos (~55s)
-**No TCC:** Seção 3.2.5 e Tabela 4 (p. 49-50).
-> "Todas as combinações utilizam o mesmo modelo de 3 bilhões de parâmetros (Qwen2.5-Coder-3B) na etapa de detecção inicial de vulnerabilidades, variando o modelo responsável pela geração e correção das regras." (Seção 3.2.5, p. 49)
-> "a combinação C, baseada em um modelo de 4 bilhões de parâmetros" (Seção 3.2.5, p. 49)
-> "Qwen3-Coder-30B-A3B (*Mixture-of-Experts*, aproximadamente 3 bilhões de parâmetros ativos por *token*, com *offload* parcial para GPU)" (Tabela 4, p. 50)
-> "As combinações C e D diferem não só no número de parâmetros, mas também na família [...], na arquitetura [...] e na quantização, de modo que a diferença entre elas não pode ser atribuída ao porte isoladamente." (Seção 3.2.5, p. 49)
-> "C [...] Qwen3-4B-Instruct-2507 [...] Q6_K (3,3 GB)" (Tabela 4, p. 50)
-> "na família (de uso geral, no C, e especializado em código, no D), na arquitetura (densa, no C, e de mistura de especialistas, no D) e na quantização" (Seção 3.2.5, p. 49)
-> "detalhadas na Tabela 4 e identificadas por letras (combinação A a I, ou Combo A a I nas tabelas)." (Seção 3.2.5, p. 49)
-> "As combinações G, H e I, com modelos remotos acessados por API (Groq, Gemini e OpenRouter), foram sondagens isoladas e não sustentam o Objetivo Específico 3." (Seção 3.2.5, p. 49)
+### Slide: Nossas combinações de modelo (~40s)
+**No TCC:** Seção 3.2.5 "Combinações de modelos avaliadas" (p. 49-50) + Tabela 4 "*Combinações de modelos de linguagem avaliadas*" (p. 50).
+> "Todas as combinações utilizam o mesmo modelo de 3 bilhões de parâmetros (Qwen2.5-Coder-3B) na etapa de detecção inicial de vulnerabilidades, variando o modelo responsável pela geração e correção das regras." (3.2.5, p. 49)
+> "A: Qwen2.5-Coder-3B em todos os papéis. B: Qwen2.5-Coder-7B. C: Qwen3-4B-Instruct-2507. D: Qwen3-Coder-30B-A3B (*Mixture-of-Experts*, aproximadamente 3 bilhões de parâmetros ativos por *token*). E: Qwen3-Coder-30B-A3B, sem troca de modelos entre papéis." (Tabela 4, p. 50 -- o TCC também avalia um combo F com Phi-4-mini, omitido no slide por não ser comentado na fala)
+> "a combinação D [...] demonstrou-se necessária para a obtenção dos melhores resultados [...]; a combinação C [...] não foi capaz de reproduzir os ganhos obtidos pelo mecanismo `field_correct`, evidenciando uma relação direta entre a capacidade do modelo gerador e a eficácia de mecanismos de correção mais refinados." (3.2.5, p. 49)
 
 **Fala sugerida:**
-- Esta é a tabela das combinações. O que varia entre elas é só o modelo que gera e corrige a regra; o detector é sempre o mesmo, o Qwen2.5-Coder-3B.
-- Vai da combinação A, um modelo de 3 bilhões em todos os papéis, até a D.
-- As principais são a C, de 4 bilhões de parâmetros, de uso geral, e a D, de 30 bilhões, especializada em código; a D é do tipo *Mixture-of-Experts*, com só uns 3 bilhões ativos por token.
-- A E usa o mesmo modelo da D, mas sem trocar de modelo entre os papéis; a F troca a família para o Phi-4-mini.
-- Um cuidado: C e D diferem em porte, família, arquitetura e quantização, que é a compressão dos pesos. Então eu não atribuo a diferença entre elas só ao tamanho.
-- G, H e I foram sondagens remotas por API e ficam fora da tabela.
-- [Se perguntarem: o detector rodou uma vez sobre o Juliet e os achados foram reutilizados por todas as combinações; no modo `pairs` eles nem são usados. A D é mais cara de rodar: 126 segundos por mil tokens de saída, contra 93 da C, com *offload* parcial para a GPU. Todas as regras aprovadas vieram da D.]
+- Essa é a tabela completa das combinações.
+
+- Todas usam o mesmo modelo pequeno, de 3 bilhões, para a detecção inicial; o que varia entre elas é só o modelo que gera e corrige a regra.
+
+- Manter o modelo pequeno para a detecção inicial mantém o custo baixo para a análise total de projeto e apenas determina uma área de possíveis bugs.
+
+- Diminuindo o trabalho para modelos mais pesados, atuando nos poucos achados encontrados.
+
+- Vai de um modelo de 3 bilhões sozinho, no Combo A, até o Combo D.
+
+- O Combo D tem 30 bilhões de parâmetros no total, mas é do tipo *Mixture-of-Experts*: a cada token, só uma fração pequena desses parâmetros entra em ação — cerca de 3 bilhões.
+
+- Isso dá a capacidade de um modelo grande com o custo de processamento de um pequeno. O que ainda pesa é a memória então rodamos esse combo com *offload* parcial pra GPU.
+
+- O Combo E é o mesmo modelo do D, mas sem trocar de modelo entre os papéis de gerador e corretor.
+
+- O Combo D foi necessário para os melhores resultados — o Combo C, de 4 bilhões, não conseguiu aproveitar o mecanismo de correção mais refinado, o field_correct.
 
 ### Slide: Modo de exemplos e mecanismos do corretor (~1 min)
 **No TCC:** Seção 3.2.2 (p. 42-45), Seção 3.2.4 (p. 47) e Seção 3.2.5 (p. 49).
@@ -590,7 +595,11 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "que não utiliza nenhum modelo de linguagem: um analisador de grafos de eventos de memória." (Seção 3.2.4, p. 47)
 
 **Fala sugerida:**
-- O modo de exemplos é o que o gerador vê: o relatório do detector, um LLM pequeno que aponta trechos suspeitos; o par do Juliet; ou os achados de um analisador de grafos que construí, sem LLM, que segue alocação, liberação e uso de cada ponteiro. O relatório do detector é o modo padrão.
+- O modo de exemplos é o que o gerador vê: 
+  - o relatório do detector, um LLM pequeno que aponta trechos suspeitos; 
+  - o par do Juliet; 
+  - os achados de um analisador de grafos que construí, sem LLM, que segue alocação, liberação e uso de cada ponteiro. 
+- O relatório do detector é o modo padrão.
 - E dois mecanismos do corretor: o `guard`, que nunca troca a melhor regra por uma pior, e o `project_apis`, que põe no prompt os nomes das funções de memória do projeto.
 - Então, Combo D, template, pairs mais guard quer dizer: modelo de 30 bilhões, formato template, exemplos em pares, com guard.
 
