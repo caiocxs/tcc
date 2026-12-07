@@ -785,9 +785,9 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 **Fala sugerida:**
 - Escolhi a melhor configuração depois de ver os resultados; as sementes posteriores confirmam só em parte. Não havia conjunto de validação nem correção para comparações múltiplas.
 - A métrica conta acerto em qualquer linha da função vulnerável, e não na linha do defeito.
-- Os três limites do gate, 50% de recall, zero falso positivo no Juliet e no máximo 0,1 alerta por mil linhas no git/git, fui eu que fixei,  .
-- A variante funcional aparece em treino e teste, o que pode deixar o teste otimista.
-- As regras só foram medidas no Juliet e em um repositório de negativos. Fiz um teste pequeno com 16 commits de correção do git/git: duas regras anteriores às aprovadas não foram melhores do que o acaso, e as aprovadas não foram testadas em bugs reais.
+- Os três limites do gate, 50% de recall, zero falso positivo no Juliet e no máximo 0,1 alerta por mil linhas no git/git, fui eu que fixei, priorizando diminuir falsos positivos.
+- As regras só foram medidas no Juliet e em um repositório de negativos. 
+  - Fiz um teste pequeno com 16 commits de correção do git/git: duas regras anteriores às aprovadas não foram melhores do que o acaso, e as aprovadas não foram testadas em bugs reais.
 - E o que se reproduz é "a semente tem alguma dobra aprovada", não "esta dobra é aprovada".
 
 ### Slide: Avaliação do objetivo geral e da hipótese (~1 min)
@@ -802,7 +802,13 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 **Fala sugerida:**
 - Voltando ao objetivo geral e à hipótese.
 - O objetivo geral, cinco CWEs, não foi plenamente alcançado: só o 416 teve regra aprovada.
-- Na formulação ampla, a hipótese foi refutada. Na primeira parte, separo artefato e processo: a regra aprovada supera a tradicional isolada em recall, com significância no McNemar, e também em precisão, mas o processo chegou a ela em 4 de 50 dobras, então a consistência não se sustenta. No 415, só as médias de recall e F1 superam.
+- Na formulação ampla, a hipótese foi refutada. 
+- Na primeira parte, separo artefato e processo: 
+  - a regra aprovada supera a tradicional isolada em recall, com significância no McNemar, e também em precisão, 
+  - mas o processo chegou a ela em 4 de 50 dobras, então a consistência não se sustenta. 
+  - No 415, a comparação é só pelas médias por semente, porque nenhuma regra foi aprovada. 
+    - E as médias superam a tradicional em recall e F1, mas não em precisão: as regras geradas marcam quase todo free, o que dá recall alto e muitos falsos positivos.
+    - É esse mesmo ruído que impediu qualquer dobra de passar no gate.
 - A segunda parte, os corner-cases, não foi testada. Em vez disso, delimitei limites da ferramenta.
 
 ### Slide: Conclusão (~1,1 min)
@@ -819,7 +825,10 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "classificar por causa, com rotulagem manual amostral, os alertas do *git/git* de regras aprovadas e reprovadas" (Seção 4.4, p. 78)
 
 **Fala sugerida:**
-- Os objetivos específicos foram alcançados em parte: achei limites da ferramenta, não corner-cases; a comparação coube em dois CWEs; e o modelo de 4 bilhões roda tudo, mas as aprovações vieram do de 30. A escalabilidade com o tamanho do projeto não foi medida.
+- Os objetivos específicos foram alcançados em parte: 
+  - achei limites da ferramenta, não corner-cases; a comparação coube em dois CWEs;
+  - e o modelo de 4 bilhões roda tudo, mas as aprovações vieram do de 30. 
+  - A escalabilidade com o tamanho do projeto não foi medida.
 - As contribuições: distinguir um limite da busca, o método que gera a regra, de um limite do destino, a linguagem e o motor do SemGrep; mostrar que poucas repetições enganam; e o pipeline completo, em hardware local.
 - Próximos passos: outros repositórios de negativos, motores sensíveis a caminho, como o CodeQL, e refazer a síntese do CWE-415 com a opção `only`. E classificar os alertas do git/git.
 - Obrigado.

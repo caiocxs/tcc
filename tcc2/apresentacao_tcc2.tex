@@ -1028,8 +1028,6 @@
     \item \textbf{Seleção}: a melhor configuração foi escolhida depois de ver os resultados, sem conjunto de validação nem correção para comparações múltiplas; as sementes posteriores confirmam só em parte.
     \item \textbf{Métrica}: acerto em qualquer linha da função vulnerável, e não na linha do defeito.
     \item \textbf{Limiares do \textit{gate}}: Os três limites do gate, 50\% de recall, zero falso positivo no Juliet e no máximo 0,1 alerta por mil linhas no git/git, priorizando menos FPs.
-    \item \textbf{Variante funcional} (\texttt{char}, \texttt{wchar\_t}, \texttt{struct}) aparece em treino e teste: o desempenho de teste pode ser otimista.
-    \item \textbf{Validade externa}: só Juliet e um repositório de negativos. Num teste pequeno com 16 \textit{commits} de correção do \textit{git/git}, duas regras anteriores às aprovadas não apontaram as correções melhor do que o acaso; as aprovadas não foram testadas em \textit{bugs} reais.
     \item \textbf{Reprodutibilidade}: reproduz-se ``a semente tem alguma dobra aprovada'', não ``esta dobra é aprovada''.
   \end{itemize}
   \fonte{Elaborado pelo autor (2026). TCC, Seções 3.2.4 e 4.3.}
