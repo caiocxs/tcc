@@ -664,6 +664,9 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 > "Nos mesmos 138 casos, a regra aprovada detecta 64 que a regra tradicional não detecta, e a tradicional detecta 16 que a aprovada não detecta" (Seção 3.4.6, p. 66)
 > "Esses valores, porém, são médias que incluem regras reprovadas pelo *gate*." (Seção 3.4.6, p. 65)
 > "O pacote foi baixado do registro em 29 de novembro de 2026 e avaliado com o SemGrep 1.178.0" (Seção 3.4.6, p. 64)
+> "ela detecta exatamente os mesmos casos que uma regra escrita à mão que casa apenas desreferências do ponteiro liberado" (Seção 3.4.6, p. 66)
+> "a regra aprovada supera a tradicional isolada em *recall* (p < 0,001 no teste de McNemar exato) e em precisão, mas não sustentada quanto à consistência do processo, que chegou a essa regra em 4 de 50 dobras" (Seção 4.1, p. 74)
+> "apenas a comparação entre a regra aprovada e a tradicional foi testada (McNemar exato)" (Seção 4.3, p. 77)
 
 **Fala sugerida:**
 - Este é o resultado central.
@@ -671,9 +674,14 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 - O pacote `r/c` inteiro, 29%.
 - As regras sintetizadas, na média por semente, vão de 89,2 a 100% de recall, mas essas médias incluem regras reprovadas.
 - A regra que o gate aprovou, no mesmo conjunto de 138 casos, pega 52,2% sem nenhum falso positivo, com F1 de 0,69.
-- O teste de McNemar, que compara os casos que só uma das regras detecta, dá p da ordem de 10 a menos 8 contra a regra isolada e 0,001 contra o pacote.
+- Para saber se essa diferença pode ser acaso, usei o teste de McNemar exato. Ele olha só os casos em que as duas regras discordam. Se as duas fossem igualmente boas, essa discordância ficaria perto de meio a meio.
+- Nos 138 casos, a aprovada detecta 64 que a tradicional não detecta, e a tradicional detecta 16 que a aprovada não detecta. Oito casos as duas detectam, e 50 nenhuma detecta.
+- 64 contra 16 é desequilíbrio demais para ser acaso: p de cerca de 6 vezes 10 a menos 8. Contra o pacote inteiro, 64 contra 32, com p de cerca de 0,001.
+- Então a tradicional também ganha em alguns casos: são 16. Neles, o ponteiro já liberado é passado para uma função, sem ser desreferenciado ali. A tradicional alerta justamente nessa chamada; a aprovada só casa desreferência do ponteiro liberado e não pega esses casos. *(Fonte dos 16: `results/diagnostico/t10_mcnemar_416_casos.csv`, no repositório.)*
+- Esse teste sustenta só o recall dessa regra. A precisão também é maior, 100% contra 66,7%, mas sem teste. E ele não diz nada sobre a consistência do processo, que chegou a essa regra em 4 de 50 dobras.
 - Por que 52,2% e não os 57% da dobra? Porque aqui a medida é no conjunto inteiro, o mesmo da regra tradicional. Explico isso no próximo slide.
 *(Pausa curta: 52% sem falso positivo, contra 17%.)*
+- [Se perguntarem: "Em quais casos a tradicional ganhou?"] "Em 16 casos, de quatro variantes de fluxo. Doze são das variantes 63 e 64: a função libera o ponteiro e passa o endereço dele para outra função, em outro arquivo, que é quem usa. Os outros quatro são das variantes 01 e 18, nos tipos `char` e `wchar_t`: o ponteiro liberado vai direto para a função de impressão. Nos dois casos, a tradicional alerta na chamada, e a aprovada procura uma desreferência na mesma função e não acha. Contra o pacote, as outras 16 vitórias vêm de uma regra sobre `memset`, que alerta numa linha antes do `free`: o caso conta como detectado, mas o alerta não é de uso após liberação." *(Fonte: `results/diagnostico/t10_mcnemar_416_casos.csv` e `t10_mcnemar_416_tabela.csv`, gerados por `scripts/analysis/10_mcnemar_416.py`; não estão no TCC.)*
 
 ### Slide: Regra tradicional e regras sintetizadas (~30s)
 **No TCC:** Seção 3.4.6 (p. 64-65), Tabela 11 e Figura 12 (p. 65) e Seção 4.1 (p. 73).
@@ -701,7 +709,8 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
 
 **Fala sugerida:**
 - Agora as ressalvas, que estão no texto.
-- O conjunto inteiro inclui as variantes de treino de cada regra. No teste isolado da própria dobra, três regras tiveram 57,1% e uma 30,8%, sem falso positivo.
+- O conjunto inteiro inclui as variantes de treino de cada regra. 
+- No teste isolado da própria dobra, três regras tiveram 57,1% e uma 30,8%, sem falso positivo.
 - O processo chegou à regra em só 4 de 50 dobras.
 - E ela detecta os mesmos casos de uma regra de desreferência escrita à mão: o valor está em chegar a ela sem intervenção humana. São os mesmos 72 casos.
 - A comparação mede só o Juliet, não o ruído em código real.
