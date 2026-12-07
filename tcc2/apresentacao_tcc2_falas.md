@@ -829,7 +829,9 @@ Regra geral: cada termo técnico é explicado na primeira vez em que aparece, no
   - achei limites da ferramenta, não corner-cases; a comparação coube em dois CWEs;
   - e o modelo de 4 bilhões roda tudo, mas as aprovações vieram do de 30. 
   - A escalabilidade com o tamanho do projeto não foi medida.
-- As contribuições: distinguir um limite da busca, o método que gera a regra, de um limite do destino, a linguagem e o motor do SemGrep; mostrar que poucas repetições enganam; e o pipeline completo, em hardware local.
+- As contribuições: distinguir um limite da busca, o método que gera a regra, de um limite do destino, a linguagem e o motor do SemGrep; 
+  - mostrar que poucas repetições enganam; 
+  - e o pipeline completo, em hardware local.
 - Próximos passos: outros repositórios de negativos, motores sensíveis a caminho, como o CodeQL, e refazer a síntese do CWE-415 com a opção `only`. E classificar os alertas do git/git.
 - Obrigado.
 
